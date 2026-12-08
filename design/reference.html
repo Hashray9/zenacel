@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenacel Website Design</title>
+<meta name="claude:search" content="Minimal black and white homepage for a custom software studio. Each section is a ruled row with a small label on the left and one clear statement on the right; the logo draws itself from points and lines in the hero. Covers what the company does, four services, three principles in white panels, a four-step process, project placeholders, questions and contact. Also called a monochrome, editorial or studio agency website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lekton:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, plain, premium; one idea per section, nothing repeated
+   IDEA   a ruled ledger: every section is one row with a label on the left and one statement on the right
+   PICTURE the Zenacel mark drawing itself from a field of points, beside the hero statement
+   COLOUR black ground, white type, one grey for secondary text, hairline rules; white panels as the only inverse blocks
+   TYPE   Inter for everything readable, Lekton (monospace) for the small intro lines and labels
+   LAYOUT laptop: 1/5 label column, 4/5 content column, full-width rules between rows; phone: label above content */
+:root{color-scheme:dark;--bg:#0A0A0A;--ink:#F2F2F2;--sub:#8C8C8C;--ln:#1F1F1F;--ln2:#333333}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
+.mono{font:15px/1.6 Lekton,ui-monospace,monospace;letter-spacing:.01em}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
+.nav{display:flex;align-items:center;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .m{width:22px;height:24px}.logo .w{width:104px;height:15px}
+.nav nav{margin-left:auto;display:flex;gap:36px;font-size:16px}
+.nav nav a{text-decoration:none;color:var(--sub);transition:color .2s}
+.nav nav a:hover,.nav nav a.on{color:var(--ink)}
+
+/* line link, used for all calls to action */
+.go{display:inline-flex;flex-direction:column;align-items:flex-start;gap:14px;text-decoration:none;font-size:18px}
+.go::before{content:"";width:190px;height:2px;background:var(--ink);transition:width .35s ease}
+.go:hover::before{width:260px}
+.go span::after{content:" →"}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--ln);overflow:hidden}
+#bgc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center;padding-block:clamp(80px,10vw,140px)}
+.hgrid .mono{color:var(--sub);max-width:34em;margin:0}
+h1{font-weight:500;font-size:clamp(40px,5.2vw,74px);line-height:1.06;letter-spacing:-.035em;margin:28px 0 56px;text-wrap:balance}
+.con{width:100%;max-width:460px;height:auto;display:block;justify-self:end}
+.con .st{fill:var(--ink)}
+.con .tw{animation:tw 3.6s ease-in-out infinite alternate}
+.con .ln{stroke:var(--ink);stroke-width:1.1;fill:none;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.con.on .ln{animation:draw 1.3s cubic-bezier(.6,0,.2,1) forwards}
+.con .v{fill:var(--ink);opacity:0;transform-box:fill-box;transform-origin:center}
+.con.on .v{animation:pop .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes tw{from{opacity:.12}to{opacity:.6}}
+@media (prefers-reduced-motion:reduce){.con .ln{stroke-dashoffset:0;animation:none!important}.con .v{opacity:1;animation:none!important}.con .tw{animation:none}}
+
+/* ruled rows */
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:40px;padding-block:clamp(72px,9vw,130px);border-bottom:1px solid var(--ln)}
+.row>h2{margin:0;font-weight:500;font-size:22px;letter-spacing:-.01em}
+.lead{margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.4;letter-spacing:-.015em;max-width:30em}
+.lead .dim{color:var(--sub)}
+
+/* services list */
+.list{border-top:1px solid var(--ln2)}
+.item{display:grid;grid-template-columns:56px minmax(0,1.1fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--ln2)}
+.item .n{color:var(--sub)}
+.item h3{margin:0;font-weight:500;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;line-height:1.15}
+.item p{margin:0;color:var(--sub);font-size:17px}
+
+/* principles: title left, white panel right */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.pr+.pr{margin-top:56px;padding-top:56px;border-top:1px solid var(--ln)}
+.pr .t .mono{color:var(--sub)}
+.pr .t h3{margin:22px 0 0;font-weight:600;font-size:clamp(48px,6vw,88px);line-height:.98;letter-spacing:-.045em}
+.panel{background:var(--ink);color:var(--bg);padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:280px}
+.panel .mono{color:#6E6E6E}
+.panel p{margin:0;font-size:clamp(19px,1.7vw,23px);line-height:1.45;letter-spacing:-.01em}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ln2)}
+.step{padding:26px 24px 0 0}
+.step+.step{padding-left:24px;border-left:1px solid var(--ln2)}
+.step .mono{color:var(--sub)}
+.step h3{margin:44px 0 8px;font-weight:500;font-size:22px;letter-spacing:-.015em}
+.step p{margin:0;color:var(--sub);font-size:16px}
+
+/* work placeholders */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ph{display:flex;flex-direction:column;justify-content:space-between;min-height:340px;padding:16px;border:1px dashed var(--ln2);background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.025) 10px 11px)}
+.ph .mid{margin:auto;text-align:center}
+.ph .mid b{display:block;font-weight:500}
+.ph .mid span,.ph .mono{color:var(--sub);font-size:14px}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:16px}
+figcaption span{color:var(--sub)}
+
+/* faq */
+details{border-bottom:1px solid var(--ln2)}
+details:first-of-type{border-top:1px solid var(--ln2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font-weight:500;font-size:20px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:28px;color:var(--sub);line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 26px;color:var(--sub);max-width:42em}
+
+/* contact */
+.mail{display:inline-block;font-weight:500;font-size:clamp(30px,4.4vw,60px);letter-spacing:-.035em;line-height:1.1;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0 0 56px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;max-width:860px}
+label{display:grid;gap:8px;font:15px Lekton,monospace;color:var(--sub)}
+label.f{grid-column:1/-1}
+input,textarea{font:17px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ln2);padding:10px 0;width:100%}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.frow{grid-column:1/-1;display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
+button.go{background:none;border:0;color:var(--ink);padding:0;cursor:pointer;font:inherit;font-size:18px}
+#msg{margin:0;color:var(--sub);font-size:15px}
+
+/* footer */
+footer .ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-block:72px 40px}
+footer h3{margin:0 0 18px;font-weight:500;font-size:22px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+footer a{display:block;text-decoration:none;color:var(--sub);padding:4px 0;font-size:16px}
+footer a:hover{color:var(--ink)}
+.big{display:block;width:100%;height:auto;margin:24px 0 28px}
+.big path{fill:none;stroke:var(--ink);stroke-width:.8;vector-effect:non-scaling-stroke}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 40px;border-top:1px solid var(--ln);font-size:14px;color:var(--sub)}
+
+@media(max-width:960px){.hgrid{grid-template-columns:minmax(0,1fr)}.con{justify-self:start;max-width:340px}.row{grid-template-columns:minmax(0,1fr);gap:28px}.pr{grid-template-columns:minmax(0,1fr);gap:24px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0;padding-left:0}.step:nth-child(n+3){padding-top:34px}.item{grid-template-columns:44px minmax(0,1fr)}.item p{grid-column:2}}
+@media(max-width:640px){.nav nav a:not(:last-child){display:none}.steps,.work,form{grid-template-columns:minmax(0,1fr)}.step+.step{border-left:0;padding-left:0;padding-top:28px}footer .ft{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="-12 -12 468 496"><g fill="none" stroke="currentColor" stroke-width="24" stroke-miterlimit="12"><path d="M150 196 442 472 222 2 2 472 294 196"/><path d="M36 440 222 40 408 440"/></g></symbol>
+  <symbol id="wm" viewBox="0 0 1053 143"><path fill="currentColor" d="M12 0H150V19L54 115H150V143H0V125L106 28H12ZM179 0H299V28H209V55H288V85H209V115H299V143H179ZM326 0H355L429 85V0H457V143H436L355 50V143H326ZM474 143 549 0H566L641 143H609L557.5 46 506 143ZM777 0H726.5A71.5 71.5 0 0 0 726.5 143H777V115H726.5A43.5 43.5 0 0 1 726.5 28H777ZM805 0H924V28H834V55H913V85H834V115H924V143H805ZM946 0H975V115H1053V143H946Z"/></symbol>
+</svg>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top" aria-label="Zenacel home"><svg class="m"><use href="#mk"/></svg><svg class="w"><use href="#wm"/></svg></a>
+  <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="bgc" aria-hidden="true"></canvas>
+    <div class="wrap hgrid">
+      <div>
+        <p class="mono">Zenacel is a software studio. We design, build and support custom software for businesses.</p>
+        <h1>Software built around your business, delivered in weeks.</h1>
+        <a class="go" href="#contact"><span>Start a project</span></a>
+      </div>
+      <svg class="con" id="con" viewBox="-70 -70 584 614" role="img" aria-label="The Zenacel logo drawn as lines between points">
+        <g id="stars"></g><g id="lines"></g><g id="verts"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="row" id="what">
+      <h2>What</h2>
+      <p class="lead">We build web applications, internal tools, AI agents and automations for companies that have outgrown spreadsheets and off-the-shelf software. <span class="dim">The name comes from zenith and acceleration: excellent work, delivered quickly.</span></p>
+    </section>
+
+    <section class="row" id="services">
+      <h2>Services</h2>
+      <div class="list">
+        <div class="item"><span class="mono n">01</span><h3>Custom software</h3><p>Web apps, customer portals and internal tools, built for your team and your process.</p></div>
+        <div class="item"><span class="mono n">02</span><h3>AI agents</h3><p>Assistants that read documents, answer questions and complete tasks. A person approves anything important.</p></div>
+        <div class="item"><span class="mono n">03</span><h3>Automation</h3><p>Your CRM, ERP, email and spreadsheets connected, so data moves without manual work.</p></div>
+        <div class="item"><span class="mono n">04</span><h3>Support</h3><p>Monitoring, fixes and improvements after launch.</p></div>
+      </div>
+    </section>
+
+    <section class="row" id="why">
+      <h2>Why</h2>
+      <div>
+        <div class="pr"><div class="t"><span class="mono">01</span><h3>Fast</h3></div><div class="panel"><span class="mono">01</span><p>You see a working first version within weeks. After that, we release small updates every week instead of one big launch at the end.</p></div></div>
+        <div class="pr"><div class="t"><span class="mono">02</span><h3>Reliable</h3></div><div class="panel"><span class="mono">02</span><p>Every change is tested before it is released. After launch we monitor your software and fix problems before your users notice them.</p></div></div>
+        <div class="pr"><div class="t"><span class="mono">03</span><h3>Yours</h3></div><div class="panel"><span class="mono">03</span><p>You own all the source code, and it runs in your own accounts. You can take it anywhere, at any time.</p></div></div>
+      </div>
+    </section>
+
+    <section class="row" id="process">
+      <h2>Process</h2>
+      <div class="steps">
+        <div class="step"><span class="mono">01</span><h3>Call</h3><p>We learn about your business and the problem.</p></div>
+        <div class="step"><span class="mono">02</span><h3>Plan</h3><p>You get the scope, timeline and a fixed price in writing.</p></div>
+        <div class="step"><span class="mono">03</span><h3>Build</h3><p>You see working software every week.</p></div>
+        <div class="step"><span class="mono">04</span><h3>Support</h3><p>We launch it, train your team and keep it running.</p></div>
+      </div>
+    </section>
+
+    <section class="row" id="work">
+      <h2>Work</h2>
+      <div class="work">
+        <figure style="margin:0"><div class="ph" role="img" aria-label="Placeholder for project image"><span class="mono">Image · project 1</span><div class="mid"><b>Project screenshot</b><span>Main screen, on a plain black background</span></div><span class="mono">1600 × 1000 · WebP</span></div><figcaption><b style="font-weight:500">Project name</b><span>Industry · software type</span></figcaption></figure>
+        <figure style="margin:0"><div class="ph" role="img" aria-label="Placeholder for project image"><span class="mono">Image · project 2</span><div class="mid"><b>Project screenshot</b><span>Main screen, on a plain black background</span></div><span class="mono">1600 × 1000 · WebP</span></div><figcaption><b style="font-weight:500">Project name</b><span>Industry · software type</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="row" id="faq">
+      <h2>FAQ</h2>
+      <div>
+        <details><summary>How much does a project cost?</summary><p>It depends on the scope. After the first call we send a fixed price in writing.</p></details>
+        <details><summary>How long does it take?</summary><p>Most projects have a working first version within a few weeks. We agree the full timeline before we start.</p></details>
+        <details><summary>Can you work with our existing systems?</summary><p>Yes. Most of our work connects to tools you already use, such as your CRM, ERP, email and spreadsheets.</p></details>
+        <details><summary>What happens after launch?</summary><p>We offer monthly support that covers monitoring, fixes and improvements. You can also take the code to another team at any time.</p></details>
+      </div>
+    </section>
+
+    <section class="row" id="contact" style="border-bottom:0">
+      <h2>Contact</h2>
+      <div>
+        <a class="mail" href="#contact">hello@zenacel.com</a>
+        <form id="f" novalidate>
+          <label for="n">Name<input id="n" autocomplete="name"></label>
+          <label for="e">Email<input id="e" type="email" autocomplete="email"></label>
+          <label class="f" for="m">What do you need?<textarea id="m" rows="3"></textarea></label>
+          <div class="frow"><button class="go" type="submit"><span>Send</span></button><p id="msg" aria-live="polite"></p></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap" style="border-top:1px solid var(--ln)">
+  <div class="ft">
+    <div><h3>Contact</h3><a href="#contact">hello@zenacel.com</a><a href="#contact">LinkedIn</a></div>
+    <div><h3>Navigate</h3><a href="#services">Services</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+  </div>
+  <svg class="big" viewBox="-2 -2 1057 147" aria-hidden="true"><path d="M12 0H150V19L54 115H150V143H0V125L106 28H12ZM179 0H299V28H209V55H288V85H209V115H299V143H179ZM326 0H355L429 85V0H457V143H436L355 50V143H326ZM474 143 549 0H566L641 143H609L557.5 46 506 143ZM777 0H726.5A71.5 71.5 0 0 0 726.5 143H777V115H726.5A43.5 43.5 0 0 1 726.5 28H777ZM805 0H924V28H834V55H913V85H834V115H924V143H805ZM946 0H975V115H1053V143H946Z"/></svg>
+  <div class="legal"><span>© 2026 Zenacel Technologies</span><span>Email and project details are placeholders</span></div>
+</div></footer>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// hero background: dot grid with a few signals moving along it
+const cv=document.getElementById('bgc'),cx=cv.getContext('2d'),G=32;let W=0,H=0,sig=[];
+const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const spawn=()=>{const hor=Math.random()<.5;return{hor,p:(1+Math.floor(Math.random()*((hor?H:W)/G-1)))*G,t:-80,v:.5+Math.random(),len:60+Math.random()*120}};
+const frame=()=>{
+  cx.clearRect(0,0,W,H);cx.fillStyle='rgba(242,242,242,.14)';
+  for(let y=G;y<H;y+=G)for(let x=G;x<W;x+=G)cx.fillRect(x-.6,y-.6,1.2,1.2);
+  if(reduce)return;
+  while(sig.length<4)sig.push(spawn());
+  for(const s of sig){s.t+=s.v;
+    const g=s.hor?cx.createLinearGradient(s.t-s.len,0,s.t,0):cx.createLinearGradient(0,s.t-s.len,0,s.t);
+    g.addColorStop(0,'rgba(242,242,242,0)');g.addColorStop(1,'rgba(242,242,242,.32)');
+    cx.strokeStyle=g;cx.beginPath();
+    if(s.hor){cx.moveTo(s.t-s.len,s.p+.5);cx.lineTo(s.t,s.p+.5)}else{cx.moveTo(s.p+.5,s.t-s.len);cx.lineTo(s.p+.5,s.t)}
+    cx.stroke();if(s.t-s.len>(s.hor?W:H))Object.assign(s,spawn())}
+  requestAnimationFrame(frame);
+};
+const ro=new ResizeObserver(()=>{size();if(reduce)frame()});ro.observe(cv);size();frame();
+
+// hero picture: the mark drawn from points
+const V={a:[222,2],bl:[2,472],br:[442,472],ia:[222,40],il:[36,440],ir:[408,440],xl:[150,196],xr:[294,196]};
+const E=[['a','bl'],['a','br'],['ia','il'],['ia','ir'],['xl','br'],['xr','bl']];
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let s='';for(let i=0;i<80;i++){s+=`<circle class="st${rnd()<.5?' tw':''}" cx="${(rnd()*584-70).toFixed(1)}" cy="${(rnd()*614-70).toFixed(1)}" r="${(rnd()*1.1+.4).toFixed(2)}" opacity="${(rnd()*.4+.12).toFixed(2)}" style="animation-delay:${(rnd()*3).toFixed(2)}s"/>`}
+document.getElementById('stars').innerHTML=s;
+document.getElementById('lines').innerHTML=E.map(([p,q],i)=>{const[x1,y1]=V[p],[x2,y2]=V[q];return `<line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="--l:${Math.hypot(x2-x1,y2-y1).toFixed(0)};animation-delay:${(.6+i*.35).toFixed(2)}s"/>`}).join('');
+document.getElementById('verts').innerHTML=Object.values(V).map(([x,y],i)=>`<circle class="v" cx="${x}" cy="${y}" r="4.5" style="animation-delay:${(i*.08).toFixed(2)}s"/>`).join('');
+const con=document.getElementById('con');requestAnimationFrame(()=>requestAnimationFrame(()=>con.classList.add('on')));
+
+// current section in the nav
+const links=[...document.querySelectorAll('.nav nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['services','process','faq','contact'].forEach(id=>io.observe(document.getElementById(id)));
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('n').value.trim(),m=document.getElementById('e').value.trim();document.getElementById('msg').textContent=(!n||!m.includes('@'))?'Please add your name and a valid email.':'Thank you. This is a design preview, so nothing was sent.'});
+}
+</script>
+</body>
+</html>
