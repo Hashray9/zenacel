@@ -7,3 +7,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | id | title | author | date | depth | confidence |
 | --- | --- | --- | --- | --- | --- |
 | [INS-0001](INS-0001-stack-research.md) | The website's design needs almost no libraries; Astro 7 + Tailwind v4 on Cloudflare, all free | Architect-001 | 2026-12-09 | light | medium |
+| [INS-0002](INS-0002-ci-needs-lockfile-from-day-one.md) | CI failed on the first pushes - npm ci needs package-lock.json even with no libraries | Architect-001 | 2026-12-09 | light | high |
