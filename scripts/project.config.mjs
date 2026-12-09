@@ -34,6 +34,7 @@ export default {
     /^\.nvmrc$/,
     /^\.gitattributes$/,
     /^\.gitignore$/,
+    /^reference\//, // read-only copies of outside projects (D-0005)
     // add the stack's pins, e.g. /^rust-toolchain\.toml$/, /^\.python-version$/, /^eas\.json$/
   ],
 

@@ -70,6 +70,13 @@ Builders put this in the PR body under "Prior art"; Explorers make it the core
 of their report; the Control Room mentions notable finds in the briefing.
 Keep it short; go deeper only when the owner asks. It never replaces doing the task.
 
+## Reference copies (read, never edit)
+`reference/` holds read-only copies of outside projects so agents need no web
+search or clone for them (index: `reference/README.md`). For any text people
+will read (website copy, docs, PR bodies), follow the writing rules in
+`reference/slop-guard/RULES_SUMMARY.md`: plain, specific words; no hype words,
+stock phrases or slogan patterns.
+
 ## Knowledge system (all roles)
 - Formats and rules: `docs/automation/KNOWLEDGE.md`.
 - **The map (`docs/map/`) is read first and kept true.** One page per part:

@@ -10,3 +10,4 @@ What the owner and agents have agreed. Follow these; change one only through a n
 | [D-0002](D-0002-no-real-data.md) | Real data never enters the repo; privacy follows India's DPDP Act | agreed | 2026-12-09 |
 | [D-0003](D-0003-tech-stack.md) | Tech stack - Astro 7, Tailwind CSS v4, no UI framework, native animation, Cloudflare | agreed | 2026-12-09 |
 | [D-0004](D-0004-design-source-of-truth.md) | DESIGN.md is the source of truth for the website's look, copy and motion | agreed | 2026-12-09 |
+| [D-0005](D-0005-reference-copies.md) | Keep read-only copies of useful outside projects in reference/ (first - slop-guard) | agreed | 2026-12-09 |
