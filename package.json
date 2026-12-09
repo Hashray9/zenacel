@@ -1,0 +1,13 @@
+{
+  "name": "zenacel",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node scripts/check-all.mjs",
+    "status": "node scripts/automation/status.mjs",
+    "knowledge:index": "node scripts/knowledge/build-indexes.mjs",
+    "knowledge:next-id": "node scripts/knowledge/next-id.mjs"
+  }
+}

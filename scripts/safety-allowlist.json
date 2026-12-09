@@ -1,0 +1,30 @@
+{
+  "_comment": "Fake sample values that may appear in the repo. Real data must never be added here. Protected file.",
+  "values": [
+    "+1 555 010 0000",
+    "+91 90000 00000",
+    "9000000000"
+  ],
+  "emailDomains": [
+    "example.com",
+    "example.org",
+    "example.net",
+    "zenacel.com",
+    "anthropic.com",
+    "users.noreply.github.com"
+  ],
+  "imageFolders": [
+    "assets/",
+    "public/",
+    "docs/images/",
+    "samples/images/"
+  ],
+  "skipFiles": [
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "Cargo.lock",
+    "uv.lock",
+    "poetry.lock"
+  ]
+}

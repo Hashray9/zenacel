@@ -1,0 +1,11 @@
+# Agent registry
+
+Every session adds one row when it starts. Names come from
+`node scripts/knowledge/next-id.mjs agent <role>`.
+Roles: Architect, Builder (and one <Lane>Builder series per lane when lanes
+are on), Explorer, Reviewer, ControlRoom, BrainKeeper. Add rows only at the
+end; never change an old row (git keeps both sides' new rows by itself).
+
+| Name | Role | Date | Task | Session |
+| --- | --- | --- | --- | --- |
+| Architect-001 | Architect | 2026-12-09 | Set-up: Second Brain system, stack and privacy decisions | local VS Code session |

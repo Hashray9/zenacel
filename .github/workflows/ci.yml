@@ -1,0 +1,132 @@
+name: CI
+
+# Drafts are skipped (builders checkpoint freely at zero cost). A ready PR runs
+# `check` (npm test) and `policy` (rules taken from main). Every push to main
+# runs `check` and `direct-push` (main only changes through merged PRs).
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Decide scope (docs-only changes skip the heavy steps)
+        id: scope
+        shell: bash
+        run: |
+          scope=full
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            files="$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")"
+            if [ -n "$files" ] && ! echo "$files" | grep -qvE '^docs/' && ! echo "$files" | grep -qE '^docs/(automation|brain)/'; then
+              scope=docs
+            fi
+          fi
+          echo "Scope: $scope"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+
+      # ── The stack's own set-up goes here once it is agreed, guarded like this: ──
+      # - uses: actions/setup-python@v5
+      #   if: steps.scope.outputs.scope == 'full'
+      #   with: { python-version-file: .python-version }
+
+      - name: Install npm deps (exact lockfile)
+        run: npm ci --no-audit --no-fund
+
+      - name: npm test
+        run: npm test -- --scope=${{ steps.scope.outputs.scope }}
+
+  policy:
+    name: policy
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Policy check (rules from main, never from the PR)
+        shell: bash
+        run: |
+          git fetch --no-tags origin main
+          git worktree add ../main-tools origin/main
+          if [ ! -f ../main-tools/scripts/automation/policy.mjs ]; then
+            echo "main has no policy script yet (bootstrap): nothing to enforce"
+            exit 0
+          fi
+          flags=""
+          if [ "${{ contains(github.event.pull_request.labels.*.name, 'human-approved') }}" = "true" ]; then
+            flags="--human-approved"
+          fi
+          node ../main-tools/scripts/automation/policy.mjs --base origin/main --head HEAD $flags
+
+  direct-push:
+    name: direct-push
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # The first commits set up the pipeline itself and may be pushed directly.
+      BOOTSTRAP_MAX_COMMITS: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Every commit on main must come from a merged PR
+        shell: bash
+        run: |
+          before="${{ github.event.before }}"
+          if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ]; then
+            commits="$(git rev-list HEAD)"
+          else
+            commits="$(git rev-list "$before..HEAD")"
+          fi
+          bad=0
+          for sha in $commits; do
+            position="$(git rev-list --count "$sha")"
+            if [ "$position" -le "$BOOTSTRAP_MAX_COMMITS" ]; then
+              echo "ok  $sha (bootstrap commit #$position)"
+              continue
+            fi
+            merged="$(gh api "repos/${{ github.repository }}/commits/$sha/pulls" --jq '[.[] | select(.merged_at != null)] | length')"
+            if [ "$merged" -ge 1 ]; then
+              echo "ok  $sha (from a merged PR)"
+            else
+              echo "::error::$sha landed on main without a merged PR"
+              bad=1
+            fi
+          done
+          exit $bad

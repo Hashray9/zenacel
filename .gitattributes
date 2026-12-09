@@ -1,0 +1,12 @@
+# Same line endings everywhere (Windows laptop, Linux cloud sessions, CI).
+* text=auto eol=lf
+*.sh text eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.pdf binary
+
+# Rows are only ever added at the end: keep both sides' new rows instead of
+# stopping at a merge conflict when two sessions add a row at once.
+docs/agents/REGISTRY.md merge=union
