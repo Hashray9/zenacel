@@ -22,7 +22,10 @@ export default {
   stackSteps: [
     { name: 'Astro check (types)', cmd: 'npx', args: ['astro', 'check'], heavy: true },
     { name: 'Prettier (format)', cmd: 'npm', args: ['run', 'format:check'], heavy: true },
+    { name: 'Stylelint (theme values)', cmd: 'npm', args: ['run', 'lint:css'], heavy: true },
     { name: 'Astro build', cmd: 'npm', args: ['run', 'build'], heavy: true },
+    // after the build: some guarantees read dist/client
+    { name: 'Site guarantees', cmd: 'npm', args: ['run', 'test:site'], heavy: true },
   ],
 
   /** Changes here always go to the owner ("approve PR #N"). */
