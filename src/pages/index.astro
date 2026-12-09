@@ -1,0 +1,13 @@
+---
+// T-01 dry run: the hero statement in the right fonts on the page background.
+// T-03 to T-06 replace this with the real sections.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../content/site';
+---
+
+<BaseLayout>
+  <main class="max-w-page px-gutter py-hero mx-auto">
+    <p class="text-mono text-sub max-w-page font-mono">{site.hero.intro}</p>
+    <h1 class="text-hero mt-row text-balance">{site.hero.statement}</h1>
+  </main>
+</BaseLayout>

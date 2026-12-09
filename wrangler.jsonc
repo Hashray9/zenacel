@@ -1,0 +1,8 @@
+// Cloudflare Workers settings. The Astro adapter adds the rest at build time
+// (static files from dist/client). `name` must match the Worker's name in the
+// Cloudflare dashboard (docs/product/CLOUDFLARE_SETUP.md).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zenacel",
+  "compatibility_date": "2026-12-01",
+}

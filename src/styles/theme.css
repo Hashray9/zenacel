@@ -1,0 +1,177 @@
+/*
+ * The theme: every design value of the site lives here (CLAUDE.md rule 1).
+ * Source: DESIGN.md §3 (colours), §4 (type), §5 (layout and spacing).
+ * Components use the Tailwind classes these tokens create (bg-bg, text-ink,
+ * text-hero, py-section, max-w-page…); scripts read the CSS variables.
+ * Sizes are in rem (16px = 1rem) so they follow the visitor's font setting;
+ * each comment gives the px value from DESIGN.md.
+ */
+@import 'tailwindcss';
+
+/* `static`: emit every variable even if no class uses it yet (scripts read them). */
+@theme static {
+  /* ── Tailwind's defaults removed: only these values exist ── */
+  --color-*: initial;
+  --radius-*: initial;
+  --font-*: initial;
+  --breakpoint-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  /* ── §3 Colours (dark theme only) ── */
+  --color-bg: #0a0a0a; /* page background */
+  --color-ink: #f2f2f2; /* primary text, logo lines, white panels, button lines */
+  --color-sub: #8c8c8c; /* secondary text, labels, numbers */
+  --color-ln: #1f1f1f; /* section rules, header border */
+  --color-ln2: #333333; /* inner rules, input underlines, placeholder borders */
+  --color-panel-num: #6e6e6e; /* small numbers inside white panels */
+
+  /* ── §2 Sharp corners: the only radius is 0 ── */
+  --radius-none: 0;
+
+  /* ── §4 Fonts (files and fallbacks come from the Astro Fonts API, astro.config.mjs) ── */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-lekton);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ── §4 Type scale: text-<name> sets size, line height and letter spacing ── */
+  /* Hero statement (h1): clamp(40px, 5.2vw, 74px), 500 */
+  --text-hero: clamp(2.5rem, 5.2vw, 4.625rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: -0.035em;
+  --text-hero--font-weight: 500;
+  /* Principle word (Fast / Reliable / Yours): clamp(48px, 6vw, 88px), 600 */
+  --text-principle: clamp(3rem, 6vw, 5.5rem);
+  --text-principle--line-height: 0.98;
+  --text-principle--letter-spacing: -0.045em;
+  --text-principle--font-weight: 600;
+  /* Contact email: clamp(30px, 4.4vw, 60px), 500 */
+  --text-email: clamp(1.875rem, 4.4vw, 3.75rem);
+  --text-email--line-height: 1.1;
+  --text-email--letter-spacing: -0.035em;
+  --text-email--font-weight: 500;
+  /* Lead paragraph ("What" row): clamp(22px, 2.2vw, 30px), 400 */
+  --text-lead: clamp(1.375rem, 2.2vw, 1.875rem);
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: -0.015em;
+  --text-lead--font-weight: 400;
+  /* Service name: clamp(24px, 2.4vw, 32px), 500 */
+  --text-service: clamp(1.5rem, 2.4vw, 2rem);
+  --text-service--line-height: 1.15;
+  --text-service--letter-spacing: -0.025em;
+  --text-service--font-weight: 500;
+  /* Panel text: clamp(19px, 1.7vw, 23px), 400 */
+  --text-panel: clamp(1.1875rem, 1.7vw, 1.4375rem);
+  --text-panel--line-height: 1.45;
+  --text-panel--letter-spacing: -0.01em;
+  --text-panel--font-weight: 400;
+  /* Section label (h2): 22px, 500 */
+  --text-label: 1.375rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: -0.01em;
+  --text-label--font-weight: 500;
+  /* Step title: 22px, 500 */
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.3;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 500;
+  /* FAQ question: 20px, 500 */
+  --text-question: 1.25rem;
+  --text-question--line-height: 1.3;
+  --text-question--letter-spacing: -0.015em;
+  --text-question--font-weight: 500;
+  /* Body: 18px */
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0;
+  /* Body in lists: 17px (DESIGN.md: 16–17px) */
+  --text-list: 1.0625rem;
+  --text-list--line-height: 1.6;
+  --text-list--letter-spacing: 0;
+  /* Header nav: 16px */
+  --text-nav: 1rem;
+  --text-nav--line-height: 1.6;
+  /* Mono labels (Lekton): 15px */
+  --text-mono: 0.9375rem;
+  --text-mono--line-height: 1.6;
+  --text-mono--letter-spacing: 0.01em;
+  /* Mono in placeholders, line-link label: 14px */
+  --text-mono-sm: 0.875rem;
+  --text-mono-sm--line-height: 1.6;
+  --text-mono-sm--letter-spacing: 0.01em;
+
+  /* ── §5 Layout: widths (max-w-<name>) ── */
+  --container-page: 77.5rem; /* 1240px page container */
+  --container-logo: 28.75rem; /* 460px hero logo drawing */
+  --container-logo-sm: 21.25rem; /* 340px hero logo drawing at ≤ 960px */
+  --container-answer: 42em; /* FAQ answer */
+
+  /* ── §5 Layout: spacing (p-, m-, gap-, h-, w-<name>) ── */
+  --spacing-gutter: max(4vw, 1.25rem); /* container side padding: max(4vw, 20px) */
+  --spacing-header: 4.75rem; /* 76px sticky header */
+  --spacing-scroll: 5rem; /* about 80px anchor scroll offset (§10) */
+  --spacing-section: clamp(4.5rem, 9vw, 8.125rem); /* row padding clamp(72px, 9vw, 130px) */
+  --spacing-hero: clamp(5rem, 10vw, 8.75rem); /* hero padding clamp(80px, 10vw, 140px) */
+  --spacing-row: 2.5rem; /* 40px gap in rows and the hero */
+  --spacing-nav: 2.25rem; /* 36px between nav links */
+  --spacing-logo-gap: 0.75rem; /* 12px between mark and wordmark */
+  --spacing-mark-w: 1.375rem; /* header mark 22px wide */
+  --spacing-mark-h: 1.5rem; /* header mark 24px tall */
+  --spacing-wordmark-w: 6.5rem; /* header wordmark 104px wide */
+  --spacing-wordmark-h: 0.9375rem; /* header wordmark 15px tall */
+  --spacing-number: 3.5rem; /* 56px number column in service rows */
+  --spacing-principle: 3.5rem; /* 56px between principle rows */
+  --spacing-panel: clamp(1.75rem, 3.4vw, 3rem); /* panel padding clamp(28px, 3.4vw, 48px) */
+  --spacing-panel-min: 17.5rem; /* 280px panel min height */
+  --spacing-placeholder-min: 21.25rem; /* 340px work placeholder min height */
+  --spacing-step: 2.75rem; /* 44px from step number to title */
+  --spacing-link-label: 0.875rem; /* 14px from the link line to its label */
+  --spacing-link: 11.875rem; /* 190px line link */
+  --spacing-link-hover: 16.25rem; /* 260px line link on hover */
+  --spacing-rule: 1px; /* hairline rules */
+  --spacing-rule-bold: 2px; /* link line, footer heading rule, email underline */
+  --spacing-focus: 4px; /* focus outline offset */
+
+  /* ── §5 Breakpoints (desktop first: use max-md: and max-sm:) ── */
+  /* max-md: = 960px or narrower, max-sm: = 640px or narrower */
+  --breakpoint-sm: 40.0625rem; /* 641px */
+  --breakpoint-md: 60.0625rem; /* 961px */
+
+  /* ── §6 Motion (used from T-03 on) ── */
+  --ease-draw: cubic-bezier(0.6, 0, 0.2, 1); /* logo edges */
+  --duration-link: 350ms; /* line link grows */
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: var(--spacing-scroll);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* §6 Focus: 1px ink outline, 4px offset, square */
+  :focus-visible {
+    outline: var(--spacing-rule) solid var(--color-ink);
+    outline-offset: var(--spacing-focus);
+    border-radius: var(--radius-none);
+  }
+}
