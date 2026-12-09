@@ -6,19 +6,22 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-09, Builder-002, T-02 in progress)
-Branch `claude/t02-content-guards`, draft PR. Plan:
-1. `src/content/site.ts`: every word of `DESIGN.md` §7 (D-0007 applied) plus
-   §6 labels and the reference page's screen-reader labels.
-2. Guarantee tests (`tests/guarantees/`, `node --test`, no library): content
-   matches DESIGN.md / reference; built page text comes only from the content
-   file; no radius anywhere (source and built CSS); the style guards still
-   catch `#ff0000`, `py-[130px]`, raw px and a radius.
-3. Stylelint (+ postcss-html for `.astro`) refusing raw colours, units and
-   radii outside `theme.css`.
-4. Theme: also reset Tailwind's default text, leading, tracking, container,
-   ease and animate scales.
-Protected files change (package.json, project.config.mjs): owner approval.
+## Current state (2026-12-09, Builder-002, T-02 ready for review)
+- Built on `claude/t02-content-guards`: `src/content/site.ts` holds every
+  word (§7 with D-0007, §6 labels, reference screen-reader labels);
+  `tests/guarantees/` (node --test + parse5): content matches DESIGN.md,
+  built page text only from the content file, no radius, style guards work;
+  Stylelint (core rules + postcss-html) refuses raw values outside the
+  theme; theme drops more Tailwind default scales.
+- `npm test` order: ... Prettier, Stylelint, Astro build, Site guarantees.
+- Protected files changed (package.json, project.config.mjs): owner approval.
+- Knowledge: INS-0004 (how to write components so the text test passes),
+  P-0001 proposed (flag Tailwind classes that do nothing).
+- For T-03: render every string as its own text node; the arrow is
+  `site.arrow` in an `aria-hidden` span; check how "→" looks (INS-0003).
+- For T-06: the "form not connected yet" wording is not in DESIGN.md: ask
+  the owner, add it to DESIGN.md, then to the content file (INS-0004).
+- Next: T-03 (header and footer).
 
 ## Earlier state (2026-12-09, Builder-001, T-01 merged as PR #3)
 - Built on `claude/t01-foundation`: Astro 7.4.14 + Tailwind 4.3.5 +

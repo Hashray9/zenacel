@@ -29,7 +29,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   labels (`pr-tools.mjs ensure-labels`). *Works when:* `npm test` and CI are
   green and the owner opens the preview on their phone. *Small on purpose:
   proves the loop phone → PR → review → merge.*
-- [ ] **T-02 Theme and content guards.** One content file holding every word
+- [x] **T-02 Theme and content guards.** One content file holding every word
   from §7 (with D-0007's changes); a test that the page text matches it; a
   test that no `rounded-*` class or non-zero radius appears; Stylelint (or an
   equivalent check) refusing raw values outside `theme.css`. *Works when:* a
@@ -76,3 +76,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 
 ## Log
 - 2026-12-09 T-01 done by Builder-001: Astro 7.4 + Tailwind v4 + Cloudflare adapter, theme tokens, bundled fonts, one plain page, Cloudflare guide (INS-0003).
+- 2026-12-09 T-02 done by Builder-002: content file with every word, guarantee tests (text, radius, guards), Stylelint, stricter theme (INS-0004, P-0001 proposed).
