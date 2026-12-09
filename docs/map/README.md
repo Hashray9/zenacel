@@ -11,7 +11,7 @@ the map points to them, so you read only what you need.
   in the same PR.
 
 ## The whole product on one screen
-*Planned (D-0006); nothing is built yet.*
+*Planned (D-0006). Built so far: the foundation (T-01), one plain page on Cloudflare.*
 ```mermaid
 flowchart LR
   V[Visitor's browser] -->|static pages| CF[Cloudflare hosting<br/>zenacel.com]
@@ -26,6 +26,7 @@ flowchart LR
 | Page | Covers | Main code |
 | --- | --- | --- |
 | (one page per part, from `_PAGE_TEMPLATE.md`, as parts are built) | | |
+| [Foundation](foundation.md) | build, theme tokens, fonts, Cloudflare hosting, `npm test` stack checks | `astro.config.mjs`, `src/styles/theme.css`, `src/layouts/BaseLayout.astro` |
 | [Not built yet](not-built-yet.md) | what is planned, paused or missing, and where each piece will plug in | none |
 
 ## Things that break the product if forgotten

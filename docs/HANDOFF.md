@@ -6,7 +6,21 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-09, Architect-001, plan approved)
+## Current state (2026-12-09, Builder-001, T-01 ready for review)
+- Built on `claude/t01-foundation`: Astro 7.4.14 + Tailwind 4.3.5 +
+  `@astrojs/cloudflare` 14.4.10, TypeScript 6 strict; `src/styles/theme.css`
+  (every token of `DESIGN.md` §3–§5, Tailwind defaults removed); Inter and
+  Lekton bundled from `@fontsource` (Latin only); one plain page with the
+  hero statement; `stackSteps` = astro check, Prettier, build; `.nvmrc`
+  22.23.4; `wrangler.jsonc`; owner guide `docs/product/CLOUDFLARE_SETUP.md`.
+- Map: `docs/map/foundation.md` (new). Insight: INS-0003.
+- Protected files changed (package.json, .nvmrc, .gitignore, CI,
+  project.config.mjs): the PR needs the owner's `approve PR #N`.
+- Owner to do: connect Cloudflare (guide above) so PRs get preview links.
+- Next: T-02 (content file with all of §7, text and radius guards).
+  Breakpoints are desktop first: `max-md:` (≤ 960 px), `max-sm:` (≤ 640 px).
+
+## Earlier state (2026-12-09, Architect-001, plan approved)
 - Set-up done: repo settings, Claude GitHub App, cloud environment `zenacel`,
   PR-agent routine, merge switch on (3 green CI runs on main).
 - Plan approved (D-0006): `docs/product/REQUIREMENTS.md`, `docs/BUILD_PLAN.md`

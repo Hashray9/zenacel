@@ -10,6 +10,6 @@ step-by-step guide (`docs/product/<SERVICE>_SETUP.md`).
 | GitHub | code, CI, PRs | free (private repo) | owner | none needed (Claude GitHub App) | `docs/automation/SETUP.md` | done |
 | Claude Code | agents, routines | owner's plan | owner | none | `docs/automation/SETUP.md` | done |
 | GoDaddy | registrar for zenacel.com | domain renewal (yearly, paid; already owned) | owner | GoDaddy account | `DOMAIN_SETUP.md` (T-10) | owned |
-| Cloudflare | hosting, previews, DNS, Turnstile, Web Analytics | free (static requests unlimited) | owner | Cloudflare dashboard (secrets for T-11) | `CLOUDFLARE_SETUP.md` (T-01) | needed at T-01 |
+| Cloudflare | hosting, previews, DNS, Turnstile, Web Analytics | free (static requests unlimited; builds: 3,000 minutes/month, one at a time) | owner | Cloudflare dashboard (secrets for T-11) | `CLOUDFLARE_SETUP.md` (T-01) | guide ready; owner connects the repo |
 | Resend | sends contact-form emails | free: 3,000 emails/month, 100/day | owner | Cloudflare secret `RESEND_API_KEY` | `RESEND_SETUP.md` (T-11) | waits for Q-0001 |
 | Email inbox | receives messages for hello@zenacel.com | to decide (Q-0001; free forwarding recommended) | owner | n/a | Q-0001 | open |

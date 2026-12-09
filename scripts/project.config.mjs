@@ -19,7 +19,11 @@ export default {
    *   { name: 'Python tests', cmd: 'uv', args: ['run', 'pytest', '-q'], heavy: true },
    *   { name: 'Web app checks', cmd: 'npm', args: ['--prefix', 'web', 'run', 'check'], heavy: true },
    */
-  stackSteps: [],
+  stackSteps: [
+    { name: 'Astro check (types)', cmd: 'npx', args: ['astro', 'check'], heavy: true },
+    { name: 'Prettier (format)', cmd: 'npm', args: ['run', 'format:check'], heavy: true },
+    { name: 'Astro build', cmd: 'npm', args: ['run', 'build'], heavy: true },
+  ],
 
   /** Changes here always go to the owner ("approve PR #N"). */
   protected: [
@@ -35,6 +39,8 @@ export default {
     /^\.gitattributes$/,
     /^\.gitignore$/,
     /^reference\//, // read-only copies of outside projects (D-0005)
+    /^tsconfig\.json$/, // TypeScript strict (CLAUDE.md architecture)
+    /^wrangler\.jsonc$/, // the live Cloudflare Worker's name and settings
     // add the stack's pins, e.g. /^rust-toolchain\.toml$/, /^\.python-version$/, /^eas\.json$/
   ],
 

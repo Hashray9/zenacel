@@ -1,5 +1,8 @@
 node_modules/
 dist/
+# Astro's generated types and Wrangler's local state (rebuilt on every run)
+.astro/
+.wrangler/
 build/
 .next/
 target/

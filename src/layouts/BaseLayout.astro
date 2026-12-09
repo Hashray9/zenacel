@@ -1,0 +1,31 @@
+---
+// The page shell: language, title, description, the two self-hosted fonts
+// (Astro Fonts API) and the theme. Every page uses it.
+import { Font } from 'astro:assets';
+import '../styles/theme.css';
+import { site } from '../content/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.meta.title, description = site.meta.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <!-- Preload only what the first screen needs: body (400) and headline (500). -->
+    <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 500 }]} />
+    <Font cssVariable="--font-lekton" />
+  </head>
+  <body class="bg-bg text-ink min-h-dvh font-sans">
+    <slot />
+  </body>
+</html>

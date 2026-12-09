@@ -32,6 +32,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          cache: npm
 
       - name: Decide scope (docs-only changes skip the heavy steps)
         id: scope
@@ -47,11 +48,8 @@ jobs:
           echo "Scope: $scope"
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
 
-      # ── The stack's own set-up goes here once it is agreed, guarded like this: ──
-      # - uses: actions/setup-python@v5
-      #   if: steps.scope.outputs.scope == 'full'
-      #   with: { python-version-file: .python-version }
-
+      # The stack (Astro, Tailwind, Prettier, Wrangler) is all npm packages:
+      # `npm ci` below installs it, and `npm test` runs its checks (stackSteps).
       - name: Install npm deps (exact lockfile)
         run: npm ci --no-audit --no-fund
 

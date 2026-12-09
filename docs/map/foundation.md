@@ -1,0 +1,71 @@
+# Foundation: build, theme, fonts, hosting
+
+*Last updated: 2026-12-09, Builder-001 (T-01: first version).* Back to the [map](README.md).
+
+## What it is
+The base every section stands on: Astro builds static HTML from `src/`,
+Tailwind turns the theme tokens into classes, the two fonts are bundled with
+the site, and Cloudflare serves the result. Version 1 shows one plain page
+(the hero statement) to prove the loop phone → PR → review → merge.
+
+## How it works
+```mermaid
+flowchart LR
+  T[src/styles/theme.css<br/>every design value] --> TW[Tailwind v4<br/>Vite plugin]
+  C[src/content/site.ts<br/>every word] --> P[src/pages/index.astro]
+  L[src/layouts/BaseLayout.astro<br/>head, fonts, theme] --> P
+  F[@fontsource/inter, /lekton<br/>in node_modules] -->|Astro Fonts API,<br/>5 Latin files| L
+  TW --> B[astro build]
+  P --> B
+  B --> D[dist/client<br/>static files]
+  D -->|wrangler deploy<br/>Workers Builds| CF[Cloudflare Worker 'zenacel'<br/>live + preview per PR]
+```
+
+## Connects to
+- Every future section (T-03 to T-07) uses `BaseLayout.astro`, theme classes
+  and `src/content/site.ts`.
+- `npm test` runs `astro check`, Prettier and `astro build` (`stackSteps` in
+  `scripts/project.config.mjs`).
+- Hosting set-up for the owner: `docs/product/CLOUDFLARE_SETUP.md`.
+
+## Rules that must not break
+1. Design values only in `theme.css` (CLAUDE.md rule 1). Tailwind's default
+   colours, radii, fonts, shadows and breakpoints are removed there, so a
+   class like `text-red-500`, `rounded-lg` or `shadow` produces nothing.
+2. Breakpoints are **desktop first**: use `max-md:` (960 px or narrower) and
+   `max-sm:` (640 px or narrower), matching `DESIGN.md` §5.
+3. Fonts never come from a font server at build time: only the pinned
+   `@fontsource` files listed in `astro.config.mjs`.
+4. `wrangler.jsonc` `name` stays `zenacel` (the Cloudflare Worker's name).
+
+## Edge cases and how they are handled
+| Case | What happens | Where |
+| --- | --- | --- |
+| Network blocked during the build | Fonts still bundle (local files); only Wrangler's optional location lookup logs an error and falls back | `astro.config.mjs` |
+| A font file missing (package changed) | The build fails, not silently ships without it | Astro local font provider |
+| Visitor has a larger default font size | Sizes are in rem, so text and spacing grow with it | `theme.css` |
+| Visitor prefers reduced motion | Smooth scrolling is off | `theme.css` base layer |
+| A character outside Latin (e.g. the "→" arrow) | Shown in the fallback font; check in T-03 when the line link arrives | `astro.config.mjs` |
+
+## Decisions made while building
+| Date | Decision | Why | Source |
+| --- | --- | --- | --- |
+| 2026-12-09 | TypeScript 6, not 7 | `@astrojs/check` 0.9.12 accepts only TypeScript 5 or 6 | npm peer dependencies |
+| 2026-12-09 | Fonts from `@fontsource` packages with Astro's `local` provider, Latin files only | The Google provider fetched at build time and silently shipped no fonts when blocked; the `npm` provider preloaded 21 files (every alphabet) | INS-0003 |
+| 2026-12-09 | Preload only Inter 400 and 500 | The first screen uses those two; about 48 KB | `BaseLayout.astro` |
+| 2026-12-09 | Adapter with `imageService: 'passthrough'` and `session: false` | The defaults add a Cloudflare Images binding and a KV store the site does not use | INS-0003 |
+| 2026-12-09 | Sizes in rem (DESIGN.md px ÷ 16) | Same look at the default size; respects the visitor's font setting | `theme.css` comments give the px |
+| 2026-12-09 | `src/content/site.ts` starts now with the hero words only | Keeps rule 2 true from day one; T-02 adds the rest | `CLAUDE.md` rule 2 |
+| 2026-12-09 | `tsconfig.json` and `wrangler.jsonc` added to protected paths | One holds "TypeScript strict", the other controls the live deploy | `scripts/project.config.mjs` |
+| 2026-12-09 | `.nvmrc` = 22.23.4 exactly | Astro 7.4's minimum; nvm and Cloudflare read it | D-0003 |
+
+## Watch out (cost, speed, size)
+- Fonts: 5 files, about 90 KB in total, 2 preloaded. Adding a weight adds
+  about 24 KB (Inter) or 9 KB (Lekton).
+- Page JavaScript: none yet. Budget under 50 KB (rule 3).
+- Cloudflare free builds: 3,000 minutes a month, one at a time.
+
+## Code and detail
+- `astro.config.mjs`, `wrangler.jsonc`, `tsconfig.json`, `.prettierrc.json`
+- `src/styles/theme.css`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/content/site.ts`
+- `DESIGN.md` §3–§5 · D-0003 · INS-0001, INS-0003
