@@ -1,12 +1,11 @@
 # Not built yet
 
-*Last updated: 2026-12-09, Builder-001 (T-01 built: foundation moved to its own page). Before: 2026-12-09, Architect-001 (first plan).*
+*Last updated: 2026-12-09, Builder-002 (T-02 built: content and guards). Before: 2026-12-09, Builder-001 (T-01 built). Before: 2026-12-09, Architect-001 (first plan).*
 
-The foundation exists (T-01, [foundation](foundation.md)): one plain page. Planned parts and where they plug in:
+The foundation, content file and guards exist (T-01, T-02, [foundation](foundation.md)): one plain page. Planned parts and where they plug in:
 
 | Part | Task | Where it will live | Notes |
 | --- | --- | --- | --- |
-| Content file, guards | T-02 | `src/content/` | every word from `DESIGN.md` §7 |
 | Header, footer, line link | T-03 | `src/components/` | |
 | Hero (logo drawing, dot grid) | T-04 | `src/components/`, `src/scripts/` | |
 | What, Services, Why, Process | T-05 | `src/components/` | |

@@ -19,6 +19,15 @@
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --container-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --blur-*: initial;
+  --perspective-*: initial;
+  --aspect-*: initial;
 
   /* ── §3 Colours (dark theme only) ── */
   --color-bg: #0a0a0a; /* page background */
@@ -110,6 +119,7 @@
   --container-logo: 28.75rem; /* 460px hero logo drawing */
   --container-logo-sm: 21.25rem; /* 340px hero logo drawing at ≤ 960px */
   --container-answer: 42em; /* FAQ answer */
+  --aspect-work: 16 / 10; /* project images, 1600 x 1000 */
 
   /* ── §5 Layout: spacing (p-, m-, gap-, h-, w-<name>) ── */
   --spacing-gutter: max(4vw, 1.25rem); /* container side padding: max(4vw, 20px) */

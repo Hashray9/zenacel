@@ -26,7 +26,7 @@ flowchart LR
 | Page | Covers | Main code |
 | --- | --- | --- |
 | (one page per part, from `_PAGE_TEMPLATE.md`, as parts are built) | | |
-| [Foundation](foundation.md) | build, theme tokens, fonts, Cloudflare hosting, `npm test` stack checks | `astro.config.mjs`, `src/styles/theme.css`, `src/layouts/BaseLayout.astro` |
+| [Foundation](foundation.md) | build, theme tokens, fonts, Cloudflare hosting, content file, copy and style guards | `astro.config.mjs`, `src/styles/theme.css`, `src/layouts/BaseLayout.astro` |
 | [Not built yet](not-built-yet.md) | what is planned, paused or missing, and where each piece will plug in | none |
 
 ## Things that break the product if forgotten

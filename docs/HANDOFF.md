@@ -6,7 +6,24 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-09, Builder-001, T-01 ready for review)
+## Current state (2026-12-09, Builder-002, T-02 ready for review)
+- Built on `claude/t02-content-guards`: `src/content/site.ts` holds every
+  word (§7 with D-0007, §6 labels, reference screen-reader labels);
+  `tests/guarantees/` (node --test + parse5): content matches DESIGN.md,
+  built page text only from the content file, no radius, style guards work;
+  Stylelint (core rules + postcss-html) refuses raw values outside the
+  theme; theme drops more Tailwind default scales.
+- `npm test` order: ... Prettier, Stylelint, Astro build, Site guarantees.
+- Protected files changed (package.json, project.config.mjs): owner approval.
+- Knowledge: INS-0004 (how to write components so the text test passes),
+  P-0001 proposed (flag Tailwind classes that do nothing).
+- For T-03: render every string as its own text node; the arrow is
+  `site.arrow` in an `aria-hidden` span; check how "→" looks (INS-0003).
+- For T-06: the "form not connected yet" wording is not in DESIGN.md: ask
+  the owner, add it to DESIGN.md, then to the content file (INS-0004).
+- Next: T-03 (header and footer).
+
+## Earlier state (2026-12-09, Builder-001, T-01 merged as PR #3)
 - Built on `claude/t01-foundation`: Astro 7.4.14 + Tailwind 4.3.5 +
   `@astrojs/cloudflare` 14.4.10, TypeScript 6 strict; `src/styles/theme.css`
   (every token of `DESIGN.md` §3–§5, Tailwind defaults removed); Inter and

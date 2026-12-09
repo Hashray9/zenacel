@@ -9,3 +9,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0001](INS-0001-stack-research.md) | The website's design needs almost no libraries; Astro 7 + Tailwind v4 on Cloudflare, all free | Architect-001 | 2026-12-09 | light | medium |
 | [INS-0002](INS-0002-ci-needs-lockfile-from-day-one.md) | CI failed on the first pushes - npm ci needs package-lock.json even with no libraries | Architect-001 | 2026-12-09 | light | high |
 | [INS-0003](INS-0003-astro-fonts-and-cloudflare-defaults.md) | Astro's Google font provider fails silently offline; bundle Latin files from @fontsource and switch off the adapter's unused Cloudflare bindings | Builder-001 | 2026-12-09 | light | high |
+| [INS-0004](INS-0004-content-and-style-guards.md) | How the copy and style guards work, and the one gap left (classes that do nothing) | Builder-002 | 2026-12-09 | light | high |

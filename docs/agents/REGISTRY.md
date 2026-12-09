@@ -10,3 +10,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | --- | --- | --- | --- | --- |
 | Architect-001 | Architect | 2026-12-09 | Set-up: Second Brain system, stack and privacy decisions | local VS Code session |
 | Builder-001 | Builder | 2026-12-09 | T-01 Foundation and dry run | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |
+| Builder-002 | Builder | 2026-12-09 | T-02 Theme and content guards | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |

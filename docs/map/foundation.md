@@ -1,12 +1,13 @@
-# Foundation: build, theme, fonts, hosting
+# Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-09, Builder-001 (T-01: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme). Before: 2026-12-09, Builder-001 (T-01: first version).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
 Tailwind turns the theme tokens into classes, the two fonts are bundled with
 the site, and Cloudflare serves the result. Version 1 shows one plain page
-(the hero statement) to prove the loop phone → PR → review → merge.
+(the hero statement). `npm test` guards the design: every word from one
+content file, every design value from the theme, no rounded corners.
 
 ## How it works
 ```mermaid
@@ -18,6 +19,9 @@ flowchart LR
   TW --> B[astro build]
   P --> B
   B --> D[dist/client<br/>static files]
+  D --> G[tests/guarantees<br/>page text, radius]
+  C --> G
+  S[Stylelint + project rules] -. refuse raw values .-> P
   D -->|wrangler deploy<br/>Workers Builds| CF[Cloudflare Worker 'zenacel'<br/>live + preview per PR]
 ```
 
@@ -27,6 +31,8 @@ flowchart LR
 - `npm test` runs `astro check`, Prettier and `astro build` (`stackSteps` in
   `scripts/project.config.mjs`).
 - Hosting set-up for the owner: `docs/product/CLOUDFLARE_SETUP.md`.
+- `npm test` also runs Stylelint (before the build) and the guarantee tests
+  in `tests/guarantees/` (after it: some read `dist/client`).
 
 ## Rules that must not break
 1. Design values only in `theme.css` (CLAUDE.md rule 1). Tailwind's default
@@ -37,6 +43,16 @@ flowchart LR
 3. Fonts never come from a font server at build time: only the pinned
    `@fontsource` files listed in `astro.config.mjs`.
 4. `wrangler.jsonc` `name` stays `zenacel` (the Cloudflare Worker's name).
+5. Every visible or spoken text on a built page is exactly one string of
+   `src/content/site.ts`; render each string as its own text node (the "→"
+   is `site.arrow` in its own `aria-hidden` span). INS-0004.
+6. Every content string appears word for word in `DESIGN.md` (or the
+   reference page for labels DESIGN.md does not give). Copy changes start in
+   DESIGN.md, with the owner (D-0004).
+7. Outside `theme.css`, CSS uses only theme variables: no raw units,
+   colours, gradients, radii or shadows (Stylelint). Tailwind's default
+   text, leading, tracking, container, ease, animate, blur, perspective and
+   aspect scales are removed too.
 
 ## Edge cases and how they are handled
 | Case | What happens | Where |
@@ -45,6 +61,8 @@ flowchart LR
 | A font file missing (package changed) | The build fails, not silently ships without it | Astro local font provider |
 | Visitor has a larger default font size | Sizes are in rem, so text and spacing grow with it | `theme.css` |
 | Visitor prefers reduced motion | Smooth scrolling is off | `theme.css` base layer |
+| A component types a word directly | `npm test` fails: "Text not in src/content/site.ts" | `tests/guarantees/page-text-from-content.test.mjs` |
+| A default Tailwind class (`text-xl`, `shadow-lg`) or a typo | Produces no CSS, silently; nothing reports it yet | P-0001 |
 | A character outside Latin (e.g. the "→" arrow) | Shown in the fallback font; check in T-03 when the line link arrives | `astro.config.mjs` |
 
 ## Decisions made while building
@@ -58,6 +76,10 @@ flowchart LR
 | 2026-12-09 | `src/content/site.ts` starts now with the hero words only | Keeps rule 2 true from day one; T-02 adds the rest | `CLAUDE.md` rule 2 |
 | 2026-12-09 | `tsconfig.json` and `wrangler.jsonc` added to protected paths | One holds "TypeScript strict", the other controls the live deploy | `scripts/project.config.mjs` |
 | 2026-12-09 | `.nvmrc` = 22.23.4 exactly | Astro 7.4's minimum; nvm and Cloudflare read it | D-0003 |
+| 2026-12-09 | Tests use Node's own runner (`node --test`) and parse5, no test framework | Enough for file and HTML checks; Playwright arrives in T-08 | INS-0004 |
+| 2026-12-09 | Content strings may come from the reference page when DESIGN.md has no wording (screen-reader labels, the form error) | DESIGN.md is silent there; the reference is the visual spec | `DESIGN.md` header, INS-0004 |
+| 2026-12-09 | Stylelint core rules only (no strict-value plugin) | Core rules cover colours, units, radii, shadows | INS-0004 |
+| 2026-12-09 | Numeric spacing (`p-4`, `gap-2`) kept | DESIGN.md does not name every small gap; multiples of 4 px stay a theme scale | `theme.css` |
 
 ## Watch out (cost, speed, size)
 - Fonts: 5 files, about 90 KB in total, 2 preloaded. Adding a weight adds
@@ -68,4 +90,5 @@ flowchart LR
 ## Code and detail
 - `astro.config.mjs`, `wrangler.jsonc`, `tsconfig.json`, `.prettierrc.json`
 - `src/styles/theme.css`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/content/site.ts`
-- `DESIGN.md` §3–§5 · D-0003 · INS-0001, INS-0003
+- `stylelint.config.mjs`, `tests/guarantees/*.test.mjs`
+- `DESIGN.md` §3–§5, §7 · D-0003, D-0004, D-0007 · INS-0001, INS-0003, INS-0004 · P-0001
