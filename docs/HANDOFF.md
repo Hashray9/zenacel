@@ -6,7 +6,21 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-09, Builder-001, T-01 ready for review)
+## Current state (2026-12-09, Builder-002, T-02 in progress)
+Branch `claude/t02-content-guards`, draft PR. Plan:
+1. `src/content/site.ts`: every word of `DESIGN.md` §7 (D-0007 applied) plus
+   §6 labels and the reference page's screen-reader labels.
+2. Guarantee tests (`tests/guarantees/`, `node --test`, no library): content
+   matches DESIGN.md / reference; built page text comes only from the content
+   file; no radius anywhere (source and built CSS); the style guards still
+   catch `#ff0000`, `py-[130px]`, raw px and a radius.
+3. Stylelint (+ postcss-html for `.astro`) refusing raw colours, units and
+   radii outside `theme.css`.
+4. Theme: also reset Tailwind's default text, leading, tracking, container,
+   ease and animate scales.
+Protected files change (package.json, project.config.mjs): owner approval.
+
+## Earlier state (2026-12-09, Builder-001, T-01 merged as PR #3)
 - Built on `claude/t01-foundation`: Astro 7.4.14 + Tailwind 4.3.5 +
   `@astrojs/cloudflare` 14.4.10, TypeScript 6 strict; `src/styles/theme.css`
   (every token of `DESIGN.md` §3–§5, Tailwind defaults removed); Inter and
