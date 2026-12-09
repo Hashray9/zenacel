@@ -17,7 +17,7 @@ big work into parts (T-07, T-07b, T-07c…). Big features start with a
 All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 (plan) and the project rules in `CLAUDE.md`. Section numbers (§) are `DESIGN.md`'s.
 
-- [ ] **T-01 Foundation and dry run.** Astro 7 (static, TypeScript strict) +
+- [x] **T-01 Foundation and dry run.** Astro 7 (static, TypeScript strict) +
   Tailwind v4 + `@astrojs/cloudflare`; `.nvmrc` raised to the Node version
   Astro needs; `src/styles/theme.css` with every token from §3–§5 (colours,
   type scale, spacing, 0 radius); Inter and Lekton via the Astro Fonts API;
@@ -75,3 +75,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 ### Paused by the owner: not taken by "Build next"
 
 ## Log
+- 2026-12-09 T-01 done by Builder-001: Astro 7.4 + Tailwind v4 + Cloudflare adapter, theme tokens, bundled fonts, one plain page, Cloudflare guide (INS-0003).

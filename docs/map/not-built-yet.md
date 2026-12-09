@@ -1,12 +1,11 @@
 # Not built yet
 
-*Last updated: 2026-12-09, Architect-001 (first plan).*
+*Last updated: 2026-12-09, Builder-001 (T-01 built: foundation moved to its own page). Before: 2026-12-09, Architect-001 (first plan).*
 
-Nothing of the website exists in code yet. Planned parts and where they plug in:
+The foundation exists (T-01, [foundation](foundation.md)): one plain page. Planned parts and where they plug in:
 
 | Part | Task | Where it will live | Notes |
 | --- | --- | --- | --- |
-| Astro project, theme, fonts | T-01 | `src/`, `src/styles/theme.css` | every design value in the theme |
 | Content file, guards | T-02 | `src/content/` | every word from `DESIGN.md` §7 |
 | Header, footer, line link | T-03 | `src/components/` | |
 | Hero (logo drawing, dot grid) | T-04 | `src/components/`, `src/scripts/` | |
