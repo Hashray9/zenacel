@@ -4,6 +4,8 @@
 
 Open questions only the owner can answer. Asked one at a time. Answer with "answer Q-NNNN: ...".
 
-**Open:** none
+**Open:** Q-0001
 
-_None yet._
+| id | title | status | author | date |
+| --- | --- | --- | --- | --- |
+| [Q-0001](Q-0001-contact-inbox.md) | Which inbox should receive contact-form messages and mail sent to hello@zenacel.com? | open | Architect-001 | 2026-12-09 |

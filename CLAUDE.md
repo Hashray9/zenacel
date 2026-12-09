@@ -1,12 +1,15 @@
 # Zenacel: rules for every agent
 
-<!-- Made from the owner's Second Brain (docs/brain/SECOND_BRAIN.md). The Architect
-fills every {{...}} and every "(fill in)" during set-up; delete this comment then. -->
-
 ## The product in one paragraph
-(fill in: what it is, who uses it, where and how, the one thing it must do
-brilliantly. Plain English, 4 to 6 lines.) Read `docs/decisions/` before
-anything else: those are agreed and not up for re-debate.
+The marketing website of **Zenacel Technologies**, a software studio that
+designs, builds and supports custom software for businesses (web apps,
+internal tools, AI agents, automation). One page, read mostly on phones and
+laptops by business owners and managers. It must say clearly what Zenacel
+offers and make it easy to get in touch, in a calm black-and-white design
+where the logo draws itself. **`DESIGN.md` is the source of truth** for look,
+copy and motion (D-0004); requirements: `docs/product/REQUIREMENTS.md`.
+Read `docs/decisions/` before anything else: those are agreed and not up for
+re-debate.
 
 ## The owner
 - Not a programmer; builds with AI agents and drives work from the Claude app
@@ -20,15 +23,36 @@ anything else: those are agreed and not up for re-debate.
 - Nothing irreversible (deleting, paying, publishing, sending to real users)
   without the owner's yes in this session.
 
-## Architecture (fill in once the stack is agreed)
+## Architecture (D-0003, D-0006)
 | Part | Where | Language / tool |
 | --- | --- | --- |
-| (fill in) | `src/` | (fill in) |
+| Pages and sections | `src/pages/`, `src/components/` | Astro 7 components, TypeScript strict, no UI framework |
+| Theme (every design value) | `src/styles/theme.css` | Tailwind CSS v4 `@theme` |
+| Site copy (every word) | `src/content/` | one content file, matching `DESIGN.md` section 7 |
+| Hero animations | `src/scripts/` | plain TypeScript: SVG stroke drawing + canvas dot grid |
+| Contact form endpoint | `src/pages/api/contact.ts` | on-demand route on Cloudflare; Turnstile + Resend (T-11) |
+| Hosting | Cloudflare (Workers static assets) | `@astrojs/cloudflare`; preview link per PR |
+| Browser tests | `tests/` | Playwright + axe; Lighthouse CI |
 
-## Project rules (fill in; enforce what you can in `scripts/project.config.mjs` "rules")
-1. (fill in, e.g. "No business words in `core/`", "Every UI value comes from the theme")
-2. **Tests only grow.** Guarantees live in `tests/guarantees/` (append-only, policy enforces it).
-3. Deterministic tests: no real clock, randomness or network in unit tests; inject them.
+## Project rules (checked by `npm test` where marked)
+1. **Every design value comes from the theme** (`src/styles/theme.css`):
+   no hex/rgb colours and no Tailwind arbitrary values (`py-[130px]`) in
+   components; every radius is 0. *(rules: `no-hard-coded-colours`,
+   `no-tailwind-arbitrary-values`)*
+2. **Every word comes from the content file** and matches `DESIGN.md`; copy
+   changes need the owner (D-0004).
+3. **No UI framework, no animation or smooth-scroll library**; under 50 KB of
+   JavaScript; only `transform`, `opacity`, `stroke-dashoffset` animate;
+   `prefers-reduced-motion` shows the finished logo and a still grid.
+   *(rule: `no-ui-framework-or-animation-library`)*
+4. **Accessible and responsive**: one `h1`, an `h2` per section, labelled
+   fields, visible square focus, no horizontal scroll at 360 px.
+5. **No secrets in browser code**; keys only in Cloudflare's secret settings.
+6. **Writing** (site copy, docs, PRs) follows
+   `reference/slop-guard/RULES_SUMMARY.md`: plain and specific, no hype.
+7. **Tests only grow.** Guarantees live in `tests/guarantees/` (append-only, policy enforces it).
+8. Deterministic tests: no real clock, randomness or network in unit tests;
+   inject them (the hero's random stars take a seed).
 
 ## Data safety
 Real personal or business data never enters the repo: no real names, phone

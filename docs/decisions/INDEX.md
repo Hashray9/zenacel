@@ -11,3 +11,6 @@ What the owner and agents have agreed. Follow these; change one only through a n
 | [D-0003](D-0003-tech-stack.md) | Tech stack - Astro 7, Tailwind CSS v4, no UI framework, native animation, Cloudflare | agreed | 2026-12-09 |
 | [D-0004](D-0004-design-source-of-truth.md) | DESIGN.md is the source of truth for the website's look, copy and motion | agreed | 2026-12-09 |
 | [D-0005](D-0005-reference-copies.md) | Keep read-only copies of useful outside projects in reference/ (first - slop-guard) | agreed | 2026-12-09 |
+| [D-0006](D-0006-website-plan.md) | Version 1 plan - one-page site in 12 tasks, static pages plus one contact endpoint | agreed | 2026-12-09 |
+| [D-0007](D-0007-copy-changes.md) | Hero headline drops "delivered in weeks"; LinkedIn link hidden until a page exists | agreed | 2026-12-09 |
+| [D-0008](D-0008-domain.md) | The site lives at zenacel.com (registered at GoDaddy, DNS moved to Cloudflare in T-10) | agreed | 2026-12-09 |

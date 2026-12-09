@@ -14,10 +14,63 @@ big work into parts (T-07, T-07b, T-07c…). Big features start with a
 
 ## Queue
 
-- [ ] **T-01 Foundation and dry run.** The stack's checks in `npm test`
-  (`stackSteps`), CI set-up for the stack, a "hello world" the owner can see
-  (a preview link or a test build), the first map page. *Small on purpose: it
-  proves the whole loop phone → PR → review → merge.*
+All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
+(plan) and the project rules in `CLAUDE.md`. Section numbers (§) are `DESIGN.md`'s.
+
+- [ ] **T-01 Foundation and dry run.** Astro 7 (static, TypeScript strict) +
+  Tailwind v4 + `@astrojs/cloudflare`; `.nvmrc` raised to the Node version
+  Astro needs; `src/styles/theme.css` with every token from §3–§5 (colours,
+  type scale, spacing, 0 radius); Inter and Lekton via the Astro Fonts API;
+  a plain page showing the hero statement in the right fonts on `--bg`.
+  `stackSteps`: `astro check`, Prettier check (Astro + Tailwind plugins),
+  `astro build`; the CI `check` job installs them. Cloudflare connected to the
+  repo so every PR gets a preview link (owner: free Cloudflare account, guide
+  `docs/product/CLOUDFLARE_SETUP.md`). First map pages. Creates the GitHub
+  labels (`pr-tools.mjs ensure-labels`). *Works when:* `npm test` and CI are
+  green and the owner opens the preview on their phone. *Small on purpose:
+  proves the loop phone → PR → review → merge.*
+- [ ] **T-02 Theme and content guards.** One content file holding every word
+  from §7 (with D-0007's changes); a test that the page text matches it; a
+  test that no `rounded-*` class or non-zero radius appears; Stylelint (or an
+  equivalent check) refusing raw values outside `theme.css`. *Works when:* a
+  deliberate hard-coded colour or `py-[130px]` makes `npm test` fail.
+- [ ] **T-03 Header and footer.** §5 header (sticky, 76 px, logo, nav, current
+  section highlighted, only "Contact" under 640 px), §6 footer (two columns,
+  outlined wordmark, legal line; no LinkedIn, D-0007), the line-link component
+  (§6). Logo via Astro's SVG import from `design/assets/zenacel-logo.svg`.
+- [ ] **T-04 Hero.** §6 hero: intro line, headline "Software built around your
+  business.", line link; the logo drawing (vertices, edges, seeded stars,
+  timings); the canvas dot grid with four moving lines, colours read from
+  theme variables, paused when off-screen or the tab is hidden; reduced motion
+  shows the finished state (§10).
+- [ ] **T-05 Sections.** What, Services (list rows), Why (three principle rows
+  with white panels), Process (four steps, 2×2 and 1-column breakpoints).
+- [ ] **T-06 FAQ and contact form.** Native `<details>` FAQ; contact block
+  (large email, underline fields with Lekton labels, Send line link,
+  `aria-live` message). Checks empty name and invalid email; until T-11 it
+  says the form is not connected yet. Works without JavaScript.
+- [ ] **T-07 Privacy and 404 pages.** Plain-English `/privacy` for India's DPDP
+  Act (what the form collects, why, how long kept, how to ask for deletion,
+  contact), checked against the Act's current notice rules; linked from the
+  footer and beside Send. A 404 page in the same style. *Owner reads the
+  privacy text.*
+- [ ] **T-08 Quality checks.** Playwright screenshots at 360 / 768 / 1280 px
+  (no horizontal scroll at 360), axe accessibility checks, one-`h1` test,
+  Lighthouse CI budgets (performance and accessibility ≥ 95, JS < 50 KB) on
+  ready PRs.
+- [ ] **T-09 Search and sharing.** Title, description, canonical URL,
+  `@astrojs/sitemap`, `robots.txt`, favicon set (§8), Open Graph image
+  1200 × 630 (§8). *Owner looks at the share image.*
+- [ ] **T-10 Connect zenacel.com.** Guide `docs/product/DOMAIN_SETUP.md`: add
+  the site in Cloudflare, check GoDaddy's existing DNS records, switch
+  GoDaddy's nameservers to Cloudflare's, attach the domain to the site, HTTPS
+  on. Follows D-0008. *Owner: about 10 minutes of clicks.*
+- [ ] **T-11 Make the contact form send.** Needs Q-0001. `/api/contact`
+  on-demand route: validate input, verify Turnstile, send with Resend to the
+  chosen inbox; keys in Cloudflare secrets only; `.env.example` lists the
+  names. Guides `TURNSTILE_SETUP.md`, `RESEND_SETUP.md`.
+- [ ] **T-12 Visitor stats.** Cloudflare Web Analytics (no cookies); mention
+  it in the privacy page.
 
 ### Paused by the owner: not taken by "Build next"
 

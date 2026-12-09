@@ -6,7 +6,8 @@ tried by a person; the owner tests them in **rounds** (to save app builds and
 time), not after every PR.
 
 ## What to do when the owner says "test now"
-1. (fill in: how to get the newest version: a preview link, a test build, an install link)
+1. Open the newest version: the live site (zenacel.com, after T-10) or the
+   preview link Cloudflare posts on the pull request, on your phone and laptop.
 2. Go through the list below, top to bottom. Note what worked, what did not,
    with screenshots or the app's "Share report" if it has one.
 3. Send everything in one message: `Build next: test reports`.
