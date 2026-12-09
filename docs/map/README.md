@@ -11,16 +11,32 @@ the map points to them, so you read only what you need.
   in the same PR.
 
 ## The whole product on one screen
-(Fill in: a Mermaid flowchart of the parts and how they talk.)
+*Planned (D-0006); nothing is built yet.*
+```mermaid
+flowchart LR
+  V[Visitor's browser] -->|static pages| CF[Cloudflare hosting<br/>zenacel.com]
+  CF --> P[One page: hero, what, services,<br/>why, process, FAQ, contact]
+  CF --> PR[/privacy, 404/]
+  V -->|contact form POST| API[/api/contact/]
+  API --> T[Turnstile<br/>spam check]
+  API --> R[Resend] --> I[Owner's inbox<br/>Q-0001]
+```
 
 ## Pages
 | Page | Covers | Main code |
 | --- | --- | --- |
-| (fill in as parts are built; one page per part, from `_PAGE_TEMPLATE.md`) | | |
-| Not built yet (`not-built-yet.md`, create it with the first plan) | what is planned, paused or missing, and where each piece will plug in | none |
+| (one page per part, from `_PAGE_TEMPLATE.md`, as parts are built) | | |
+| [Not built yet](not-built-yet.md) | what is planned, paused or missing, and where each piece will plug in | none |
 
 ## Things that break the product if forgotten
-1. (fill in: the few rules every session must know, each with its reason and source)
+1. **`DESIGN.md` is the source of truth** for look, copy and motion; copy
+   changes need the owner (D-0004, D-0007).
+2. **No hard-coded design values**: colours and sizes only from
+   `src/styles/theme.css` (owner's rule; `npm test` checks it).
+3. **No real personal data in the repo**, and no keys in browser code; the
+   contact form is the only place personal data passes through (D-0002).
+4. **Never mention Zenacel's own products or hardware** on the site
+   (`DESIGN.md` §1).
 
 ## Keeping the map true (every session)
 - If your work changes a flow, a connection or an edge case, or you decide

@@ -74,7 +74,27 @@ export default {
    *     forbid: /Date\.now\(|new Date\(\)|Math\.random\(/,
    *     message: 'take the clock and randomness as parameters; only core/platform/ reads the real ones' },
    */
-  rules: [],
+  rules: [
+    {
+      name: 'no-ui-framework-or-animation-library',
+      files: /^src\//,
+      forbid: /from\s+['"](react|react-dom|preact|vue|svelte|solid-js|gsap|lenis|motion|framer-motion)(\/[^'"]*)?['"]/,
+      message: 'no UI framework or animation library (D-0003): use .astro components, CSS and small scripts',
+    },
+    {
+      name: 'no-hard-coded-colours',
+      files: /^src\/.*\.(astro|ts|js|mjs|css)$/,
+      except: /^src\/styles\/theme\.css$/,
+      forbid: /#[0-9a-fA-F]{3,8}\b(?![-\w])|\brgba?\(|\bhsla?\(/,
+      message: 'colours live only in src/styles/theme.css; use a theme token (scripts read CSS variables)',
+    },
+    {
+      name: 'no-tailwind-arbitrary-values',
+      files: /^src\/.*\.(astro|ts|js|mjs|html)$/,
+      forbid: /(^|[\s"'`])!?[a-z][a-z0-9:-]*-\[[^\]]+\]/,
+      message: 'no Tailwind arbitrary values like py-[130px]; add a token to src/styles/theme.css instead',
+    },
+  ],
 
   /**
    * Data safety (scripts/check-safety.mjs). Presets: 'email', 'phone' (international,

@@ -1,6 +1,6 @@
 # Zenacel website: design and style spec
 
-Status: **locked** (8 December 2026). This document is the source of truth for building the Zenacel Technologies marketing site. The tech stack is not chosen yet; this spec is stack-agnostic.
+Status: **locked** (8 December 2026; updated 9 December 2026 with the owner's decisions D-0007 and D-0008). This document is the source of truth for building the Zenacel Technologies marketing site. Stack: Astro 7 + Tailwind CSS v4 (D-0003); this spec stays stack-agnostic.
 
 - **Live reference page:** https://claude.ai/artifact/KRzckZ9kYjkuESexkbYeAG (private to the owner; ask them for access or use the local copy)
 - **Local reference implementation:** [design/reference.html](design/reference.html), a single self-contained HTML file showing the exact look, copy and motion. Treat it as the visual spec, not as production code.
@@ -109,7 +109,7 @@ Native `<details>` accordion rows with `--ln2` rules above and below. Question i
 The email address set very large with a 2px `--ink` underline, then a form: Name and Email side by side, "What do you need?" full width, all as underline-only fields (`--ln2`, turning `--ink` on focus), labels in Lekton, then the "Send" line link. Show an inline confirmation or error message next to the button.
 
 ### Footer
-Two columns, each with a heading over a 2px `--ink` rule: **Contact** (email, LinkedIn) and **Navigate** (Services, Process, FAQ). Below them, the full-width ZENACEL wordmark drawn as a thin outline (stroke only, 0.8px, no fill). Last, a legal line with "© 2026 Zenacel Technologies".
+Two columns, each with a heading over a 2px `--ink` rule: **Contact** (email; LinkedIn only once a company page exists, D-0007) and **Navigate** (Services, Process, FAQ). Below them, the full-width ZENACEL wordmark drawn as a thin outline (stroke only, 0.8px, no fill). Last, a legal line with "© 2026 Zenacel Technologies" and a "Privacy" link.
 
 ### Focus and hover
 Visible focus: 1px `--ink` outline, 4px offset, square. Hover changes colour only (`--sub` → `--ink`) or grows the line link; no movement or shadows.
@@ -122,7 +122,7 @@ Use this text as written.
 
 **Hero**
 - Intro (Lekton, `--sub`): Zenacel is a software studio. We design, build and support custom software for businesses.
-- Statement (h1): Software built around your business, delivered in weeks.
+- Statement (h1): Software built around your business.
 - Link: Start a project
 
 **What**
@@ -153,7 +153,9 @@ We build web applications, internal tools, AI agents and automations for compani
 - *Can you work with our existing systems?* Yes. Most of our work connects to tools you already use, such as your CRM, ERP, email and spreadsheets.
 - *What happens after launch?* We offer monthly support that covers monitoring, fixes and improvements. You can also take the code to another team at any time.
 
-**Contact:** large email address, then the form (Name, Email, What do you need?, Send).
+**Contact:** large email address, then the form (Name, Email, What do you need?, Send), with a short "How we use your details" link to `/privacy` beside Send.
+
+**Privacy page (`/privacy`):** plain-English notice under India's DPDP Act (D-0002): what the form collects, why, how long it is kept, how to ask for deletion, who to contact. Same layout as the main page (header, one ruled row per topic, footer).
 
 ## 8. Assets
 
@@ -168,10 +170,10 @@ No stock photos, illustrations or video. The logo drawing is the only picture on
 
 ## 9. Placeholders to replace before launch
 
-- Email: `hello@zenacel.com` (placeholder)
-- LinkedIn URL (and any other social links)
-- Project names, industries and images
-- The contact form needs a real destination (email service or backend). The reference page only shows a message.
+- Email: `hello@zenacel.com` (placeholder; the domain zenacel.com is owned, but no email is set up yet: Q-0001)
+- LinkedIn URL (hidden until a company page exists, D-0007)
+- Project names, industries and images (the Work section stays hidden until then)
+- The contact form's destination inbox (Q-0001); sending is built in T-11 with Turnstile and Resend. The reference page only shows a message.
 
 ## 10. Accessibility and behaviour
 
@@ -182,6 +184,6 @@ No stock photos, illustrations or video. The logo drawing is the only picture on
 - Smooth scrolling to anchors, with a scroll offset equal to the header height (about 80px).
 - Header nav highlights the section in view.
 
-## 11. Open decision
+## 11. Closed decision
 
-The hero says "delivered in weeks". The owner should confirm this promise holds for every client. The fallback is "Software built around your business.", leaving speed to the "Fast" panel.
+The hero no longer says "delivered in weeks": the owner chose the fallback "Software built around your business." on 9 December 2026, leaving speed to the "Fast" panel (D-0007). `design/reference.html` still shows the old headline; this document wins.
