@@ -1,6 +1,6 @@
 # Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme). Before: 2026-12-09, Builder-001 (T-01: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-10, Builder-003 (T-03: Tailwind reads src/ only; built-CSS guards). Before: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme). Before: 2026-12-09, Builder-001 (T-01: first version).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
@@ -53,6 +53,9 @@ flowchart LR
    colours, gradients, radii or shadows (Stylelint). Tailwind's default
    text, leading, tracking, container, ease, animate, blur, perspective and
    aspect scales are removed too.
+8. Tailwind reads class names from `src/` only (`source(none)` + `@source`
+   in `theme.css`); the built CSS is tested for arbitrary-value classes and
+   for animations other than transform, opacity, stroke-dashoffset (INS-0005).
 
 ## Edge cases and how they are handled
 | Case | What happens | Where |
@@ -79,6 +82,7 @@ flowchart LR
 | 2026-12-09 | Tests use Node's own runner (`node --test`) and parse5, no test framework | Enough for file and HTML checks; Playwright arrives in T-08 | INS-0004 |
 | 2026-12-09 | Content strings may come from the reference page when DESIGN.md has no wording (screen-reader labels, the form error) | DESIGN.md is silent there; the reference is the visual spec | `DESIGN.md` header, INS-0004 |
 | 2026-12-09 | Stylelint core rules only (no strict-value plugin) | Core rules cover colours, units, radii, shadows | INS-0004 |
+| 2026-12-10 | Tailwind `source(none)` + `@source '../'` + `@source not inline('transition')` | It was shipping example classes from tests/ and a colour-animating `.transition` rule | INS-0005 |
 | 2026-12-09 | Numeric spacing (`p-4`, `gap-2`) kept | DESIGN.md does not name every small gap; multiples of 4 px stay a theme scale | `theme.css` |
 
 ## Watch out (cost, speed, size)

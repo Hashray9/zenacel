@@ -6,18 +6,20 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-003, T-03 in progress)
-Branch `claude/t03-header-footer`, draft PR. Plan:
-1. `src/assets/logo/mark.svg` + `wordmark.svg` (same paths as
-   `design/assets/zenacel-logo.svg`, `currentColor`), Astro SVG import; a
-   guarantee test keeps the geometry identical.
-2. `LineLink.astro`: 190 px line growing to 260 px with `transform: scaleX`
-   (rule 3: only transform/opacity/stroke-dashoffset animate); text arrow.
-3. `Header.astro`: sticky 76 px, logo, nav, current section via a small
-   IntersectionObserver script, only "Contact" at 640 px or narrower.
-4. `Footer.astro`: two columns (h2 headings), outlined wordmark, legal line
-   with "Privacy"; no LinkedIn (D-0007).
-5. Guarantees: logo geometry, header/footer on every page, JS under 50 KB.
+## Current state (2026-12-10, Builder-003, T-03 ready for review)
+- Built on `claude/t03-header-footer`: `Header.astro` (sticky, logo, nav,
+  current section via `scripts/nav-current.ts`, only Contact at 640 px or
+  narrower), `Footer.astro` (two columns, outlined wordmark, legal line +
+  Privacy), `LineLink.astro` (link or button, `transform: scaleX`),
+  `src/assets/logo/` (mark, wordmark), `lib/links.ts` (`/#section` off home).
+- Found and fixed: Tailwind was reading tests/ and docs/ and shipping their
+  example classes; now `src/` only (INS-0005).
+- New guarantees: logo geometry, header/footer on every page, rule 3 on the
+  built CSS + JS under 50 KB, no arbitrary classes in the built CSS.
+- Map: `docs/map/header-footer.md` (new). Owner phone test added (TESTS_TO_DO #1).
+- No protected files changed.
+- Next: T-04 (hero: logo drawing + dot grid). Use `LineLink` for "Start a
+  project"; animate only transform/opacity/stroke-dashoffset (tested now).
 
 ## Earlier state (2026-12-09, Builder-002, T-02 merged as PR #5)
 - Built on `claude/t02-content-guards`: `src/content/site.ts` holds every

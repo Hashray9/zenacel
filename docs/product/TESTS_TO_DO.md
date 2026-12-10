@@ -15,3 +15,4 @@ time), not after every PR.
 ## The list (next round)
 | # | Added by | What to try (exact steps) | Result |
 | --- | --- | --- | --- |
+| 1 | Builder-003 (T-03) | On your phone, open the preview link. The top bar stays at the top when you scroll and shows only "Contact". Tap "Contact" and the Zenacel logo: nothing breaks. On a laptop, point at "Start a project": the line under it grows. Tab through the page with the keyboard: every link gets a thin square outline. | |

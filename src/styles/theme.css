@@ -6,7 +6,13 @@
  * Sizes are in rem (16px = 1rem) so they follow the visitor's font setting;
  * each comment gives the px value from DESIGN.md.
  */
-@import 'tailwindcss';
+/* Tailwind reads class names from src/ only, never from tests/ or docs/
+   (their deliberately bad examples, like py-[130px], would ship as CSS). */
+@import 'tailwindcss' source(none);
+@source '../';
+/* The word "transition" in CSS and comments is not a class: without this,
+   Tailwind ships a .transition rule that animates colours (rule 3). */
+@source not inline('transition');
 
 /* `static`: emit every variable even if no class uses it yet (scripts read them). */
 @theme static {
