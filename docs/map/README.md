@@ -26,7 +26,7 @@ flowchart LR
 | Page | Covers | Main code |
 | --- | --- | --- |
 | (one page per part, from `_PAGE_TEMPLATE.md`, as parts are built) | | |
-| [Foundation](foundation.md) | build, theme tokens, fonts, Cloudflare hosting, content file, copy and style guards | `astro.config.mjs`, `src/styles/theme.css`, `src/layouts/BaseLayout.astro` |
+| [Foundation](foundation.md) | build, theme tokens, fonts, Cloudflare hosting, content file, copy, style and unknown-class guards | `astro.config.mjs`, `src/styles/theme.css`, `src/layouts/BaseLayout.astro` |
 | [Header, footer, line link](header-footer.md) | sticky header with current-section highlight, footer, the only button style | `src/components/Header.astro`, `Footer.astro`, `LineLink.astro` |
 | [Hero](hero.md) | intro, headline, logo drawing (SVG + CSS), dot grid canvas | `src/components/Hero.astro`, `src/lib/hero-mark.ts`, `src/scripts/dot-grid.ts` |
 | [Sections](sections.md) | What, Services, Why, Process as ruled rows | `src/components/SectionRow.astro`, `What.astro`, `Services.astro`, `Why.astro`, `Process.astro` |
