@@ -3,7 +3,9 @@ id: P-0001
 title: Add a check that flags Tailwind classes that do nothing (typos and removed defaults)
 author: Builder-002
 date: 2026-12-09
-status: proposed
+status: approved
+decided: 2026-12-10
+decision_quote: "approve P-0001. one more thing, where is preview link"
 session: https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd
 ---
 

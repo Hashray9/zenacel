@@ -13,3 +13,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-002 | Builder | 2026-12-09 | T-02 Theme and content guards | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |
 | Builder-003 | Builder | 2026-12-10 | T-03 Header and footer | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |
 | Builder-004 | Builder | 2026-12-10 | T-04 Hero | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |
+| ControlRoom-001 | ControlRoom | 2026-12-10 | Recorded the owner's approval of P-0001; queued T-13 | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |
