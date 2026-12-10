@@ -4,8 +4,8 @@
 
 Suggestions from agents. Nothing here is built until the owner sends "approve P-NNNN".
 
-**Awaiting the owner's decision:** P-0001
+**Awaiting the owner's decision:** none
 
 | id | title | status | author | date | decided |
 | --- | --- | --- | --- | --- | --- |
-| [P-0001](P-0001-flag-tailwind-classes-that-do-nothing.md) | Add a check that flags Tailwind classes that do nothing (typos and removed defaults) | proposed | Builder-002 | 2026-12-09 |  |
+| [P-0001](P-0001-flag-tailwind-classes-that-do-nothing.md) | Add a check that flags Tailwind classes that do nothing (typos and removed defaults) | approved | Builder-002 | 2026-12-09 | 2026-12-10 |

@@ -45,6 +45,14 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   shows the finished state (§10).
 - [x] **T-05 Sections.** What, Services (list rows), Why (three principle rows
   with white panels), Process (four steps, 2×2 and 1-column breakpoints).
+- [ ] **T-13 Flag classes that do nothing (P-0001).** Add ESLint with
+  `eslint-plugin-better-tailwindcss`, only its `no-unknown-classes` rule
+  (renamed from `no-unregistered-classes` in version 4), reading
+  `src/styles/theme.css` as the entry point, run by `npm test` on `src/`.
+  Changes protected files (`package.json`, `scripts/project.config.mjs`), so
+  the PR needs the owner's "approve PR #N". *Works when:* a typo such as
+  `text-hreo` or a removed default such as `shadow-lg` in a component makes
+  `npm test` fail, and today's components pass. Follows INS-0004.
 - [ ] **T-06 FAQ and contact form.** Native `<details>` FAQ; contact block
   (large email, underline fields with Lekton labels, Send line link,
   `aria-live` message). Checks empty name and invalid email; until T-11 it
