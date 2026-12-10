@@ -1,0 +1,11 @@
+---
+// "What" (DESIGN.md §7): one lead paragraph; its second sentence in grey.
+import SectionRow from './SectionRow.astro';
+import { site } from '../content/site';
+---
+
+<SectionRow id="what" label={site.what.label}>
+  <p class="text-lead max-w-lead">
+    {site.what.lead} <span class="text-sub">{site.what.sub}</span>
+  </p>
+</SectionRow>

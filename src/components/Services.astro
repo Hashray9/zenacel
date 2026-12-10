@@ -1,0 +1,20 @@
+---
+// Services (DESIGN.md §6 "Services list"): four rows between grey rules, each
+// a number, a large name and one sentence. At 960px or narrower the sentence
+// goes under the name. A numbered list for screen readers (`role="list"`
+// keeps it a list in Safari, which drops unstyled lists).
+import SectionRow from './SectionRow.astro';
+import { site } from '../content/site';
+---
+
+<SectionRow id="services" label={site.services.label}>
+  <ol role="list" class="border-ln2 border-t">
+    {site.services.items.map((item) => (
+      <li class="grid-cols-service py-item border-ln2 max-md:grid-cols-service-sm grid items-baseline gap-6 border-b">
+        <span class="text-mono text-sub font-mono">{item.number}</span>
+        <h3 class="text-service">{item.name}</h3>
+        <p class="text-list text-sub max-md:col-start-2">{item.text}</p>
+      </li>
+    ))}
+  </ol>
+</SectionRow>

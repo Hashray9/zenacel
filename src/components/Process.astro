@@ -1,0 +1,31 @@
+---
+// Process (DESIGN.md §6 "Process steps"): four equal columns under a grey top
+// rule, separated by grey vertical rules; each a number, a title 44px below
+// it and one sentence. 2 × 2 at 960px or narrower, one column at 640px or
+// narrower (the vertical rules go where columns start a new row).
+import SectionRow from './SectionRow.astro';
+import { site } from '../content/site';
+---
+
+<SectionRow id="process" label={site.process.label}>
+  <ol
+    role="list"
+    class="border-ln2 grid grid-cols-4 border-t max-md:grid-cols-2 max-sm:grid-cols-1"
+  >
+    {site.process.items.map((item, i) => (
+      <li
+        class:list={[
+          'pt-step-top pr-6',
+          i > 0 && 'border-ln2 border-l pl-6',
+          i === 2 && 'max-md:border-l-0 max-md:pl-0',
+          i >= 2 && 'max-md:pt-step-row',
+          i > 0 && 'max-sm:pt-step-stack max-sm:border-l-0 max-sm:pl-0',
+        ]}
+      >
+        <span class="text-mono text-sub font-mono">{item.number}</span>
+        <h3 class="text-title mt-step mb-2">{item.title}</h3>
+        <p class="text-step text-sub">{item.text}</p>
+      </li>
+    ))}
+  </ol>
+</SectionRow>
