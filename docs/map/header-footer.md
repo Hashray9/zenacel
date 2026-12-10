@@ -1,6 +1,6 @@
 # Header, footer and line link
 
-*Last updated: 2026-12-10, Builder-004 (T-04: the hero carries `id="top"`). Before: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-10, Builder-005 (T-05: `#services` and `#process` exist, so they highlight). Before: 2026-12-10, Builder-004 (T-04: the hero carries `id="top"`). Before: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
 
 ## What it is
 The parts every page shares: the sticky header (logo, menu, current section
@@ -26,8 +26,8 @@ flowchart LR
 
 ## Connects to
 - [Foundation](foundation.md): theme tokens, content file, `BaseLayout.astro`.
-- T-05/T-06 sections: the header highlights `#services`, `#process`, `#faq`,
-  `#contact` once those ids exist; nothing to change in the header.
+- [Sections](sections.md): `#services` and `#process` exist since T-05 and
+  highlight; `#faq` and `#contact` arrive with T-06; nothing to change in the header.
 - T-06 uses `<LineLink type="submit" label={site.contact.form.send} />`.
 - T-07 (`/privacy`, 404): the header and footer links already point back to
   the home page there (`/#services`).

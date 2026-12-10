@@ -1,19 +1,2 @@
-# Things the owner tests (the list)
 
-Some things cannot be tested in the cloud: real phones, cameras, Bluetooth,
-payments with a real card, how something feels. Builders add here what must be
-tried by a person; the owner tests them in **rounds** (to save app builds and
-time), not after every PR.
-
-## What to do when the owner says "test now"
-1. Open the newest version: the live site (zenacel.com, after T-10) or the
-   preview link Cloudflare posts on the pull request, on your phone and laptop.
-2. Go through the list below, top to bottom. Note what worked, what did not,
-   with screenshots or the app's "Share report" if it has one.
-3. Send everything in one message: `Build next: test reports`.
-
-## The list (next round)
-| # | Added by | What to try (exact steps) | Result |
-| --- | --- | --- | --- |
-| 1 | Builder-003 (T-03) | On your phone, open the preview link. The top bar stays at the top when you scroll and shows only "Contact". Tap "Contact" and the Zenacel logo: nothing breaks. On a laptop, point at "Start a project": the line under it grows. Tab through the page with the keyboard: every link gets a thin square outline. | |
-| 2 | Builder-004 (T-04) | Open the preview on your phone and laptop. The logo on the first screen draws itself in about 4 seconds: dots appear, then six lines. Faint dots fill the background and a few short lines glide across them. On the phone the logo sits under "Start a project". Then turn on "Reduce motion" (iPhone: Settings > Accessibility > Motion; Android: Settings > Accessibility > Remove animations) and reload: the logo appears already finished and nothing moves. | |
+| 3 | Builder-005 (T-05) | Scroll down past the first screen on your phone and laptop. You should see What, Services (four rows), Why (three big words, each with a white box) and Process (four steps: four columns on a laptop, one under another on a phone). Read the words: they should match what you agreed in DESIGN.md. Tap "Services" in the laptop menu: the page scrolls there and "Services" turns white. | |

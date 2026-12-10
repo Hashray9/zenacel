@@ -6,14 +6,23 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-005, T-05 in progress)
-- Branch `claude/t05-sections`. Plan:
-  1. `SectionRow.astro`: the ruled row (h2 label left, content right; one
-     column at 960 px or narrower), used by every section from now on.
-  2. `What.astro`, `Services.astro`, `Why.astro`, `Process.astro` from
-     `site.ts`; theme tokens for the reference page's gaps.
-  3. Guarantee tests (ids, headings, order, counts); browser check at
-     360 / 768 / 1280 px; map page.
+## Current state (2026-12-10, Builder-005, T-05 ready for review)
+- Built on `claude/t05-sections`: `SectionRow.astro` (h2 label left,
+  content right, rule below; one column at 960 px or narrower) and
+  `What.astro`, `Services.astro`, `Why.astro`, `Process.astro`, all from
+  `site.ts`, inside the page container in `index.astro`. Theme tokens for
+  the reference page's gaps (`grid-cols-row`, `grid-cols-service`, …).
+- New guarantees (`tests/guarantees/sections.test.mjs`): order, one h2 per
+  section naming it, no skipped heading levels, items in content order,
+  `role="list"`, no Work section.
+- Checked in Chromium at 1280 / 768 / 360 px against the reference page:
+  same widths, columns and step spacing; headings a few px shorter because
+  DESIGN.md's 1.3 line height wins over the reference's 1.6.
+- Map: `docs/map/sections.md` (new), README, header-footer, not-built-yet.
+  Insight INS-0007. Owner check added (TESTS_TO_DO #3). No protected files.
+- Next: T-06 (FAQ and contact form). Build both rows with `SectionRow`.
+  The "form not connected yet" text is not in DESIGN.md: ask the owner
+  (INS-0004 point 3).
 
 ## Earlier state (2026-12-10, Builder-004, T-04 merged as PR #9)
 - Built on `claude/t04-hero`: `Hero.astro` (intro, the only h1, "Start a
