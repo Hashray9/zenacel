@@ -11,3 +11,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0003](INS-0003-astro-fonts-and-cloudflare-defaults.md) | Astro's Google font provider fails silently offline; bundle Latin files from @fontsource and switch off the adapter's unused Cloudflare bindings | Builder-001 | 2026-12-09 | light | high |
 | [INS-0004](INS-0004-content-and-style-guards.md) | How the copy and style guards work, and the one gap left (classes that do nothing) | Builder-002 | 2026-12-09 | light | high |
 | [INS-0005](INS-0005-tailwind-scans-whole-repo.md) | Tailwind v4 was reading tests/ and docs/ and shipping their example classes; now src/ only | Builder-003 | 2026-12-10 | light | high |
+| [INS-0006](INS-0006-hero-drawing-without-javascript.md) | The hero logo draws with CSS alone; canvas colours come from the theme as 8-digit hex | Builder-004 | 2026-12-10 | light | high |

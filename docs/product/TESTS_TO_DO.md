@@ -16,3 +16,4 @@ time), not after every PR.
 | # | Added by | What to try (exact steps) | Result |
 | --- | --- | --- | --- |
 | 1 | Builder-003 (T-03) | On your phone, open the preview link. The top bar stays at the top when you scroll and shows only "Contact". Tap "Contact" and the Zenacel logo: nothing breaks. On a laptop, point at "Start a project": the line under it grows. Tab through the page with the keyboard: every link gets a thin square outline. | |
+| 2 | Builder-004 (T-04) | Open the preview on your phone and laptop. The logo on the first screen draws itself in about 4 seconds: dots appear, then six lines. Faint dots fill the background and a few short lines glide across them. On the phone the logo sits under "Start a project". Then turn on "Reduce motion" (iPhone: Settings > Accessibility > Motion; Android: Settings > Accessibility > Remove animations) and reload: the logo appears already finished and nothing moves. | |
