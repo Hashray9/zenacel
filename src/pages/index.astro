@@ -1,15 +1,9 @@
 ---
-// T-01 dry run: the hero statement in the right fonts on the page background.
-// T-04 builds the real hero; T-05 and T-06 add the sections.
+// The home page. T-05 and T-06 add the sections under the hero.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LineLink from '../components/LineLink.astro';
-import { site } from '../content/site';
+import Hero from '../components/Hero.astro';
 ---
 
 <BaseLayout>
-  <section class="max-w-page px-gutter py-hero mx-auto">
-    <p class="text-mono text-sub max-w-page font-mono">{site.hero.intro}</p>
-    <h1 class="text-hero mt-row text-balance">{site.hero.statement}</h1>
-    <LineLink class="mt-row" label={site.hero.link.label} href={site.hero.link.href} />
-  </section>
+  <Hero />
 </BaseLayout>

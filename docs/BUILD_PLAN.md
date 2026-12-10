@@ -38,7 +38,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   section highlighted, only "Contact" under 640 px), §6 footer (two columns,
   outlined wordmark, legal line; no LinkedIn, D-0007), the line-link component
   (§6). Logo via Astro's SVG import from `design/assets/zenacel-logo.svg`.
-- [ ] **T-04 Hero.** §6 hero: intro line, headline "Software built around your
+- [x] **T-04 Hero.** §6 hero: intro line, headline "Software built around your
   business.", line link; the logo drawing (vertices, edges, seeded stars,
   timings); the canvas dot grid with four moving lines, colours read from
   theme variables, paused when off-screen or the tab is hidden; reduced motion
@@ -78,3 +78,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-09 T-01 done by Builder-001: Astro 7.4 + Tailwind v4 + Cloudflare adapter, theme tokens, bundled fonts, one plain page, Cloudflare guide (INS-0003).
 - 2026-12-09 T-02 done by Builder-002: content file with every word, guarantee tests (text, radius, guards), Stylelint, stricter theme (INS-0004, P-0001 proposed).
 - 2026-12-10 T-03 done by Builder-003: header (sticky, current section), footer, line link, logo SVGs; Tailwind limited to src/ (INS-0005).
+- 2026-12-10 T-04 done by Builder-004: hero with CSS-only logo drawing (seeded stars), dot grid canvas from theme values, reduced-motion guarantee (INS-0006).

@@ -6,7 +6,27 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-003, T-03 ready for review)
+## Current state (2026-12-10, Builder-004, T-04 ready for review)
+- Built on `claude/t04-hero`: `Hero.astro` (intro, the only h1, "Start a
+  project", `id="top"`), the logo drawing as build-time SVG from
+  `src/lib/hero-mark.ts` (points, lines, seeded stars) animated by CSS only,
+  and the dot grid canvas (`src/lib/dot-grid.ts` pure logic,
+  `src/scripts/dot-grid.ts` browser part; every value from `--grid-*` in the
+  theme; paused off screen and in hidden tabs; still for reduced motion).
+- New guarantees (`tests/guarantees/hero.test.mjs`): design points and line
+  order, every animation inside `prefers-reduced-motion: no-preference`
+  (whole site), finished logo at rest, theme defines every grid value,
+  `src/lib/` takes randomness and time as inputs. Unit tests for both libs.
+- Checked in Chromium at 360 / 768 / 1280 px and with reduced motion:
+  positions match the reference page; no sideways scroll; no console errors.
+- Map: `docs/map/hero.md` (new), README, header-footer, not-built-yet.
+  Insight INS-0006. Owner phone test added (TESTS_TO_DO #2).
+- No protected files changed.
+- Next: T-05 (What, Services, Why, Process). Sections go under `<Hero />`
+  in `src/pages/index.astro`; any motion must sit inside the
+  no-preference media block (INS-0006, point 2).
+
+## Earlier state (2026-12-10, Builder-003, T-03 ready for review)
 - Built on `claude/t03-header-footer`: `Header.astro` (sticky, logo, nav,
   current section via `scripts/nav-current.ts`, only Contact at 640 px or
   narrower), `Footer.astro` (two columns, outlined wordmark, legal line +

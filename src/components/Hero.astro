@@ -1,0 +1,146 @@
+---
+// Hero (DESIGN.md §5 "Hero", §6 "Hero logo drawing" and "Hero background",
+// §10): a full-width band with a bottom rule. Left: intro line, statement
+// (the page's only h1), "Start a project". Right: the Zenacel mark drawing
+// itself from points. Behind it all: the dot grid canvas.
+// - The drawing is built here as plain SVG and animated by CSS only, so it
+//   works without JavaScript. Its resting state is the finished logo; the
+//   animation runs only when the visitor has not asked for reduced motion.
+// - Only opacity, transform and stroke-dashoffset animate (CLAUDE.md rule 3).
+// - Each element passes its place in the sequence as a plain number
+//   (`--i`, `--d`, `--l`); the times come from the theme.
+import LineLink from './LineLink.astro';
+import { site } from '../content/site';
+import { VERTICES, VERTEX_RADIUS, edges, stars, viewBoxAttribute } from '../lib/hero-mark';
+
+const lines = edges();
+const points = Object.values(VERTICES);
+const starList = stars();
+---
+
+<section id="top" class="hero border-ln relative overflow-hidden border-b" data-hero>
+  <canvas
+    class="pointer-events-none absolute inset-0 size-full"
+    aria-hidden="true"
+    data-dot-grid
+  ></canvas>
+  <div class="max-w-page px-gutter py-hero gap-row grid-cols-hero relative mx-auto grid items-center max-md:grid-cols-1">
+    <div>
+      <p class="text-mono text-sub max-w-intro font-mono">{site.hero.intro}</p>
+      <h1 class="text-hero mt-hero-intro mb-hero-link text-balance">{site.hero.statement}</h1>
+      <LineLink label={site.hero.link.label} href={site.hero.link.href} />
+    </div>
+    <svg
+      class="mark text-ink max-w-logo block h-auto w-full justify-self-end max-md:max-w-logo-sm max-md:justify-self-start"
+      viewBox={viewBoxAttribute}
+      role="img"
+      aria-label={site.a11y.logoDrawing}
+      data-logo-drawing
+    >
+      <g>
+        {starList.map((s) => (
+          <circle
+            class:list={['mark-star', s.twinkle && 'mark-twinkle']}
+            cx={s.x}
+            cy={s.y}
+            r={s.r}
+            opacity={s.opacity}
+            style={`--d: ${s.delay}`}
+          />
+        ))}
+      </g>
+      <g>
+        {lines.map((e, i) => (
+          <line
+            class="mark-line"
+            x1={e.x1}
+            y1={e.y1}
+            x2={e.x2}
+            y2={e.y2}
+            style={`--l: ${e.length}; --i: ${i}`}
+          />
+        ))}
+      </g>
+      <g>
+        {points.map(([x, y], i) => (
+          <circle class="mark-vertex" cx={x} cy={y} r={VERTEX_RADIUS} style={`--i: ${i}`} />
+        ))}
+      </g>
+    </svg>
+  </div>
+</section>
+
+<script>
+  import { startDotGrid } from '../scripts/dot-grid';
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const canvas = hero?.querySelector<HTMLCanvasElement>('[data-dot-grid]');
+  if (hero && canvas) startDotGrid(canvas, hero);
+</script>
+
+<style>
+  /* Resting state: the finished logo (no JavaScript, reduced motion). */
+  .mark-star,
+  .mark-vertex {
+    fill: currentColor;
+  }
+
+  .mark-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--stroke-logo);
+    stroke-dasharray: var(--l);
+    stroke-dashoffset: 0;
+  }
+
+  .mark-vertex {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Vertices pop in one after another... */
+    .mark-vertex {
+      animation: mark-pop var(--duration-pop) ease both;
+      animation-delay: calc(var(--i) * var(--stagger-vertex));
+    }
+
+    /* ...then each line draws from its first point. */
+    .mark-line {
+      animation: mark-draw var(--duration-draw) var(--ease-draw) both;
+      animation-delay: calc(var(--delay-edges) + var(--i) * var(--stagger-edge));
+    }
+
+    /* Half the stars twinkle slowly, each starting at its own time. */
+    .mark-twinkle {
+      animation: mark-twinkle var(--duration-twinkle) ease-in-out infinite alternate;
+      animation-delay: calc(var(--d) * var(--duration-twinkle-spread));
+    }
+
+    /* Off screen or in a hidden tab (src/scripts/dot-grid.ts). */
+    [data-paused] .mark-twinkle {
+      animation-play-state: paused;
+    }
+  }
+
+  @keyframes mark-pop {
+    from {
+      opacity: 0;
+      transform: scale(var(--scale-vertex-start));
+    }
+  }
+
+  @keyframes mark-draw {
+    from {
+      stroke-dashoffset: var(--l);
+    }
+  }
+
+  @keyframes mark-twinkle {
+    from {
+      opacity: var(--opacity-star-dim);
+    }
+    to {
+      opacity: var(--opacity-star-bright);
+    }
+  }
+</style>

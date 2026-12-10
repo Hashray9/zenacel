@@ -1,12 +1,11 @@
 # Not built yet
 
-*Last updated: 2026-12-10, Builder-003 (T-03 built: header and footer). Before: 2026-12-09, Builder-002 (T-02 built). Before: 2026-12-09, Builder-001 (T-01 built).*
+*Last updated: 2026-12-10, Builder-004 (T-04 built: hero). Before: 2026-12-10, Builder-003 (T-03 built: header and footer). Before: 2026-12-09, Builder-002 (T-02 built).*
 
-The foundation, guards ([foundation](foundation.md)), header and footer ([header-footer](header-footer.md)) exist: one page with the hero statement. Planned parts and where they plug in:
+The foundation, guards ([foundation](foundation.md)), header and footer ([header-footer](header-footer.md)) and the hero ([hero](hero.md)) exist. Planned parts and where they plug in:
 
 | Part | Task | Where it will live | Notes |
 | --- | --- | --- | --- |
-| Hero (logo drawing, dot grid) | T-04 | `src/components/`, `src/scripts/` | |
 | What, Services, Why, Process | T-05 | `src/components/` | |
 | FAQ, contact form (UI) | T-06 | `src/components/` | not sending until T-11 |
 | Privacy, 404 | T-07 | `src/pages/` | |

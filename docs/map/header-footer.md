@@ -1,6 +1,6 @@
 # Header, footer and line link
 
-*Last updated: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-10, Builder-004 (T-04: the hero carries `id="top"`). Before: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
 
 ## What it is
 The parts every page shares: the sticky header (logo, menu, current section
@@ -48,7 +48,7 @@ flowchart LR
 | Case | What happens | Where |
 | --- | --- | --- |
 | A nav target section does not exist yet | Skipped; nothing is highlighted | `nav-current.ts` |
-| At the very top (hero) | No nav link highlighted (as in the reference) | `nav-current.ts` |
+| At the very top (hero) | No nav link highlighted (as in the reference); the logo link `#top` lands on the hero section | `nav-current.ts`, `Hero.astro` |
 | No IntersectionObserver (very old browser) or no JavaScript | Links work; no highlight | `nav-current.ts` |
 | 640 px or narrower | Header shows only "Contact"; footer columns stack | `Header.astro`, `Footer.astro` |
 | On `/privacy` or the 404 page | Section links become `/#services` etc. | `lib/links.ts` (unit test) |
