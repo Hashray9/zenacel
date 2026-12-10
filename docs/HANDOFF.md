@@ -6,7 +6,20 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-09, Builder-002, T-02 ready for review)
+## Current state (2026-12-10, Builder-003, T-03 in progress)
+Branch `claude/t03-header-footer`, draft PR. Plan:
+1. `src/assets/logo/mark.svg` + `wordmark.svg` (same paths as
+   `design/assets/zenacel-logo.svg`, `currentColor`), Astro SVG import; a
+   guarantee test keeps the geometry identical.
+2. `LineLink.astro`: 190 px line growing to 260 px with `transform: scaleX`
+   (rule 3: only transform/opacity/stroke-dashoffset animate); text arrow.
+3. `Header.astro`: sticky 76 px, logo, nav, current section via a small
+   IntersectionObserver script, only "Contact" at 640 px or narrower.
+4. `Footer.astro`: two columns (h2 headings), outlined wordmark, legal line
+   with "Privacy"; no LinkedIn (D-0007).
+5. Guarantees: logo geometry, header/footer on every page, JS under 50 KB.
+
+## Earlier state (2026-12-09, Builder-002, T-02 merged as PR #5)
 - Built on `claude/t02-content-guards`: `src/content/site.ts` holds every
   word (§7 with D-0007, §6 labels, reference screen-reader labels);
   `tests/guarantees/` (node --test + parse5): content matches DESIGN.md,
