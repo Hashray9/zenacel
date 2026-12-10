@@ -2,6 +2,8 @@
 // The page shell: language, title, description, the two self-hosted fonts
 // (Astro Fonts API) and the theme. Every page uses it.
 import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/theme.css';
 import { site } from '../content/site';
 
@@ -25,7 +27,11 @@ const { title = site.meta.title, description = site.meta.description } = Astro.p
     <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 500 }]} />
     <Font cssVariable="--font-lekton" />
   </head>
-  <body class="bg-bg text-ink min-h-dvh font-sans">
-    <slot />
+  <body class="bg-bg text-ink flex min-h-dvh flex-col font-sans">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

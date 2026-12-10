@@ -1,0 +1,64 @@
+---
+// Footer (DESIGN.md §6): two columns, each a heading over a 2px ink rule:
+// Contact (email; no LinkedIn until a company page exists, D-0007) and
+// Navigate. Then the full-width ZENACEL wordmark as a thin outline, then the
+// legal line with the Privacy link. One column at 640px or narrower.
+import Wordmark from '../assets/logo/wordmark.svg';
+import { site } from '../content/site';
+import { sectionHref } from '../lib/links';
+
+const path = Astro.url.pathname;
+const linkClass = 'text-sub text-nav hover:text-ink block py-1 no-underline';
+const headingClass = 'text-footer border-ink mb-footer-heading pb-footer-rule border-b-2';
+---
+
+<footer>
+  <div class="max-w-page px-gutter mx-auto">
+    <div class="border-ln gap-row pt-footer-top pb-row grid grid-cols-2 border-t max-sm:grid-cols-1">
+      <div>
+        <h2 class={headingClass}>{site.footer.contactHeading}</h2>
+        <a href={sectionHref('#contact', path)} class={linkClass}>
+          {site.contact.email}
+        </a>
+      </div>
+      <nav aria-labelledby="footer-nav-heading">
+        <h2 id="footer-nav-heading" class={headingClass}>
+          {site.footer.navHeading}
+        </h2>
+        <ul>
+          {site.footer.nav.map((item) => (
+            <li>
+              <a href={sectionHref(item.href, path)} class={linkClass}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <Wordmark
+      class="footer-wordmark mt-wordmark-top mb-wordmark-bottom block h-auto w-full"
+      viewBox="-2 -2 1057 147"
+      aria-hidden="true"
+      focusable="false"
+    />
+
+    <div class="border-ln text-small text-sub pt-legal-top pb-row flex flex-wrap justify-between gap-4 border-t">
+      <span>{site.footer.legal}</span>
+      <a href={site.footer.privacy.href} class="text-sub hover:text-ink no-underline">
+        {site.footer.privacy.label}
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* The wordmark drawn as a thin outline: stroke only, no fill (§6). */
+  .footer-wordmark :global(path) {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: var(--stroke-wordmark);
+    vector-effect: non-scaling-stroke;
+  }
+</style>

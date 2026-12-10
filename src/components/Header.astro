@@ -1,0 +1,47 @@
+---
+// Header (DESIGN.md §5): sticky, 76px, page background, hairline bottom rule.
+// Logo (mark 22×24 + wordmark 104×15, 12px apart) on the left; nav on the
+// right, 36px apart, grey turning white on hover and for the section in view.
+// At 640px or narrower only "Contact" stays.
+import Mark from '../assets/logo/mark.svg';
+import Wordmark from '../assets/logo/wordmark.svg';
+import { site } from '../content/site';
+import { sectionHref } from '../lib/links';
+
+const path = Astro.url.pathname;
+const lastIndex = site.nav.length - 1;
+---
+
+<header class="bg-bg border-ln border-b sticky top-0 z-10">
+  <div class="max-w-page px-gutter h-header mx-auto flex items-center">
+    <a
+      href={sectionHref('#top', path)}
+      aria-label={site.a11y.home}
+      class="gap-logo-gap text-ink flex items-center"
+    >
+      <Mark class="w-mark-w h-mark-h" aria-hidden="true" focusable="false" />
+      <Wordmark class="w-wordmark-w h-wordmark-h" aria-hidden="true" focusable="false" />
+    </a>
+    <nav class="ml-auto" data-site-nav>
+      <ul class="gap-nav flex">
+        {site.nav.map((item, i) => (
+          <li class:list={[i !== lastIndex && 'max-sm:hidden']}>
+            <a
+              href={sectionHref(item.href, path)}
+              data-section={item.href.slice(1)}
+              class="text-sub text-nav hover:text-ink data-current:text-ink no-underline"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { watchCurrentSection } from '../scripts/nav-current';
+  const nav = document.querySelector<HTMLElement>('[data-site-nav]');
+  if (nav) watchCurrentSection(nav);
+</script>

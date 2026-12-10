@@ -34,7 +34,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   test that no `rounded-*` class or non-zero radius appears; Stylelint (or an
   equivalent check) refusing raw values outside `theme.css`. *Works when:* a
   deliberate hard-coded colour or `py-[130px]` makes `npm test` fail.
-- [ ] **T-03 Header and footer.** §5 header (sticky, 76 px, logo, nav, current
+- [x] **T-03 Header and footer.** §5 header (sticky, 76 px, logo, nav, current
   section highlighted, only "Contact" under 640 px), §6 footer (two columns,
   outlined wordmark, legal line; no LinkedIn, D-0007), the line-link component
   (§6). Logo via Astro's SVG import from `design/assets/zenacel-logo.svg`.
@@ -77,3 +77,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 ## Log
 - 2026-12-09 T-01 done by Builder-001: Astro 7.4 + Tailwind v4 + Cloudflare adapter, theme tokens, bundled fonts, one plain page, Cloudflare guide (INS-0003).
 - 2026-12-09 T-02 done by Builder-002: content file with every word, guarantee tests (text, radius, guards), Stylelint, stricter theme (INS-0004, P-0001 proposed).
+- 2026-12-10 T-03 done by Builder-003: header (sticky, current section), footer, line link, logo SVGs; Tailwind limited to src/ (INS-0005).

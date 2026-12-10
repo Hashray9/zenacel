@@ -6,7 +6,22 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-09, Builder-002, T-02 ready for review)
+## Current state (2026-12-10, Builder-003, T-03 ready for review)
+- Built on `claude/t03-header-footer`: `Header.astro` (sticky, logo, nav,
+  current section via `scripts/nav-current.ts`, only Contact at 640 px or
+  narrower), `Footer.astro` (two columns, outlined wordmark, legal line +
+  Privacy), `LineLink.astro` (link or button, `transform: scaleX`),
+  `src/assets/logo/` (mark, wordmark), `lib/links.ts` (`/#section` off home).
+- Found and fixed: Tailwind was reading tests/ and docs/ and shipping their
+  example classes; now `src/` only (INS-0005).
+- New guarantees: logo geometry, header/footer on every page, rule 3 on the
+  built CSS + JS under 50 KB, no arbitrary classes in the built CSS.
+- Map: `docs/map/header-footer.md` (new). Owner phone test added (TESTS_TO_DO #1).
+- No protected files changed.
+- Next: T-04 (hero: logo drawing + dot grid). Use `LineLink` for "Start a
+  project"; animate only transform/opacity/stroke-dashoffset (tested now).
+
+## Earlier state (2026-12-09, Builder-002, T-02 merged as PR #5)
 - Built on `claude/t02-content-guards`: `src/content/site.ts` holds every
   word (§7 with D-0007, §6 labels, reference screen-reader labels);
   `tests/guarantees/` (node --test + parse5): content matches DESIGN.md,
