@@ -6,7 +6,17 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-003, T-03 ready for review)
+## Current state (2026-12-10, Builder-004, T-04 in progress)
+- Branch `claude/t04-hero`. Plan:
+  1. `src/lib/hero-mark.ts`: vertices, edges, seeded stars, timings (pure, unit tested).
+  2. `src/components/Hero.astro`: the hero band; the logo drawing rendered at
+     build time as SVG, animated by CSS only (works without JavaScript).
+  3. `src/lib/dot-grid.ts` (pure: spawn and move lines, injected randomness)
+     and `src/scripts/dot-grid.ts` (canvas; colours from theme variables;
+     paused off-screen or in a hidden tab; still grid for reduced motion).
+  4. Theme tokens for every hero timing and size; guarantee tests; map page.
+
+## Earlier state (2026-12-10, Builder-003, T-03 ready for review)
 - Built on `claude/t03-header-footer`: `Header.astro` (sticky, logo, nav,
   current section via `scripts/nav-current.ts`, only Contact at 640 px or
   narrower), `Footer.astro` (two columns, outlined wordmark, legal line +
