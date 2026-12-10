@@ -6,7 +6,16 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-005, T-05 ready for review)
+## Current state (2026-12-10, Builder-006, T-13 in progress)
+- Branch `claude/t13-unknown-classes`. Plan (P-0001, approved):
+  1. ESLint 10 + `eslint-plugin-better-tailwindcss` 4.12 (`no-unknown-classes`
+     only) + `astro-eslint-parser` for `.astro`, theme entry point
+     `src/styles/theme.css`.
+  2. `npm run lint:classes`, added to `stackSteps` before the build
+     (protected: `package.json`, `scripts/project.config.mjs`).
+  3. Guarantee test: a typo and a removed default fail; today's components pass.
+
+## Earlier state (2026-12-10, Builder-005, T-05 merged as PR #11)
 - Built on `claude/t05-sections`: `SectionRow.astro` (h2 label left,
   content right, rule below; one column at 960 px or narrower) and
   `What.astro`, `Services.astro`, `Why.astro`, `Process.astro`, all from
