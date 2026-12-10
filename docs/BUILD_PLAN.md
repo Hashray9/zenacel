@@ -43,7 +43,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   timings); the canvas dot grid with four moving lines, colours read from
   theme variables, paused when off-screen or the tab is hidden; reduced motion
   shows the finished state (§10).
-- [ ] **T-05 Sections.** What, Services (list rows), Why (three principle rows
+- [x] **T-05 Sections.** What, Services (list rows), Why (three principle rows
   with white panels), Process (four steps, 2×2 and 1-column breakpoints).
 - [ ] **T-13 Flag classes that do nothing (P-0001).** Add ESLint with
   `eslint-plugin-better-tailwindcss`, only its `no-unknown-classes` rule
@@ -87,3 +87,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-09 T-02 done by Builder-002: content file with every word, guarantee tests (text, radius, guards), Stylelint, stricter theme (INS-0004, P-0001 proposed).
 - 2026-12-10 T-03 done by Builder-003: header (sticky, current section), footer, line link, logo SVGs; Tailwind limited to src/ (INS-0005).
 - 2026-12-10 T-04 done by Builder-004: hero with CSS-only logo drawing (seeded stars), dot grid canvas from theme values, reduced-motion guarantee (INS-0006).
+- 2026-12-10 T-05 done by Builder-005: SectionRow plus What, Services, Why, Process; lists keep their role in Safari; heading-order guarantee (INS-0007).

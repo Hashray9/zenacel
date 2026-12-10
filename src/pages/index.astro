@@ -1,9 +1,21 @@
 ---
-// The home page. T-05 and T-06 add the sections under the hero.
+// The home page: the hero, then one ruled row per section (DESIGN.md §2, §7).
+// T-06 adds FAQ and Contact. The Work section stays hidden until real
+// projects exist (DESIGN.md §6, §9).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import What from '../components/What.astro';
+import Services from '../components/Services.astro';
+import Why from '../components/Why.astro';
+import Process from '../components/Process.astro';
 ---
 
 <BaseLayout>
   <Hero />
+  <div class="max-w-page px-gutter mx-auto">
+    <What />
+    <Services />
+    <Why />
+    <Process />
+  </div>
 </BaseLayout>
