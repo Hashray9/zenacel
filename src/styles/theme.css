@@ -176,6 +176,36 @@
   --duration-link: 350ms; /* line link grows */
   --scale-link-rest: 0.7308; /* the line link's 190px line as a share of 260px (190 / 260) */
   --stroke-wordmark: 0.8px; /* footer wordmark outline */
+
+  /* ── §5 Hero layout ── */
+  --grid-template-columns-hero: minmax(0, 7fr) minmax(0, 5fr); /* grid-cols-hero: copy | logo */
+  --container-intro: 34em; /* hero intro line (reference page) */
+  --spacing-hero-intro: 1.75rem; /* 28px from the intro line to the statement (reference page) */
+  --spacing-hero-link: 3.5rem; /* 56px from the statement to "Start a project" (reference page) */
+
+  /* ── §6 Hero logo drawing (src/components/Hero.astro; points in src/lib/hero-mark.ts) ── */
+  --stroke-logo: 1.1px; /* lines, in mark units */
+  --duration-pop: 500ms; /* each vertex pops in */
+  --stagger-vertex: 80ms; /* between vertices */
+  --scale-vertex-start: 0.2; /* vertices grow from 0.2 to 1 */
+  --delay-edges: 600ms; /* the first line starts */
+  --stagger-edge: 350ms; /* between lines */
+  --duration-draw: 1.3s; /* each line draws */
+  --duration-twinkle: 3.6s; /* a star fades one way */
+  --duration-twinkle-spread: 3s; /* stars start twinkling at random times within this */
+  --opacity-star-dim: 0.12;
+  --opacity-star-bright: 0.6;
+
+  /* ── §6 Hero background (read by src/scripts/dot-grid.ts; plain numbers, CSS px) ── */
+  --grid-step: 32; /* a dot every 32px */
+  --grid-dot: 1.2; /* 1.2px squares */
+  --grid-dot-alpha: 0.14; /* ink at 14% */
+  --grid-line-alpha: 0.32; /* lines fade from 0 to 32% ink */
+  --grid-line-min: 60; /* line length 60 to 180px */
+  --grid-line-max: 180;
+  --grid-speed-min: 0.5; /* 0.5 to 1.5px per 1/60 s */
+  --grid-speed-max: 1.5;
+  --grid-lines: 4; /* lines on screen at once */
 }
 
 @layer base {
