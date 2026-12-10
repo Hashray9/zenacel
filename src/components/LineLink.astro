@@ -1,0 +1,65 @@
+---
+// The only button style (DESIGN.md §6 "Line link"): a 190px × 2px ink line
+// with the label 14px below it, followed by " →". On hover or keyboard focus
+// the line grows to 260px over 0.35s. It grows with transform: scaleX, not
+// width, because only transform, opacity and stroke-dashoffset may animate
+// (CLAUDE.md rule 3). A link by default; `type` turns it into a form button.
+import { site } from '../content/site';
+
+interface Props {
+  label: string;
+  href?: string;
+  type?: 'submit' | 'button';
+  class?: string;
+}
+
+const { label, href, type, class: className } = Astro.props;
+const Tag = type ? 'button' : 'a';
+---
+
+<Tag
+  class:list={['line-link text-ink text-body inline-flex flex-col items-start', className]}
+  href={type ? undefined : href}
+  type={type}
+>
+  <span>
+    {label}{' '}
+    <span class="line-link-arrow" aria-hidden="true">
+      {site.arrow}
+    </span>
+  </span>
+</Tag>
+
+<style>
+  .line-link {
+    gap: var(--spacing-link-label);
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+  }
+
+  .line-link::before {
+    content: '';
+    display: block;
+    width: var(--spacing-link-hover);
+    height: var(--spacing-rule-bold);
+    background: var(--color-ink);
+    transform: scaleX(var(--scale-link-rest));
+    transform-origin: left;
+    transition: transform var(--duration-link) ease;
+  }
+
+  .line-link:hover::before,
+  .line-link:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line-link::before {
+      transition: none;
+    }
+  }
+</style>

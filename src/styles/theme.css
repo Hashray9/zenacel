@@ -109,7 +109,14 @@
   --text-mono: 0.9375rem;
   --text-mono--line-height: 1.6;
   --text-mono--letter-spacing: 0.01em;
-  /* Mono in placeholders, line-link label: 14px */
+  /* Footer heading: 22px, 500, body line height (reference page) */
+  --text-footer: 1.375rem;
+  --text-footer--line-height: 1.6;
+  --text-footer--font-weight: 500;
+  /* Small print (footer legal line): 14px */
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  /* Mono in placeholders: 14px */
   --text-mono-sm: 0.875rem;
   --text-mono-sm--line-height: 1.6;
   --text-mono-sm--letter-spacing: 0.01em;
@@ -146,6 +153,12 @@
   --spacing-rule: 1px; /* hairline rules */
   --spacing-rule-bold: 2px; /* link line, footer heading rule, email underline */
   --spacing-focus: 4px; /* focus outline offset */
+  --spacing-footer-top: 4.5rem; /* 72px above the footer columns */
+  --spacing-footer-heading: 1.125rem; /* 18px under a footer heading's rule */
+  --spacing-footer-rule: 1rem; /* 16px between a footer heading and its rule */
+  --spacing-wordmark-top: 1.5rem; /* 24px above the footer wordmark */
+  --spacing-wordmark-bottom: 1.75rem; /* 28px below the footer wordmark */
+  --spacing-legal-top: 1.25rem; /* 20px above the legal line */
 
   /* ── §5 Breakpoints (desktop first: use max-md: and max-sm:) ── */
   /* max-md: = 960px or narrower, max-sm: = 640px or narrower */
@@ -155,6 +168,8 @@
   /* ── §6 Motion (used from T-03 on) ── */
   --ease-draw: cubic-bezier(0.6, 0, 0.2, 1); /* logo edges */
   --duration-link: 350ms; /* line link grows */
+  --scale-link-rest: 0.7308; /* the line link's 190px line as a share of 260px (190 / 260) */
+  --stroke-wordmark: 0.8px; /* footer wordmark outline */
 }
 
 @layer base {
