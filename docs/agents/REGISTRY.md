@@ -1,15 +1,2 @@
-# Agent registry
 
-Every session adds one row when it starts. Names come from
-`node scripts/knowledge/next-id.mjs agent <role>`.
-Roles: Architect, Builder (and one <Lane>Builder series per lane when lanes
-are on), Explorer, Reviewer, ControlRoom, BrainKeeper. Add rows only at the
-end; never change an old row (git keeps both sides' new rows by itself).
-
-| Name | Role | Date | Task | Session |
-| --- | --- | --- | --- | --- |
-| Architect-001 | Architect | 2026-12-09 | Set-up: Second Brain system, stack and privacy decisions | local VS Code session |
-| Builder-001 | Builder | 2026-12-09 | T-01 Foundation and dry run | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |
-| Builder-002 | Builder | 2026-12-09 | T-02 Theme and content guards | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |
-| Builder-003 | Builder | 2026-12-10 | T-03 Header and footer | https://claude.ai/code/session_01VCkMddrPRJZ8yQM41WpCNd |
-| Builder-004 | Builder | 2026-12-10 | T-04 Hero | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |
+| Builder-005 | Builder | 2026-12-10 | T-05 Sections | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |

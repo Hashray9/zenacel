@@ -6,7 +6,16 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-004, T-04 ready for review)
+## Current state (2026-12-10, Builder-005, T-05 in progress)
+- Branch `claude/t05-sections`. Plan:
+  1. `SectionRow.astro`: the ruled row (h2 label left, content right; one
+     column at 960 px or narrower), used by every section from now on.
+  2. `What.astro`, `Services.astro`, `Why.astro`, `Process.astro` from
+     `site.ts`; theme tokens for the reference page's gaps.
+  3. Guarantee tests (ids, headings, order, counts); browser check at
+     360 / 768 / 1280 px; map page.
+
+## Earlier state (2026-12-10, Builder-004, T-04 merged as PR #9)
 - Built on `claude/t04-hero`: `Hero.astro` (intro, the only h1, "Start a
   project", `id="top"`), the logo drawing as build-time SVG from
   `src/lib/hero-mark.ts` (points, lines, seeded stars) animated by CSS only,
