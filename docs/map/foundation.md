@@ -1,6 +1,6 @@
 # Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-10, Builder-003 (T-03: Tailwind reads src/ only; built-CSS guards). Before: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme). Before: 2026-12-09, Builder-001 (T-01: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-10, Builder-006 (T-13: unknown-class check, P-0001). Before: 2026-12-10, Builder-003 (T-03: Tailwind reads src/ only; built-CSS guards). Before: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
@@ -31,8 +31,9 @@ flowchart LR
 - `npm test` runs `astro check`, Prettier and `astro build` (`stackSteps` in
   `scripts/project.config.mjs`).
 - Hosting set-up for the owner: `docs/product/CLOUDFLARE_SETUP.md`.
-- `npm test` also runs Stylelint (before the build) and the guarantee tests
-  in `tests/guarantees/` (after it: some read `dist/client`).
+- `npm test` also runs Stylelint and the unknown-class check (ESLint, before
+  the build) and the guarantee tests in `tests/guarantees/` (after it: some
+  read `dist/client`).
 
 ## Rules that must not break
 1. Design values only in `theme.css` (CLAUDE.md rule 1). Tailwind's default
@@ -56,6 +57,10 @@ flowchart LR
 8. Tailwind reads class names from `src/` only (`source(none)` + `@source`
    in `theme.css`); the built CSS is tested for arbitrary-value classes and
    for animations other than transform, opacity, stroke-dashoffset (INS-0005).
+9. Every class in `src/` produces CSS: a theme class, or a component's own
+   class used only in the file whose `<style>` block styles it. ESLint with
+   `eslint-plugin-better-tailwindcss` checks it (`eslint.config.mjs`,
+   `tests/guarantees/unknown-classes.test.mjs`, INS-0008).
 
 ## Edge cases and how they are handled
 | Case | What happens | Where |
@@ -65,7 +70,9 @@ flowchart LR
 | Visitor has a larger default font size | Sizes are in rem, so text and spacing grow with it | `theme.css` |
 | Visitor prefers reduced motion | Smooth scrolling is off | `theme.css` base layer |
 | A component types a word directly | `npm test` fails: "Text not in src/content/site.ts" | `tests/guarantees/page-text-from-content.test.mjs` |
-| A default Tailwind class (`text-xl`, `shadow-lg`) or a typo | Produces no CSS, silently; nothing reports it yet | P-0001 |
+| A default Tailwind class (`text-xl`, `shadow-lg`) or a typo | `npm test` fails: "Unknown class detected" | `eslint.config.mjs` (P-0001) |
+| A class name kept for a script or a test hook, with no CSS | Reported too: use a `data-` attribute instead (as `data-hero`, `data-dot-grid`) | INS-0008 |
+| A class built at run time (`el.classList.add(name)` with a variable) | Not checked: the check reads written class strings only | INS-0008 |
 | A character outside Latin (e.g. the "→" arrow) | Shown in the fallback font; check in T-03 when the line link arrives | `astro.config.mjs` |
 
 ## Decisions made while building
@@ -83,6 +90,8 @@ flowchart LR
 | 2026-12-09 | Content strings may come from the reference page when DESIGN.md has no wording (screen-reader labels, the form error) | DESIGN.md is silent there; the reference is the visual spec | `DESIGN.md` header, INS-0004 |
 | 2026-12-09 | Stylelint core rules only (no strict-value plugin) | Core rules cover colours, units, radii, shadows | INS-0004 |
 | 2026-12-10 | Tailwind `source(none)` + `@source '../'` + `@source not inline('transition')` | It was shipping example classes from tests/ and a colour-animating `.transition` rule | INS-0005 |
+| 2026-12-10 | Unknown-class check allows a component's own classes per file, read from its `<style>` blocks, with no hand-kept list | A shared allow-list would go stale and let `mark-line` be used anywhere | P-0001, INS-0008 |
+| 2026-12-10 | ESLint runs this one rule only (no recommended rule sets) | P-0001 asked for one check; more rules mean noise in every PR | P-0001 |
 | 2026-12-09 | Numeric spacing (`p-4`, `gap-2`) kept | DESIGN.md does not name every small gap; multiples of 4 px stay a theme scale | `theme.css` |
 
 ## Watch out (cost, speed, size)
@@ -94,5 +103,5 @@ flowchart LR
 ## Code and detail
 - `astro.config.mjs`, `wrangler.jsonc`, `tsconfig.json`, `.prettierrc.json`
 - `src/styles/theme.css`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/content/site.ts`
-- `stylelint.config.mjs`, `tests/guarantees/*.test.mjs`
-- `DESIGN.md` §3–§5, §7 · D-0003, D-0004, D-0007 · INS-0001, INS-0003, INS-0004 · P-0001
+- `stylelint.config.mjs`, `eslint.config.mjs`, `tests/guarantees/*.test.mjs`
+- `DESIGN.md` §3–§5, §7 · D-0003, D-0004, D-0007 · INS-0001, INS-0003, INS-0004, INS-0008 · P-0001

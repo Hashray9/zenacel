@@ -8,4 +8,4 @@ Suggestions from agents. Nothing here is built until the owner sends "approve P-
 
 | id | title | status | author | date | decided |
 | --- | --- | --- | --- | --- | --- |
-| [P-0001](P-0001-flag-tailwind-classes-that-do-nothing.md) | Add a check that flags Tailwind classes that do nothing (typos and removed defaults) | approved | Builder-002 | 2026-12-09 | 2026-12-10 |
+| [P-0001](P-0001-flag-tailwind-classes-that-do-nothing.md) | Add a check that flags Tailwind classes that do nothing (typos and removed defaults) | implemented | Builder-002 | 2026-12-09 | 2026-12-10 |

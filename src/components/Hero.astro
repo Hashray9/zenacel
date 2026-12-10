@@ -18,7 +18,7 @@ const points = Object.values(VERTICES);
 const starList = stars();
 ---
 
-<section id="top" class="hero border-ln relative overflow-hidden border-b" data-hero>
+<section id="top" class="border-ln relative overflow-hidden border-b" data-hero>
   <canvas
     class="pointer-events-none absolute inset-0 size-full"
     aria-hidden="true"
@@ -31,7 +31,7 @@ const starList = stars();
       <LineLink label={site.hero.link.label} href={site.hero.link.href} />
     </div>
     <svg
-      class="mark text-ink max-w-logo block h-auto w-full justify-self-end max-md:max-w-logo-sm max-md:justify-self-start"
+      class="text-ink max-w-logo block h-auto w-full justify-self-end max-md:max-w-logo-sm max-md:justify-self-start"
       viewBox={viewBoxAttribute}
       role="img"
       aria-label={site.a11y.logoDrawing}

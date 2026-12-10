@@ -6,7 +6,23 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-005, T-05 ready for review)
+## Current state (2026-12-10, Builder-006, T-13 ready for review)
+- Built on `claude/t13-unknown-classes` (P-0001, approved): ESLint 10.16 +
+  `eslint-plugin-better-tailwindcss` 4.12 (`no-unknown-classes` only) +
+  `astro-eslint-parser` + `@typescript-eslint/parser`; `eslint.config.mjs`
+  reads the theme and allows each component's own classes only in the file
+  whose `<style>` block styles them. `npm run lint:classes`, new `npm test`
+  step "Unknown classes (ESLint)" (under 1 s).
+- It found three unused class names (`hero`, `mark` in Hero.astro,
+  `line-link-arrow` in LineLink.astro); removed, no visible change.
+- Guarantee: `tests/guarantees/unknown-classes.test.mjs`.
+- Protected files changed (`package.json`, `scripts/project.config.mjs`):
+  the PR needs the owner's "approve PR #N".
+- Map: `docs/map/foundation.md`, README. Insight INS-0008. P-0001 implemented.
+- Next: T-06 (FAQ and contact form). Hooks for scripts are `data-`
+  attributes, not classes (INS-0008).
+
+## Earlier state (2026-12-10, Builder-005, T-05 merged as PR #11)
 - Built on `claude/t05-sections`: `SectionRow.astro` (h2 label left,
   content right, rule below; one column at 960 px or narrower) and
   `What.astro`, `Services.astro`, `Why.astro`, `Process.astro`, all from
