@@ -1,0 +1,33 @@
+---
+// Why (DESIGN.md §6 "Principle rows"): three rows, each a number and one large
+// word on the left, a white panel with the number and one or two sentences on
+// the right. Rows are 56px apart with a rule between them. At 960px or
+// narrower the word sits above its panel. The panels are the only light
+// areas on the page. The panel's repeated number is hidden from screen readers.
+import SectionRow from './SectionRow.astro';
+import { site } from '../content/site';
+---
+
+<SectionRow id="why" label={site.why.label}>
+  <ul role="list">
+    {site.why.items.map((item, i) => (
+      <li
+        class:list={[
+          'gap-row grid grid-cols-2 items-stretch max-md:grid-cols-1 max-md:gap-6',
+          i > 0 && 'mt-principle pt-principle border-ln border-t',
+        ]}
+      >
+        <div>
+          <span class="text-mono text-sub font-mono">{item.number}</span>
+          <h3 class="text-principle mt-principle-word">{item.word}</h3>
+        </div>
+        <div class="bg-ink text-bg p-panel min-h-panel-min gap-row flex flex-col justify-between">
+          <span class="text-mono text-panel-num font-mono" aria-hidden="true">
+            {item.number}
+          </span>
+          <p class="text-panel">{item.text}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</SectionRow>

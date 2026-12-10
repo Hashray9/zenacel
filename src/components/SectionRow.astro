@@ -1,0 +1,27 @@
+---
+// One ruled row (DESIGN.md §2 principle 4, §5 "Section row"): the section's
+// label (its h2) on the left, the content on the right, a hairline rule at
+// the bottom. At 960px or narrower the label sits above the content.
+// Every section of the page uses it.
+interface Props {
+  /** The id the header nav and anchors use, e.g. "services". */
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+const headingId = `${id}-label`;
+---
+
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class="grid-cols-row gap-row py-section border-ln max-md:gap-row-sm grid border-b max-md:grid-cols-1"
+>
+  <h2 id={headingId} class="text-label">
+    {label}
+  </h2>
+  <div>
+    <slot />
+  </div>
+</section>

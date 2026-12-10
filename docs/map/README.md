@@ -11,7 +11,7 @@ the map points to them, so you read only what you need.
   in the same PR.
 
 ## The whole product on one screen
-*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04).*
+*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05).*
 ```mermaid
 flowchart LR
   V[Visitor's browser] -->|static pages| CF[Cloudflare hosting<br/>zenacel.com]
@@ -29,6 +29,7 @@ flowchart LR
 | [Foundation](foundation.md) | build, theme tokens, fonts, Cloudflare hosting, content file, copy and style guards | `astro.config.mjs`, `src/styles/theme.css`, `src/layouts/BaseLayout.astro` |
 | [Header, footer, line link](header-footer.md) | sticky header with current-section highlight, footer, the only button style | `src/components/Header.astro`, `Footer.astro`, `LineLink.astro` |
 | [Hero](hero.md) | intro, headline, logo drawing (SVG + CSS), dot grid canvas | `src/components/Hero.astro`, `src/lib/hero-mark.ts`, `src/scripts/dot-grid.ts` |
+| [Sections](sections.md) | What, Services, Why, Process as ruled rows | `src/components/SectionRow.astro`, `What.astro`, `Services.astro`, `Why.astro`, `Process.astro` |
 | [Not built yet](not-built-yet.md) | what is planned, paused or missing, and where each piece will plug in | none |
 
 ## Things that break the product if forgotten

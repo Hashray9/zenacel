@@ -183,6 +183,23 @@
   --spacing-hero-intro: 1.75rem; /* 28px from the intro line to the statement (reference page) */
   --spacing-hero-link: 3.5rem; /* 56px from the statement to "Start a project" (reference page) */
 
+  /* ── §5–§6 Section rows (src/components/SectionRow.astro and the sections) ── */
+  --grid-template-columns-row: minmax(0, 1fr) minmax(0, 4fr); /* grid-cols-row: label | content */
+  --spacing-row-sm: 1.75rem; /* 28px between label and content at ≤ 960px (reference page) */
+  --container-lead: 30em; /* "What" lead paragraph (reference page) */
+  /* Services: number | name | description; at ≤ 960px the description goes under the name */
+  --grid-template-columns-service: 3.5rem minmax(0, 1.1fr) minmax(0, 1.6fr); /* 56px number column */
+  --grid-template-columns-service-sm: 2.75rem minmax(0, 1fr); /* 44px number column (reference page) */
+  --spacing-item: 1.875rem; /* 30px above and below a service row (reference page) */
+  --spacing-principle-word: 1.375rem; /* 22px from a principle's number to its word (reference page) */
+  --spacing-step-top: 1.625rem; /* 26px from the steps' top rule to a number (reference page) */
+  --spacing-step-row: 2.125rem; /* 34px above the second row of steps at ≤ 960px (reference page) */
+  --spacing-step-stack: 1.75rem; /* 28px between stacked steps at ≤ 640px (reference page) */
+  /* Step text: 16px (DESIGN.md: 16–17px in lists; the reference uses 16px) */
+  --text-step: 1rem;
+  --text-step--line-height: 1.6;
+  --text-step--letter-spacing: 0;
+
   /* ── §6 Hero logo drawing (src/components/Hero.astro; points in src/lib/hero-mark.ts) ── */
   --stroke-logo: 1.1px; /* lines, in mark units */
   --duration-pop: 500ms; /* each vertex pops in */
