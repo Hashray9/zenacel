@@ -6,7 +6,18 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-10, Builder-006, T-13 ready for review)
+## Current state (2026-12-11, Builder-007, T-06 in progress)
+- Branch `claude/t06-faq-contact`. Plan: `Faq.astro` (native `<details>` rows
+  in a `SectionRow`), `Contact.astro` (large mailto email, form with
+  underline fields, Send line link, `aria-live` message), a small
+  `src/scripts/contact-form.ts` for the checks, theme tokens, guarantees.
+- Owner decision (this session): until T-11 a valid Send shows "The form is
+  not connected yet. Please email us at hello@zenacel.com." Added to
+  DESIGN.md section 7 and the content file.
+- Works without JavaScript: browser validation, and the form's action is the
+  `mailto:` address until T-11 swaps in `/api/contact`.
+
+## Earlier state (2026-12-10, Builder-006, T-13 merged as PR #14)
 - Built on `claude/t13-unknown-classes` (P-0001, approved): ESLint 10.16 +
   `eslint-plugin-better-tailwindcss` 4.12 (`no-unknown-classes` only) +
   `astro-eslint-parser` + `@typescript-eslint/parser`; `eslint.config.mjs`
