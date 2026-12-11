@@ -53,7 +53,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   the PR needs the owner's "approve PR #N". *Works when:* a typo such as
   `text-hreo` or a removed default such as `shadow-lg` in a component makes
   `npm test` fail, and today's components pass. Follows INS-0004.
-- [ ] **T-06 FAQ and contact form.** Native `<details>` FAQ; contact block
+- [x] **T-06 FAQ and contact form.** Native `<details>` FAQ; contact block
   (large email, underline fields with Lekton labels, Send line link,
   `aria-live` message). Checks empty name and invalid email; until T-11 it
   says the form is not connected yet. Works without JavaScript.
@@ -89,3 +89,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-10 T-04 done by Builder-004: hero with CSS-only logo drawing (seeded stars), dot grid canvas from theme values, reduced-motion guarantee (INS-0006).
 - 2026-12-10 T-05 done by Builder-005: SectionRow plus What, Services, Why, Process; lists keep their role in Safari; heading-order guarantee (INS-0007).
 - 2026-12-10 T-13 done by Builder-006: ESLint + better-tailwindcss `no-unknown-classes` in `npm test`, own classes allowed per component; removed three unused class names (INS-0008).
+- 2026-12-11 T-06 done by Builder-007: FAQ (native `<details>`) and contact block; the form checks name and email, says "not connected yet" until T-11, and works without JavaScript (INS-0009).

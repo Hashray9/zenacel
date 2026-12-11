@@ -6,16 +6,25 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-11, Builder-007, T-06 in progress)
-- Branch `claude/t06-faq-contact`. Plan: `Faq.astro` (native `<details>` rows
-  in a `SectionRow`), `Contact.astro` (large mailto email, form with
-  underline fields, Send line link, `aria-live` message), a small
-  `src/scripts/contact-form.ts` for the checks, theme tokens, guarantees.
+## Current state (2026-12-11, Builder-007, T-06 ready for review)
+- Built on `claude/t06-faq-contact`: `Faq.astro` (native `<details>` in a
+  `SectionRow`), `Contact.astro` (large mailto email, underline fields, Send
+  line link, `aria-live` message, privacy link), `src/scripts/contact-form.ts`
+  (shows the messages), `src/lib/contact-check.ts` (name and email checks),
+  theme tokens, `SectionRow` option `last`.
 - Owner decision (this session): until T-11 a valid Send shows "The form is
   not connected yet. Please email us at hello@zenacel.com." Added to
   DESIGN.md section 7 and the content file.
 - Works without JavaScript: browser validation, and the form's action is the
   `mailto:` address until T-11 swaps in `/api/contact`.
+- Guarantees: `tests/guarantees/faq-contact.test.mjs`; unit test
+  `tests/unit/contact-check.test.mjs`.
+- Checked in Chromium at 1280 and 360 px: no sideways scroll, FAQ opens,
+  messages appear, no console errors.
+- Map: `docs/map/faq-contact.md` (new), README, sections, header-footer,
+  not-built-yet. Insight INS-0009. No protected files changed.
+- Next: T-07 (privacy and 404 pages). `/privacy` is already linked beside
+  Send and in the footer. T-11 still waits for Q-0001.
 
 ## Earlier state (2026-12-10, Builder-006, T-13 merged as PR #14)
 - Built on `claude/t13-unknown-classes` (P-0001, approved): ESLint 10.16 +
