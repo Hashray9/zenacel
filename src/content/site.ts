@@ -116,6 +116,8 @@ export const site = {
 
   faq: {
     label: 'FAQ',
+    /** The "+" at the right of each question (§6 "FAQ"); hidden from screen readers. */
+    marker: '+',
     items: [
       {
         question: 'How much does a project cost?',
@@ -149,8 +151,10 @@ export const site = {
       need: 'What do you need?',
       send: 'Send',
       privacyLink: { label: 'How we use your details', href: '/privacy' },
-      /** From the reference page; T-06 may need the owner for the "not connected yet" text. */
+      /** Name empty or email not valid (reference page, DESIGN.md §7). */
       invalid: 'Please add your name and a valid email.',
+      /** Until T-11 sends mail; the owner chose this wording (2026-12-11). Change it with T-11 and Q-0001. */
+      notConnected: 'The form is not connected yet. Please email us at hello@zenacel.com.',
     },
   },
 

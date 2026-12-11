@@ -1,6 +1,6 @@
 # Header, footer and line link
 
-*Last updated: 2026-12-10, Builder-005 (T-05: `#services` and `#process` exist, so they highlight). Before: 2026-12-10, Builder-004 (T-04: the hero carries `id="top"`). Before: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-11, Builder-007 (T-06: `#faq` and `#contact` exist; Send uses the line link as a submit button). Before: 2026-12-10, Builder-005 (T-05: `#services` and `#process` exist, so they highlight). Before: 2026-12-10, Builder-004 (T-04: the hero carries `id="top"`). Before: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
 
 ## What it is
 The parts every page shares: the sticky header (logo, menu, current section

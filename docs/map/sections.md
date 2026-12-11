@@ -1,6 +1,6 @@
 # Sections: What, Services, Why, Process
 
-*Last updated: 2026-12-10, Builder-005 (T-05: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-11, Builder-007 (T-06: `SectionRow` has a `last` option; FAQ and Contact use it). Before: 2026-12-10, Builder-005 (T-05: first version).* Back to the [map](README.md).
 
 ## What it is
 The four ruled rows under the hero. Each row has its label (an `h2`) on the
@@ -28,8 +28,8 @@ flowchart LR
   as on the reference page).
 - [Header, footer, line link](header-footer.md): the header highlights
   Services and Process now that `#services` and `#process` exist.
-- T-06 builds FAQ and Contact with `<SectionRow id="faq" label=…>` and
-  `<SectionRow id="contact" …>`.
+- [FAQ and contact form](faq-contact.md) use `SectionRow` too; Contact passes
+  `last`, which drops the bottom rule (the footer has its own).
 
 ## Rules that must not break
 1. Sections in order What, Services, Why, Process; one `h2` each, naming its

@@ -14,3 +14,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0006](INS-0006-hero-drawing-without-javascript.md) | The hero logo draws with CSS alone; canvas colours come from the theme as 8-digit hex | Builder-004 | 2026-12-10 | light | high |
 | [INS-0007](INS-0007-section-rows-and-lists.md) | Every section is a SectionRow; unstyled lists need role="list" for iPhone VoiceOver | Builder-005 | 2026-12-10 | light | high |
 | [INS-0008](INS-0008-unknown-class-check.md) | The unknown-class check is on; script hooks are data- attributes, never classes | Builder-006 | 2026-12-10 | light | high |
+| [INS-0009](INS-0009-faq-contact-form.md) | FAQ and contact form: what T-07 and T-11 must know | Builder-007 | 2026-12-11 | light | high |

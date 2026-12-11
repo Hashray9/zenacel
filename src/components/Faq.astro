@@ -1,0 +1,44 @@
+---
+// FAQ (DESIGN.md §6 "FAQ"): native <details> rows between grey rules, so it
+// opens and closes without JavaScript and works from the keyboard. The
+// question is an h3 inside the summary; the "+" turns 45° when open (only
+// transform animates, and not for visitors who reduce motion).
+import SectionRow from './SectionRow.astro';
+import { site } from '../content/site';
+---
+
+<SectionRow id="faq" label={site.faq.label}>
+  <div class="border-ln2 border-t">
+    {site.faq.items.map((item) => (
+      <details class="border-ln2 border-b">
+        <summary class="gap-5 py-6 flex cursor-pointer list-none items-center justify-between">
+          <h3 class="text-question">{item.question}</h3>
+          <span class="faq-marker text-marker text-sub" aria-hidden="true">
+            {site.faq.marker}
+          </span>
+        </summary>
+        <p class="text-sub max-w-answer pb-answer-bottom">{item.answer}</p>
+      </details>
+    ))}
+  </div>
+</SectionRow>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-marker {
+    transition: transform var(--duration-marker);
+  }
+
+  details[open] .faq-marker {
+    transform: rotate(var(--rotate-marker));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-marker {
+      transition: none;
+    }
+  }
+</style>
