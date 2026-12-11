@@ -7,16 +7,21 @@ interface Props {
   /** The id the header nav and anchors use, e.g. "services". */
   id: string;
   label: string;
+  /** The last row has no rule under it: the footer's own rule follows (reference page). */
+  last?: boolean;
 }
 
-const { id, label } = Astro.props;
+const { id, label, last = false } = Astro.props;
 const headingId = `${id}-label`;
 ---
 
 <section
   id={id}
   aria-labelledby={headingId}
-  class="grid-cols-row gap-row py-section border-ln max-md:gap-row-sm grid border-b max-md:grid-cols-1"
+  class:list={[
+    'grid-cols-row gap-row py-section border-ln max-md:gap-row-sm grid max-md:grid-cols-1',
+    { 'border-b': !last },
+  ]}
 >
   <h2 id={headingId} class="text-label">
     {label}

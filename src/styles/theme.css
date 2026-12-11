@@ -200,6 +200,22 @@
   --text-step--line-height: 1.6;
   --text-step--letter-spacing: 0;
 
+  /* ── §6 FAQ and Contact (src/components/Faq.astro, Contact.astro) ── */
+  /* FAQ "+": 28px, light */
+  --text-marker: 1.75rem;
+  --text-marker--line-height: 1;
+  --text-marker--font-weight: 300;
+  --duration-marker: 250ms; /* the "+" turns 45° (reference page) */
+  --rotate-marker: 45deg;
+  --spacing-answer-bottom: 1.625rem; /* 26px under an FAQ answer (reference page) */
+  --spacing-mail-underline: 0.375rem; /* 6px between the email and its 2px line */
+  --spacing-mail-bottom: 3.5rem; /* 56px between the email and the form */
+  --container-form: 53.75rem; /* 860px form */
+  --spacing-form-row: 1.625rem; /* 26px between form rows */
+  --spacing-form-col: 1.75rem; /* 28px between fields side by side, and beside Send */
+  --spacing-field-label: 0.5rem; /* 8px from a label to its field */
+  --spacing-field: 0.625rem; /* 10px above and below the text in a field, and above Send */
+
   /* ── §6 Hero logo drawing (src/components/Hero.astro; points in src/lib/hero-mark.ts) ── */
   --stroke-logo: 1.1px; /* lines, in mark units */
   --duration-pop: 500ms; /* each vertex pops in */

@@ -155,6 +155,8 @@ We build web applications, internal tools, AI agents and automations for compani
 
 **Contact:** large email address, then the form (Name, Email, What do you need?, Send), with a short "How we use your details" link to `/privacy` beside Send.
 
+**Form messages** (shown next to Send): "Please add your name and a valid email." when the name is empty or the email is not valid. Until the form can send (T-11), a correct form shows "The form is not connected yet. Please email us at hello@zenacel.com." (wording chosen by the owner, 2026-12-11; it changes when T-11 ships and when the inbox in Q-0001 is chosen).
+
 **Privacy page (`/privacy`):** plain-English notice under India's DPDP Act (D-0002): what the form collects, why, how long it is kept, how to ask for deletion, who to contact. Same layout as the main page (header, one ruled row per topic, footer).
 
 ## 8. Assets

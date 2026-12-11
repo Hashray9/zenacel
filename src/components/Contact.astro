@@ -1,0 +1,63 @@
+---
+// Contact (DESIGN.md §6 "Contact"): the email set very large with a 2px ink
+// underline, then the form: Name and Email side by side, "What do you need?"
+// full width, underline-only fields, Lekton labels, the Send line link with
+// the message beside it and the privacy link. One column at 640px or narrower.
+// Until T-11 the form's action is the mailto address (so it works without
+// JavaScript) and src/scripts/contact-form.ts shows "not connected yet".
+import SectionRow from './SectionRow.astro';
+import LineLink from './LineLink.astro';
+import { site } from '../content/site';
+
+const { form } = site.contact;
+const labelClass = 'text-mono text-sub gap-field-label grid font-mono';
+const fieldClass =
+  'text-list text-ink py-field border-ln2 focus:border-ink w-full border-b bg-transparent';
+---
+
+<SectionRow id="contact" label={site.contact.label} last>
+  <a
+    href={`mailto:${site.contact.email}`}
+    class="text-email border-ink pb-mail-underline mb-mail-bottom inline-block border-b-2"
+  >
+    {site.contact.email}
+  </a>
+  <form
+    action={`mailto:${site.contact.email}`}
+    method="post"
+    enctype="text/plain"
+    data-contact-form
+    data-invalid={form.invalid}
+    data-not-connected={form.notConnected}
+    class="max-w-form gap-x-form-col gap-y-form-row grid grid-cols-2 max-sm:grid-cols-1"
+  >
+    <label class={labelClass}>
+      {form.name}
+      <input name="name" type="text" autocomplete="name" required class={fieldClass} />
+    </label>
+    <label class={labelClass}>
+      {form.email}
+      <input name="email" type="email" autocomplete="email" required class={fieldClass} />
+    </label>
+    <label class:list={[labelClass, 'col-span-full']}>
+      {form.need}
+      <textarea name="need" rows="3" class:list={[fieldClass, 'resize-y']}></textarea>
+    </label>
+    <div class="gap-x-form-col mt-field col-span-full flex flex-wrap items-end gap-y-4">
+      <LineLink label={form.send} type="submit" />
+      <p class="text-sub text-mono" data-form-message aria-live="polite"></p>
+      <a
+        href={form.privacyLink.href}
+        class="text-sub text-mono hover:text-ink underline underline-offset-4"
+      >
+        {form.privacyLink.label}
+      </a>
+    </div>
+  </form>
+</SectionRow>
+
+<script>
+  import { watchContactForm } from '../scripts/contact-form';
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) watchContactForm(form);
+</script>
