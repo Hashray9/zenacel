@@ -17,3 +17,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-005 | Builder | 2026-12-10 | T-05 Sections | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |
 | Builder-006 | Builder | 2026-12-10 | T-13 Flag classes that do nothing (P-0001) | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |
 | Builder-007 | Builder | 2026-12-11 | T-06 FAQ and contact form | https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e |
+| Builder-008 | Builder | 2026-12-12 | T-07 Privacy and 404 pages | https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e |

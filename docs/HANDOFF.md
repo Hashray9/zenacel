@@ -6,7 +6,17 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-11, Builder-007, T-06 ready for review)
+## Current state (2026-12-12, Builder-008, T-07 in progress)
+- Branch `claude/t07-privacy-404`. Plan: `/privacy` (h1 plus one `SectionRow`
+  per topic: what we collect, why, who sees it, how long, your rights,
+  contact) and a 404 page in the same style; all words in `site.ts` and
+  DESIGN.md section 7; guarantee tests; map and insight.
+- The owner reads the privacy text (BUILD_PLAN). I could not open the DPDP
+  Rules text from this session (host blocked), so the wording follows the
+  Act's notice themes and is marked unverified; retention period is a
+  default (12 months), asked in a Q- file.
+
+## Earlier state (2026-12-11, Builder-007, T-06 merged as PR #16)
 - Built on `claude/t06-faq-contact`: `Faq.astro` (native `<details>` in a
   `SectionRow`), `Contact.astro` (large mailto email, underline fields, Send
   line link, `aria-live` message, privacy link), `src/scripts/contact-form.ts`
