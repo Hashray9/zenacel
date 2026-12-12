@@ -57,7 +57,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   (large email, underline fields with Lekton labels, Send line link,
   `aria-live` message). Checks empty name and invalid email; until T-11 it
   says the form is not connected yet. Works without JavaScript.
-- [ ] **T-07 Privacy and 404 pages.** Plain-English `/privacy` for India's DPDP
+- [x] **T-07 Privacy and 404 pages.** Plain-English `/privacy` for India's DPDP
   Act (what the form collects, why, how long kept, how to ask for deletion,
   contact), checked against the Act's current notice rules; linked from the
   footer and beside Send. A 404 page in the same style. *Owner reads the
@@ -90,3 +90,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-10 T-05 done by Builder-005: SectionRow plus What, Services, Why, Process; lists keep their role in Safari; heading-order guarantee (INS-0007).
 - 2026-12-10 T-13 done by Builder-006: ESLint + better-tailwindcss `no-unknown-classes` in `npm test`, own classes allowed per component; removed three unused class names (INS-0008).
 - 2026-12-11 T-06 done by Builder-007: FAQ (native `<details>`) and contact block; the form checks name and email, says "not connected yet" until T-11, and works without JavaScript (INS-0009).
+- 2026-12-12 T-07 done by Builder-008: `/privacy` (six ruled rows, draft words for the owner, Q-0002) and a 404 page; Cloudflare shows our 404 only after P-0002 (INS-0010).

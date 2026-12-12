@@ -4,8 +4,9 @@
 
 Suggestions from agents. Nothing here is built until the owner sends "approve P-NNNN".
 
-**Awaiting the owner's decision:** none
+**Awaiting the owner's decision:** P-0002
 
 | id | title | status | author | date | decided |
 | --- | --- | --- | --- | --- | --- |
 | [P-0001](P-0001-flag-tailwind-classes-that-do-nothing.md) | Add a check that flags Tailwind classes that do nothing (typos and removed defaults) | implemented | Builder-002 | 2026-12-09 | 2026-12-10 |
+| [P-0002](P-0002-serve-our-404-page-on-cloudflare.md) | Make Cloudflare show our own 404 page for unknown addresses | proposed | Builder-008 | 2026-12-12 |  |

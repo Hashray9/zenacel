@@ -159,6 +159,17 @@ We build web applications, internal tools, AI agents and automations for compani
 
 **Privacy page (`/privacy`):** plain-English notice under India's DPDP Act (D-0002): what the form collects, why, how long it is kept, how to ask for deletion, who to contact. Same layout as the main page (header, one ruled row per topic, footer).
 
+**Privacy page copy (draft written by Builder-008 for the owner to read; Q-0002):**
+- Page title: "Privacy | Zenacel Technologies". Description: "How Zenacel Technologies uses the details you send through the contact form." Heading (h1): "Privacy".
+- *What we collect:* When you use the contact form, we collect your name, your email address and the message you write about what you need. We collect nothing else through the form.
+- *Why we collect it:* We use these details only to reply to you and to talk with you about your project. We do not use them for anything else and we do not send marketing email. By pressing Send, you agree to us using your details in this way.
+- *Who sees it:* Your message reaches us by email. A spam check and an email service handle it on the way. We do not sell your details or share them with anyone else.
+- *How long we keep it:* We keep your name, email and message for 12 months after our last message to you. Then we delete them.
+- *Your rights:* You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send an email saying what you want, and we will confirm by email once it is done. If you are not happy with our answer, you can complain to the Data Protection Board of India.
+- *Contact:* Zenacel Technologies is responsible for the details you send through the form. Write to us for any question about this page or your details.
+
+**404 page copy (draft for the owner to read):** Page title "Page not found | Zenacel Technologies". Heading (h1): "Page not found". Text: "The page you are looking for does not exist or has moved." Line link: "Back to the home page".
+
 ## 8. Assets
 
 | Asset | Status | Spec |

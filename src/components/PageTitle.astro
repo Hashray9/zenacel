@@ -1,0 +1,13 @@
+---
+// The big heading at the top of a page that is not the home page (/privacy,
+// the 404 page): the page's only h1, set like the hero statement, in the same
+// page container as the ruled rows that follow it.
+interface Props {
+  heading: string;
+}
+const { heading } = Astro.props;
+---
+
+<div class="max-w-page px-gutter pt-hero mx-auto">
+  <h1 class="text-hero pb-section border-ln border-b">{heading}</h1>
+</div>

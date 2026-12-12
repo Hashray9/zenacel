@@ -1,0 +1,18 @@
+---
+// The 404 page (DESIGN.md §7): the same header and footer, a heading, one
+// sentence and a line link back to the home page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import LineLink from '../components/LineLink.astro';
+import { site } from '../content/site';
+
+const { notFound } = site;
+---
+
+<BaseLayout title={notFound.metaTitle}>
+  <PageTitle heading={notFound.heading} />
+  <div class="max-w-page px-gutter py-section mx-auto">
+    <p class="text-lead text-sub max-w-lead mb-hero-link">{notFound.text}</p>
+    <LineLink label={notFound.link.label} href={notFound.link.href} />
+  </div>
+</BaseLayout>

@@ -1,6 +1,6 @@
 # FAQ and contact form
 
-*Last updated: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-12, Builder-008 (T-07: `/privacy` now exists). Before: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
 
 ## What it is
 The last two ruled rows. **FAQ** is four questions that open and close (native
@@ -48,7 +48,7 @@ flowchart TD
 | JavaScript off | The browser checks name and email; a valid form opens the visitor's mail program | `Contact.astro` form attributes |
 | 640 px or narrower | Name and Email stack; Send, message and privacy link wrap | `max-sm:grid-cols-1`, `flex-wrap` |
 | The inbox changes (Q-0001) | Update `site.contact.email` and the `notConnected` sentence together, and DESIGN.md §7 | `site.ts`, `DESIGN.md` |
-| `/privacy` is not built yet | The link goes to the 404 until T-07 | T-07 |
+| `/privacy` | The link beside Send lands on the [privacy page](privacy-404.md) (T-07) | `src/pages/privacy.astro` |
 
 ## Decisions made while building
 | Date | Decision | Why | Source |
