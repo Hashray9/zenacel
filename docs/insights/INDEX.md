@@ -15,3 +15,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0007](INS-0007-section-rows-and-lists.md) | Every section is a SectionRow; unstyled lists need role="list" for iPhone VoiceOver | Builder-005 | 2026-12-10 | light | high |
 | [INS-0008](INS-0008-unknown-class-check.md) | The unknown-class check is on; script hooks are data- attributes, never classes | Builder-006 | 2026-12-10 | light | high |
 | [INS-0009](INS-0009-faq-contact-form.md) | FAQ and contact form: what T-07 and T-11 must know | Builder-007 | 2026-12-11 | light | high |
+| [INS-0010](INS-0010-privacy-404-and-the-404-setting.md) | Our 404 page is not shown by Cloudflare yet; the privacy words are a draft | Builder-008 | 2026-12-12 | light | medium |

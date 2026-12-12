@@ -6,7 +6,23 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-11, Builder-007, T-06 ready for review)
+## Current state (2026-12-12, Builder-008, T-07 ready for review)
+- Built on `claude/t07-privacy-404`: `/privacy` (`src/pages/privacy.astro`:
+  `PageTitle` h1, then one `SectionRow` per topic), `404.astro`,
+  `PageTitle.astro`; words in `site.privacy` / `site.notFound` and DESIGN.md
+  section 7, marked as a draft for the owner to read.
+- Owner questions: Q-0002 (is the text true, is 12 months right). Proposal
+  P-0002 (one line in protected `wrangler.jsonc` so Cloudflare shows our 404
+  page; today it returns an empty 404). Not built until "approve P-0002".
+- I could not open the DPDP Rules text (host blocked); wording follows the
+  Act's themes. T-11 must name the providers and re-check (INS-0010).
+- Guarantees: `tests/guarantees/privacy-404.test.mjs`. Checked in Chromium
+  (via wrangler with the 404 setting) at 1280 and 360 px: no sideways scroll.
+- Map: `docs/map/privacy-404.md` (new), README, header-footer, faq-contact,
+  not-built-yet. Insight INS-0010. No protected files changed.
+- Next: T-08 (quality checks). T-11 still waits for Q-0001.
+
+## Earlier state (2026-12-11, Builder-007, T-06 merged as PR #16)
 - Built on `claude/t06-faq-contact`: `Faq.astro` (native `<details>` in a
   `SectionRow`), `Contact.astro` (large mailto email, underline fields, Send
   line link, `aria-live` message, privacy link), `src/scripts/contact-form.ts`

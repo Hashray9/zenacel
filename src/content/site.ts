@@ -158,6 +158,67 @@ export const site = {
     },
   },
 
+  /** The /privacy page (DESIGN.md §7). Draft for the owner to read (Q-0002). */
+  privacy: {
+    metaTitle: 'Privacy | Zenacel Technologies',
+    description: 'How Zenacel Technologies uses the details you send through the contact form.',
+    heading: 'Privacy',
+    rows: [
+      {
+        id: 'collect',
+        label: 'What we collect',
+        paragraphs: [
+          'When you use the contact form, we collect your name, your email address and the message you write about what you need. We collect nothing else through the form.',
+        ],
+      },
+      {
+        id: 'why',
+        label: 'Why we collect it',
+        paragraphs: [
+          'We use these details only to reply to you and to talk with you about your project. We do not use them for anything else and we do not send marketing email.',
+          'By pressing Send, you agree to us using your details in this way.',
+        ],
+      },
+      {
+        id: 'who',
+        label: 'Who sees it',
+        paragraphs: [
+          'Your message reaches us by email. A spam check and an email service handle it on the way. We do not sell your details or share them with anyone else.',
+        ],
+      },
+      {
+        id: 'keep',
+        label: 'How long we keep it',
+        paragraphs: [
+          'We keep your name, email and message for 12 months after our last message to you. Then we delete them.',
+        ],
+      },
+      {
+        id: 'rights',
+        label: 'Your rights',
+        paragraphs: [
+          'You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send an email saying what you want, and we will confirm by email once it is done.',
+          'If you are not happy with our answer, you can complain to the Data Protection Board of India.',
+        ],
+      },
+      {
+        id: 'contact',
+        label: 'Contact',
+        paragraphs: [
+          'Zenacel Technologies is responsible for the details you send through the form. Write to us for any question about this page or your details.',
+        ],
+      },
+    ],
+  },
+
+  /** The 404 page (DESIGN.md §7). Draft for the owner to read. */
+  notFound: {
+    metaTitle: 'Page not found | Zenacel Technologies',
+    heading: 'Page not found',
+    text: 'The page you are looking for does not exist or has moved.',
+    link: { label: 'Back to the home page', href: '/' },
+  },
+
   footer: {
     contactHeading: 'Contact',
     navHeading: 'Navigate',
