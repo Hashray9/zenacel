@@ -9,7 +9,7 @@ import { site } from '../content/site';
 const { notFound } = site;
 ---
 
-<BaseLayout title={notFound.metaTitle}>
+<BaseLayout title={notFound.metaTitle} noindex>
   <PageTitle heading={notFound.heading} />
   <div class="max-w-page px-gutter py-section mx-auto">
     <p class="text-lead text-sub max-w-lead mb-hero-link">{notFound.text}</p>
