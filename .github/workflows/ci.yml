@@ -53,8 +53,32 @@ jobs:
       - name: Install npm deps (exact lockfile)
         run: npm ci --no-audit --no-fund
 
+      # T-08: Chromium for the browser checks in npm test and for Lighthouse.
+      - name: Install Chromium (Playwright)
+        if: steps.scope.outputs.scope == 'full'
+        run: npx playwright install --with-deps chromium
+
       - name: npm test
         run: npm test -- --scope=${{ steps.scope.outputs.scope }}
+
+      # T-08: speed and accessibility budgets on ready PRs (lighthouserc.json).
+      # Reports stay in this run's files; nothing goes to public storage.
+      - name: Lighthouse budgets
+        if: github.event_name == 'pull_request' && steps.scope.outputs.scope == 'full'
+        run: |
+          export CHROME_PATH="$(node -e "import('@playwright/test').then((m) => console.log(m.chromium.executablePath()))")"
+          npm run lighthouse
+
+      - name: Keep screenshots and Lighthouse reports
+        if: always() && steps.scope.outputs.scope == 'full'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-reports
+          path: |
+            test-results/
+            .lighthouseci/
+          retention-days: 14
+          if-no-files-found: ignore
 
   policy:
     name: policy

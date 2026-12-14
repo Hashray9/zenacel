@@ -28,6 +28,8 @@ export default {
     { name: 'Astro build', cmd: 'npm', args: ['run', 'build'], heavy: true },
     // after the build: some guarantees read dist/client
     { name: 'Site guarantees', cmd: 'npm', args: ['run', 'test:site'], heavy: true },
+    // T-08: real browser (Playwright + axe) on the built site, served by Wrangler
+    { name: 'Browser checks', cmd: 'npm', args: ['run', 'test:browser'], heavy: true },
   ],
 
   /** Changes here always go to the owner ("approve PR #N"). */
