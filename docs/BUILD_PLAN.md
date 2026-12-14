@@ -76,7 +76,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - [x] **T-09 Search and sharing.** Title, description, canonical URL,
   `@astrojs/sitemap`, `robots.txt`, favicon set (§8), Open Graph image
   1200 × 630 (§8). *Owner looks at the share image.*
-- [ ] **T-10 Connect zenacel.com.** Guide `docs/product/DOMAIN_SETUP.md`: add
+- [x] **T-10 Connect zenacel.com.** Guide `docs/product/DOMAIN_SETUP.md`: add
   the site in Cloudflare, check GoDaddy's existing DNS records, switch
   GoDaddy's nameservers to Cloudflare's, attach the domain to the site, HTTPS
   on. Follows D-0008. *Owner: about 10 minutes of clicks.*
@@ -101,3 +101,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-14 T-14 done by Builder-009: `not_found_handling: 404-page` in `wrangler.jsonc` (P-0002); wrangler answers `/nope` with our page (404); guarantee test (INS-0011).
 - 2026-12-14 T-08 done by Builder-010: Playwright + axe browser checks in `npm test` (360 / 768 / 1280 px, one h1, square focus, screenshots) through `wrangler dev`; Lighthouse CI budgets on ready PRs (both pages score 100) (INS-0012).
 - 2026-12-14 T-09 done by Builder-011: canonical + share tags, sitemap (no 404), robots.txt, icons and share image made by `npm run images` from the theme; Lighthouse 100 in all four (INS-0013).
+- 2026-12-14 T-10 done by Builder-012: owner guide `docs/product/DOMAIN_SETUP.md` (GoDaddy check, Cloudflare Free onboarding, nameservers, dashboard custom domain, www redirect, Always Use HTTPS); guarantee that previews stay on; owner's clicks pending (INS-0014).

@@ -70,7 +70,7 @@ Click **Save and deploy** (or **Deploy**).
   secrets) into a Control Room chat.
 
 ## Later
-- T-10 moves zenacel.com here (`DOMAIN_SETUP.md`).
+- T-10 moves zenacel.com here: follow `DOMAIN_SETUP.md`.
 - T-11 adds the contact form's keys in this Worker's **Settings** →
   **Variables and Secrets**, never in the repo or a chat.
 
