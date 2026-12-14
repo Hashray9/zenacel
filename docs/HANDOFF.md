@@ -6,7 +6,17 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-011, T-09 ready for review)
+## Current state (2026-12-14, Builder-012, T-10 in progress)
+- Branch `claude/t10-connect-domain`. T-09 merged as PR #25.
+- Plan: owner guide `docs/product/DOMAIN_SETUP.md` (check GoDaddy records
+  and DNSSEC, onboard zenacel.com in Cloudflare on the Free plan, switch
+  nameservers at GoDaddy, attach the domain to the Worker in the dashboard,
+  www → zenacel.com redirect, Always Use HTTPS). The domain is attached in
+  the dashboard, not in `wrangler.jsonc`: Wrangler turns `workers.dev` off by
+  default once `routes` appear (read in its source), which could stop PR
+  previews. Guarantee test for that. SERVICES.md, map, TESTS_TO_DO.
+
+## Earlier state (2026-12-14, Builder-011, T-09 merged as PR #25)
 - Built on `claude/t09-search-sharing`: `site: https://zenacel.com` and
   `@astrojs/sitemap` (not-found page filtered out) in `astro.config.mjs`;
   `BaseLayout.astro` adds canonical (with final slash), Open Graph and
