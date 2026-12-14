@@ -6,7 +6,18 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-010, T-08 ready for review)
+## Current state (2026-12-14, Builder-011, T-09 in progress)
+- Branch `claude/t09-search-sharing`. T-08 merged as PR #23.
+- Plan: `site: https://zenacel.com` (D-0008) in Astro; BaseLayout adds
+  canonical URL (`/privacy/` form, INS-0011), Open Graph and Twitter card
+  tags, icon links, manifest; 404 gets `noindex` and no canonical;
+  `@astrojs/sitemap` without `/404`; `public/robots.txt`. Images (favicon
+  SVG, 32 / 180 / 512 PNG, 1200 x 630 share image) made by
+  `design/make-images.mjs` with Playwright from the theme colours, the
+  logo geometry and the hero statement; committed to `public/`; a guarantee
+  test keeps them in step. Protected: `package.json` (sitemap dep, script).
+
+## Earlier state (2026-12-14, Builder-010, T-08 merged as PR #23)
 - Built on `claude/t08-quality-checks`: `playwright.config.mjs` (Chromium,
   site served by `wrangler dev` on port 8799), browser guarantees in
   `tests/guarantees/browser/pages.spec.mjs` (home, privacy, not-found at

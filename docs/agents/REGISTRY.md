@@ -21,3 +21,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | ControlRoom-002 | ControlRoom | 2026-12-14 | Recorded the owner's approval of P-0002; queued T-14 | https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e |
 | Builder-009 | Builder | 2026-12-14 | T-14 Serve our 404 page on Cloudflare (P-0002) | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-010 | Builder | 2026-12-14 | T-08 Quality checks | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
+| Builder-011 | Builder | 2026-12-14 | T-09 Search and sharing | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
