@@ -1,6 +1,6 @@
 # Privacy and 404 pages
 
-*Last updated: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page). Before: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page). Before: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
 
 ## What it is
 Two extra pages in the home page's style. **/privacy** is a plain-English
@@ -51,7 +51,7 @@ flowchart LR
 | --- | --- | --- |
 | Someone opens an unknown address (page or file) | Cloudflare answers **404 with our page** (checked with `wrangler dev`: `/nope`, `/a/b/c.png`) | `wrangler.jsonc`, P-0002, INS-0011 |
 | `/privacy` without the final slash | Cloudflare redirects (307) to `/privacy/`, which answers 200. Default `html_handling` (`auto-trailing-slash`); was already so before T-14 | INS-0011 |
-| Someone opens `/404` itself | Answers 200 with the not-found page; harmless, T-09 keeps it out of the sitemap | INS-0010, INS-0011 |
+| Someone opens `/404` itself | Answers 200 with the not-found page; it says `noindex` and is not in the sitemap (T-09) | INS-0011, [search-sharing](search-sharing.md) |
 | Header links on these pages | Point to `/#services` etc., so they land on the home page | `lib/links.ts` |
 | Retention period changes | Edit the "How long" sentence in `site.ts` and `DESIGN.md` §7 together | Q-0002 |
 | Spam check / email service named later | T-11 updates "Who sees it" with the real providers | INS-0010 |

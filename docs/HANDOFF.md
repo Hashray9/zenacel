@@ -6,16 +6,23 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-011, T-09 in progress)
-- Branch `claude/t09-search-sharing`. T-08 merged as PR #23.
-- Plan: `site: https://zenacel.com` (D-0008) in Astro; BaseLayout adds
-  canonical URL (`/privacy/` form, INS-0011), Open Graph and Twitter card
-  tags, icon links, manifest; 404 gets `noindex` and no canonical;
-  `@astrojs/sitemap` without `/404`; `public/robots.txt`. Images (favicon
-  SVG, 32 / 180 / 512 PNG, 1200 x 630 share image) made by
-  `design/make-images.mjs` with Playwright from the theme colours, the
-  logo geometry and the hero statement; committed to `public/`; a guarantee
-  test keeps them in step. Protected: `package.json` (sitemap dep, script).
+## Current state (2026-12-14, Builder-011, T-09 ready for review)
+- Built on `claude/t09-search-sharing`: `site: https://zenacel.com` and
+  `@astrojs/sitemap` (not-found page filtered out) in `astro.config.mjs`;
+  `BaseLayout.astro` adds canonical (with final slash), Open Graph and
+  Twitter card tags, icon and manifest links, `noindex` prop (404 uses it);
+  `src/pages/robots.txt.ts`; `src/lib/share-image.ts`.
+- `design/make-images.mjs` (`npm run images`) writes `public/` (favicon.svg,
+  favicon-32.png, apple-touch-icon.png, icon-512.png, og-image.png,
+  site.webmanifest) and `design/images.lock.json` from the theme, logo,
+  hero drawing, statement and Inter.
+- Guarantee: `tests/guarantees/search-sharing.test.mjs`. Lighthouse 100 in
+  all four groups locally.
+- Protected: `package.json`, lockfile: needs the owner's "approve PR #N".
+- Map: `search-sharing.md` (new), README, foundation, privacy-404,
+  quality-checks, not-built-yet. TESTS_TO_DO #6. Insight INS-0013.
+- Next: T-10 (connect zenacel.com; share pictures appear only after it).
+  T-11 still waits for Q-0001.
 
 ## Earlier state (2026-12-14, Builder-010, T-08 merged as PR #23)
 - Built on `claude/t08-quality-checks`: `playwright.config.mjs` (Chromium,

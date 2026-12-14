@@ -1,6 +1,6 @@
 # Quality checks: browser, accessibility, speed
 
-*Last updated: 2026-12-14, Builder-010 (T-08: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-14, Builder-011 (T-09: favicon exists; Lighthouse 100 in all four). Before: 2026-12-14, Builder-010 (T-08: first version).* Back to the [map](README.md).
 
 ## What it is
 Checks that open the built site in a real browser (Chromium, through
@@ -50,7 +50,7 @@ flowchart LR
 | Case | What happens | Where |
 | --- | --- | --- |
 | The not-found page answers 404 | Expected for that page; any other file that fails to load is an error | `pages.spec.mjs` `open()` |
-| No favicon yet (T-09) | Chromium's own favicon request is not counted; a page's own missing file is | `pages.spec.mjs` `open()` |
+| The browser's own favicon request | Not counted (the favicon exists since T-09); a page's own missing file is | `pages.spec.mjs` `open()` |
 | Cloud session vs CI browser | Sessions use the shared Chromium at `/opt/pw-browsers/chromium`; CI and laptops use `npx playwright install chromium` | `playwright.config.mjs` |
 | Owner's laptop without the browser | `npm test` fails at "Browser checks" with Playwright's "run npx playwright install" message | `playwright.config.mjs` |
 | Docs-only PR | Chromium is not installed and no browser step runs | `.github/workflows/ci.yml` |
