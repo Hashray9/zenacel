@@ -6,7 +6,23 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-12, Builder-008, T-07 ready for review)
+## Current state (2026-12-14, Builder-009, T-14 ready for review)
+- Built on `claude/t14-cloudflare-404` (P-0002, approved): one line in the
+  protected `wrangler.jsonc`, `"assets": { "not_found_handling": "404-page" }`.
+  The PR needs the owner's "approve PR #N".
+- Checked with `wrangler dev`: `/nope` and `/a/b/c.png` answer 404 with our
+  page; `/` and `/privacy/` answer 200; `/privacy` redirects (307) to
+  `/privacy/` (Cloudflare's default, unchanged).
+- Guarantee: `tests/guarantees/cloudflare-404.test.mjs` (setting in
+  `wrangler.jsonc` and in the generated `dist/client/wrangler.json`, 404.html
+  built). Removing the line makes it fail (tried).
+- Map: `privacy-404.md`, README. TESTS_TO_DO row #5. Insight INS-0011.
+  P-0002 marked implemented.
+- Next: T-08 (quality checks). T-09 must pick one address form (with the
+  final slash today) for canonical links and the sitemap (INS-0011).
+  T-11 still waits for Q-0001.
+
+## Earlier state (2026-12-12, Builder-008, T-07 ready for review)
 - Built on `claude/t07-privacy-404`: `/privacy` (`src/pages/privacy.astro`:
   `PageTitle` h1, then one `SectionRow` per topic), `404.astro`,
   `PageTitle.astro`; words in `site.privacy` / `site.notFound` and DESIGN.md
