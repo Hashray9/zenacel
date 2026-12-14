@@ -6,7 +6,18 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-009, T-14 ready for review)
+## Current state (2026-12-14, Builder-010, T-08 in progress)
+- Branch `claude/t08-quality-checks`. T-14 merged as PR #21.
+- Plan: Playwright (Chromium) browser checks in `npm test` against
+  `wrangler dev` on the built site: screenshots at 360 / 768 / 1280 px, no
+  sideways scroll, axe (WCAG 2.2 AA) with zero violations, one h1 per page,
+  visible focus, 404 status. Lighthouse CI in the CI `check` job on ready PRs
+  (performance and accessibility >= 95, JS < 50 KB), reports kept as CI
+  files, never uploaded to public storage. Protected files change
+  (`package.json`, CI, `.gitignore`, `project.config.mjs`): needs the
+  owner's "approve PR #N".
+
+## Earlier state (2026-12-14, Builder-009, T-14 merged as PR #21)
 - Built on `claude/t14-cloudflare-404` (P-0002, approved): one line in the
   protected `wrangler.jsonc`, `"assets": { "not_found_handling": "404-page" }`.
   The PR needs the owner's "approve PR #N".
