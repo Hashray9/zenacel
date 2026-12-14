@@ -1,9 +1,11 @@
 // @ts-check
 // Astro settings (D-0003): static pages, Tailwind through its Vite plugin,
+// the sitemap (T-09),
 // the Cloudflare adapter for hosting (and, in T-11, the one contact route),
 // and the two fonts self-hosted through the Astro Fonts API (DESIGN.md §4).
 import { defineConfig, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Fonts come from the @fontsource packages (Google Fonts' files, OFL,
@@ -18,7 +20,12 @@ const latin = (pkg, file, weight) => ({
 });
 
 export default defineConfig({
+  // The live address (D-0008): canonical links, the sitemap, robots.txt and
+  // the share image's full URL are built from it (T-09).
+  site: 'https://zenacel.com',
   output: 'static',
+  // The sitemap lists real pages only, never the not-found page.
+  integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(new URL(page).pathname) })],
   adapter: cloudflare({
     // No photos in version 1: serve images unchanged, no Cloudflare Images binding.
     imageService: 'passthrough',

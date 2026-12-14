@@ -18,3 +18,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0010](INS-0010-privacy-404-and-the-404-setting.md) | Our 404 page is not shown by Cloudflare yet; the privacy words are a draft | Builder-008 | 2026-12-12 | light | medium |
 | [INS-0011](INS-0011-cloudflare-serves-our-404-page.md) | Cloudflare now answers unknown addresses with our 404 page; pages redirect to a trailing slash | Builder-009 | 2026-12-14 | light | high |
 | [INS-0012](INS-0012-browser-checks-and-lighthouse.md) | Real-browser checks run through Wrangler; screenshots are for people, not compared | Builder-010 | 2026-12-14 | light | high |
+| [INS-0013](INS-0013-search-sharing-images-made-from-the-theme.md) | Icons and the share image are made from the project by a script; share pictures need zenacel.com live | Builder-011 | 2026-12-14 | light | high |

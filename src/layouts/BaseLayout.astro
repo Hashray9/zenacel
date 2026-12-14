@@ -1,18 +1,29 @@
 ---
-// The page shell: language, title, description, the two self-hosted fonts
-// (Astro Fonts API) and the theme. Every page uses it.
+// The page shell: language, title, description, search and sharing tags
+// (T-09), the two self-hosted fonts (Astro Fonts API) and the theme. Every
+// page uses it. Addresses are built from `site` in astro.config.mjs; the
+// icons and the share image are made by design/make-images.mjs.
 import { Font } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import '../styles/theme.css';
 import { site } from '../content/site';
+import { shareImageFile } from '../lib/share-image';
 
 interface Props {
   title?: string;
   description?: string;
+  /** The not-found page: search engines must not list it, and it has no address of its own. */
+  noindex?: boolean;
 }
 
-const { title = site.meta.title, description = site.meta.description } = Astro.props;
+const {
+  title = site.meta.title,
+  description = site.meta.description,
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL(shareImageFile.path, Astro.site).href;
 ---
 
 <!doctype html>
@@ -23,6 +34,20 @@ const { title = site.meta.title, description = site.meta.description } = Astro.p
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content={String(shareImageFile.width)} />
+    <meta property="og:image:height" content={String(shareImageFile.height)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Preload only what the first screen needs: body (400) and headline (500). -->
     <Font cssVariable="--font-inter" preload={[{ weight: 400 }, { weight: 500 }]} />
     <Font cssVariable="--font-lekton" />

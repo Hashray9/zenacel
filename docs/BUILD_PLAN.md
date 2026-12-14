@@ -73,7 +73,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   (no horizontal scroll at 360), axe accessibility checks, one-`h1` test,
   Lighthouse CI budgets (performance and accessibility ≥ 95, JS < 50 KB) on
   ready PRs.
-- [ ] **T-09 Search and sharing.** Title, description, canonical URL,
+- [x] **T-09 Search and sharing.** Title, description, canonical URL,
   `@astrojs/sitemap`, `robots.txt`, favicon set (§8), Open Graph image
   1200 × 630 (§8). *Owner looks at the share image.*
 - [ ] **T-10 Connect zenacel.com.** Guide `docs/product/DOMAIN_SETUP.md`: add
@@ -100,3 +100,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-12 T-07 done by Builder-008: `/privacy` (six ruled rows, draft words for the owner, Q-0002) and a 404 page; Cloudflare shows our 404 only after P-0002 (INS-0010).
 - 2026-12-14 T-14 done by Builder-009: `not_found_handling: 404-page` in `wrangler.jsonc` (P-0002); wrangler answers `/nope` with our page (404); guarantee test (INS-0011).
 - 2026-12-14 T-08 done by Builder-010: Playwright + axe browser checks in `npm test` (360 / 768 / 1280 px, one h1, square focus, screenshots) through `wrangler dev`; Lighthouse CI budgets on ready PRs (both pages score 100) (INS-0012).
+- 2026-12-14 T-09 done by Builder-011: canonical + share tags, sitemap (no 404), robots.txt, icons and share image made by `npm run images` from the theme; Lighthouse 100 in all four (INS-0013).

@@ -11,7 +11,7 @@ the map points to them, so you read only what you need.
   in the same PR.
 
 ## The whole product on one screen
-*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05), FAQ and contact form (T-06), privacy and 404 pages (T-07), Cloudflare serving the 404 page (T-14), browser, accessibility and speed checks (T-08).*
+*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05), FAQ and contact form (T-06), privacy and 404 pages (T-07), Cloudflare serving the 404 page (T-14), browser, accessibility and speed checks (T-08), search and sharing (T-09).*
 ```mermaid
 flowchart LR
   V[Visitor's browser] -->|static pages| CF[Cloudflare hosting<br/>zenacel.com]
@@ -33,6 +33,7 @@ flowchart LR
 | [FAQ and contact form](faq-contact.md) | FAQ rows, contact email and form (not sending yet) | `src/components/Faq.astro`, `Contact.astro`, `src/scripts/contact-form.ts` |
 | [Privacy and 404](privacy-404.md) | the /privacy notice and the not-found page | `src/pages/privacy.astro`, `404.astro`, `src/components/PageTitle.astro` |
 | [Quality checks](quality-checks.md) | real-browser checks at 360 / 768 / 1280 px, axe, focus, screenshots, Lighthouse budgets | `playwright.config.mjs`, `tests/guarantees/browser/`, `lighthouserc.json` |
+| [Search and sharing](search-sharing.md) | canonical addresses, share tags, sitemap, robots.txt, icons, share image | `src/layouts/BaseLayout.astro`, `design/make-images.mjs`, `public/` |
 | [Not built yet](not-built-yet.md) | what is planned, paused or missing, and where each piece will plug in | none |
 
 ## Things that break the product if forgotten
