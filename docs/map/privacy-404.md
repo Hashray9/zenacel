@@ -1,6 +1,6 @@
 # Privacy and 404 pages
 
-*Last updated: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page). Before: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
 
 ## What it is
 Two extra pages in the home page's style. **/privacy** is a plain-English
@@ -19,7 +19,9 @@ flowchart LR
   B[BaseLayout: header + footer] --> P & N
   P --> D1[dist/client/privacy/index.html]
   N --> D2[dist/client/404.html]
-  D2 -->|only with not_found_handling<br/>404-page, P-0002| H[Cloudflare answers unknown<br/>addresses with it]
+  W[wrangler.jsonc<br/>not_found_handling: 404-page] -->|adapter copies it| G[dist/client/wrangler.json]
+  D2 --> H[Cloudflare answers unknown<br/>addresses with it, status 404]
+  G --> H
 ```
 
 ## Connects to
@@ -39,11 +41,17 @@ flowchart LR
 3. The privacy page must cover: what is collected, why, how long, how to
    delete or withdraw, whom to complain to, who to write to (same test).
 4. Privacy and 404 get their own `<title>` from the content file.
+5. `wrangler.jsonc` keeps `"assets": { "not_found_handling": "404-page" }`
+   and the built config keeps it (`tests/guarantees/cloudflare-404.test.mjs`).
+   Never switch it to `single-page-application`: every wrong address would
+   answer 200 with the home page.
 
 ## Edge cases and how they are handled
 | Case | What happens | Where |
 | --- | --- | --- |
-| Someone opens an unknown address | Cloudflare's default is an **empty 404**; our page shows only after P-0002 (one line in `wrangler.jsonc`, protected) | P-0002, INS-0010 |
+| Someone opens an unknown address (page or file) | Cloudflare answers **404 with our page** (checked with `wrangler dev`: `/nope`, `/a/b/c.png`) | `wrangler.jsonc`, P-0002, INS-0011 |
+| `/privacy` without the final slash | Cloudflare redirects (307) to `/privacy/`, which answers 200. Default `html_handling` (`auto-trailing-slash`); was already so before T-14 | INS-0011 |
+| Someone opens `/404` itself | Answers 200 with the not-found page; harmless, T-09 keeps it out of the sitemap | INS-0010, INS-0011 |
 | Header links on these pages | Point to `/#services` etc., so they land on the home page | `lib/links.ts` |
 | Retention period changes | Edit the "How long" sentence in `site.ts` and `DESIGN.md` §7 together | Q-0002 |
 | Spam check / email service named later | T-11 updates "Who sees it" with the real providers | INS-0010 |
@@ -57,10 +65,13 @@ flowchart LR
 | 2026-12-12 | Privacy page names no providers (says "a spam check and an email service") | They are chosen in T-11; naming them now could be false | D-0006 |
 | 2026-12-12 | Did not edit `wrangler.jsonc`; proposed P-0002 | Protected file | CLAUDE.md "Never" |
 | 2026-12-12 | DPDP Rule 3 text could not be opened (host blocked); page follows the Act's notice themes | Network allow-list | INS-0010 |
+| 2026-12-14 | Guarantee reads `wrangler.jsonc` with TypeScript's JSONC reader (a direct dev dependency), not the `jsonc-parser` package (only there through other packages) | A package we do not list could vanish on an update | T-14, INS-0011 |
+| 2026-12-14 | Left `html_handling` at its default (trailing-slash redirect) | Not in the task; T-09 picks the canonical address form | INS-0011 |
 
 ## Watch out (cost, speed, size)
 No JavaScript on these pages beyond the header's.
 
 ## Code and detail
 - `src/pages/privacy.astro`, `src/pages/404.astro`, `src/components/PageTitle.astro`
-- `DESIGN.md` §7 "Privacy page", "404 page" · INS-0010, Q-0002, P-0002
+- `wrangler.jsonc`, `tests/guarantees/cloudflare-404.test.mjs`
+- `DESIGN.md` §7 "Privacy page", "404 page" · INS-0010, INS-0011, Q-0002, P-0002

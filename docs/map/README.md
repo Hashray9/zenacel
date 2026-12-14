@@ -11,7 +11,7 @@ the map points to them, so you read only what you need.
   in the same PR.
 
 ## The whole product on one screen
-*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05), FAQ and contact form (T-06), privacy and 404 pages (T-07).*
+*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05), FAQ and contact form (T-06), privacy and 404 pages (T-07), Cloudflare serving the 404 page (T-14).*
 ```mermaid
 flowchart LR
   V[Visitor's browser] -->|static pages| CF[Cloudflare hosting<br/>zenacel.com]

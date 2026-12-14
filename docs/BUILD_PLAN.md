@@ -62,7 +62,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   contact), checked against the Act's current notice rules; linked from the
   footer and beside Send. A 404 page in the same style. *Owner reads the
   privacy text.*
-- [ ] **T-14 Serve our 404 page on Cloudflare (P-0002).** Add
+- [x] **T-14 Serve our 404 page on Cloudflare (P-0002).** Add
   `"assets": { "not_found_handling": "404-page" }` to `wrangler.jsonc`
   (protected: the PR needs the owner's "approve PR #N"). A guarantee test
   that the setting is present and `dist/client/404.html` exists. Update the
@@ -98,3 +98,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-10 T-13 done by Builder-006: ESLint + better-tailwindcss `no-unknown-classes` in `npm test`, own classes allowed per component; removed three unused class names (INS-0008).
 - 2026-12-11 T-06 done by Builder-007: FAQ (native `<details>`) and contact block; the form checks name and email, says "not connected yet" until T-11, and works without JavaScript (INS-0009).
 - 2026-12-12 T-07 done by Builder-008: `/privacy` (six ruled rows, draft words for the owner, Q-0002) and a 404 page; Cloudflare shows our 404 only after P-0002 (INS-0010).
+- 2026-12-14 T-14 done by Builder-009: `not_found_handling: 404-page` in `wrangler.jsonc` (P-0002); wrangler answers `/nope` with our page (404); guarantee test (INS-0011).

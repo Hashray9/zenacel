@@ -6,14 +6,21 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-009, T-14 in progress)
-- Branch `claude/t14-cloudflare-404` (P-0002, approved 2026-12-14).
-- Plan: add `"assets": { "not_found_handling": "404-page" }` to the
-  protected `wrangler.jsonc`; guarantee test (setting present, built
-  `dist/client/404.html`, the adapter keeps the setting); check with wrangler
-  that `/nope` answers 404 with our page and `/privacy` answers 200; update
-  map `privacy-404.md` and TESTS_TO_DO row #5. PR needs the owner's
-  "approve PR #N".
+## Current state (2026-12-14, Builder-009, T-14 ready for review)
+- Built on `claude/t14-cloudflare-404` (P-0002, approved): one line in the
+  protected `wrangler.jsonc`, `"assets": { "not_found_handling": "404-page" }`.
+  The PR needs the owner's "approve PR #N".
+- Checked with `wrangler dev`: `/nope` and `/a/b/c.png` answer 404 with our
+  page; `/` and `/privacy/` answer 200; `/privacy` redirects (307) to
+  `/privacy/` (Cloudflare's default, unchanged).
+- Guarantee: `tests/guarantees/cloudflare-404.test.mjs` (setting in
+  `wrangler.jsonc` and in the generated `dist/client/wrangler.json`, 404.html
+  built). Removing the line makes it fail (tried).
+- Map: `privacy-404.md`, README. TESTS_TO_DO row #5. Insight INS-0011.
+  P-0002 marked implemented.
+- Next: T-08 (quality checks). T-09 must pick one address form (with the
+  final slash today) for canonical links and the sitemap (INS-0011).
+  T-11 still waits for Q-0001.
 
 ## Earlier state (2026-12-12, Builder-008, T-07 ready for review)
 - Built on `claude/t07-privacy-404`: `/privacy` (`src/pages/privacy.astro`:
