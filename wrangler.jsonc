@@ -5,4 +5,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "zenacel",
   "compatibility_date": "2026-12-01",
+  // P-0002: answer unknown addresses with our own 404.html (status 404)
+  // instead of an empty page.
+  "assets": { "not_found_handling": "404-page" },
 }
