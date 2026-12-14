@@ -62,6 +62,13 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   contact), checked against the Act's current notice rules; linked from the
   footer and beside Send. A 404 page in the same style. *Owner reads the
   privacy text.*
+- [ ] **T-14 Serve our 404 page on Cloudflare (P-0002).** Add
+  `"assets": { "not_found_handling": "404-page" }` to `wrangler.jsonc`
+  (protected: the PR needs the owner's "approve PR #N"). A guarantee test
+  that the setting is present and `dist/client/404.html` exists. Update the
+  map page `privacy-404.md` and the owner test row #5. *Works when:* a wrangler
+  run on the built site answers an unknown address with the "Page not found"
+  page (status 404) and `/privacy` still answers 200. Follows INS-0010.
 - [ ] **T-08 Quality checks.** Playwright screenshots at 360 / 768 / 1280 px
   (no horizontal scroll at 360), axe accessibility checks, one-`h1` test,
   Lighthouse CI budgets (performance and accessibility ≥ 95, JS < 50 KB) on

@@ -3,7 +3,9 @@ id: P-0002
 title: Make Cloudflare show our own 404 page for unknown addresses
 author: Builder-008
 date: 2026-12-12
-status: proposed
+status: approved
+decided: 2026-12-14
+decision_quote: "approve P-0002"
 session: https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e
 ---
 

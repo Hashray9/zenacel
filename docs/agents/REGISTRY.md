@@ -18,3 +18,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-006 | Builder | 2026-12-10 | T-13 Flag classes that do nothing (P-0001) | https://claude.ai/code/session_01VCkMdcv49APfGrMrx27BA8 |
 | Builder-007 | Builder | 2026-12-11 | T-06 FAQ and contact form | https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e |
 | Builder-008 | Builder | 2026-12-12 | T-07 Privacy and 404 pages | https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e |
+| ControlRoom-002 | ControlRoom | 2026-12-14 | Recorded the owner's approval of P-0002; queued T-14 | https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e |
