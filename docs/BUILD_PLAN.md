@@ -69,7 +69,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   map page `privacy-404.md` and the owner test row #5. *Works when:* a wrangler
   run on the built site answers an unknown address with the "Page not found"
   page (status 404) and `/privacy` still answers 200. Follows INS-0010.
-- [ ] **T-08 Quality checks.** Playwright screenshots at 360 / 768 / 1280 px
+- [x] **T-08 Quality checks.** Playwright screenshots at 360 / 768 / 1280 px
   (no horizontal scroll at 360), axe accessibility checks, one-`h1` test,
   Lighthouse CI budgets (performance and accessibility ≥ 95, JS < 50 KB) on
   ready PRs.
@@ -99,3 +99,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-11 T-06 done by Builder-007: FAQ (native `<details>`) and contact block; the form checks name and email, says "not connected yet" until T-11, and works without JavaScript (INS-0009).
 - 2026-12-12 T-07 done by Builder-008: `/privacy` (six ruled rows, draft words for the owner, Q-0002) and a 404 page; Cloudflare shows our 404 only after P-0002 (INS-0010).
 - 2026-12-14 T-14 done by Builder-009: `not_found_handling: 404-page` in `wrangler.jsonc` (P-0002); wrangler answers `/nope` with our page (404); guarantee test (INS-0011).
+- 2026-12-14 T-08 done by Builder-010: Playwright + axe browser checks in `npm test` (360 / 768 / 1280 px, one h1, square focus, screenshots) through `wrangler dev`; Lighthouse CI budgets on ready PRs (both pages score 100) (INS-0012).

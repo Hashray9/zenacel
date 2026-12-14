@@ -3,6 +3,10 @@ dist/
 # Astro's generated types and Wrangler's local state (rebuilt on every run)
 .astro/
 .wrangler/
+# Browser checks and Lighthouse output (kept as CI files, never committed)
+test-results/
+playwright-report/
+.lighthouseci/
 build/
 .next/
 target/
