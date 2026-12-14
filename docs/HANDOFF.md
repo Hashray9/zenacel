@@ -6,15 +6,19 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-012, T-10 in progress)
-- Branch `claude/t10-connect-domain`. T-09 merged as PR #25.
-- Plan: owner guide `docs/product/DOMAIN_SETUP.md` (check GoDaddy records
-  and DNSSEC, onboard zenacel.com in Cloudflare on the Free plan, switch
-  nameservers at GoDaddy, attach the domain to the Worker in the dashboard,
-  www → zenacel.com redirect, Always Use HTTPS). The domain is attached in
-  the dashboard, not in `wrangler.jsonc`: Wrangler turns `workers.dev` off by
-  default once `routes` appear (read in its source), which could stop PR
-  previews. Guarantee test for that. SERVICES.md, map, TESTS_TO_DO.
+## Current state (2026-12-14, Builder-012, T-10 ready for review)
+- Built on `claude/t10-connect-domain`: owner guide
+  `docs/product/DOMAIN_SETUP.md` (GoDaddy records and DNSSEC, Cloudflare Free
+  onboarding, delete parking records, nameservers, custom domain in the
+  dashboard, www redirect, Always Use HTTPS, checks, undo).
+- Guarantee `tests/guarantees/hosting.test.mjs`: routes in the Wrangler
+  config need `workers_dev` and `preview_urls` true (Wrangler turns them off
+  by default otherwise); the guide names the Worker and domain the code uses.
+- No protected files. SERVICES, CLOUDFLARE_SETUP, TESTS_TO_DO #7.
+- Map: foundation (rule 10, edge cases, decisions), not-built-yet. INS-0014.
+- Owner to do: follow the guide. Then share pictures appear (T-09).
+- Next: T-11 waits for Q-0001 (inbox); T-12 (visitor stats) is next in the
+  queue and needs nothing from the owner.
 
 ## Earlier state (2026-12-14, Builder-011, T-09 merged as PR #25)
 - Built on `claude/t09-search-sharing`: `site: https://zenacel.com` and

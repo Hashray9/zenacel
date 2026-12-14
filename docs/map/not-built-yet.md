@@ -1,12 +1,12 @@
 # Not built yet
 
-*Last updated: 2026-12-14, Builder-011 (T-09 built: search and sharing). Before: 2026-12-14, Builder-010 (T-08 built: quality checks). Before: 2026-12-12, Builder-008 (T-07 built: privacy and 404). Before: 2026-12-11, Builder-007 (T-06 built: FAQ and contact form).*
+*Last updated: 2026-12-14, Builder-012 (T-10: guide ready; owner clicks pending). Before: 2026-12-14, Builder-011 (T-09 built: search and sharing). Before: 2026-12-14, Builder-010 (T-08 built: quality checks). Before: 2026-12-12, Builder-008 (T-07 built: privacy and 404).*
 
 The foundation, guards ([foundation](foundation.md)), header and footer ([header-footer](header-footer.md)) the hero ([hero](hero.md)) and the What, Services, Why and Process rows ([sections](sections.md)) and the FAQ and contact form ([faq-contact](faq-contact.md)) and the privacy and 404 pages ([privacy-404](privacy-404.md)) and the quality checks ([quality-checks](quality-checks.md)) and search and sharing ([search-sharing](search-sharing.md)) exist. Planned parts and where they plug in:
 
 | Part | Task | Where it will live | Notes |
 | --- | --- | --- | --- |
-| zenacel.com | T-10 | Cloudflare + GoDaddy | owner clicks |
+| zenacel.com live | T-10 (guide done) | Cloudflare + GoDaddy | owner follows `docs/product/DOMAIN_SETUP.md` |
 | Contact sending | T-11 | `src/pages/api/contact.ts` | waits for Q-0001 |
 | Visitor stats | T-12 | layout | |
 

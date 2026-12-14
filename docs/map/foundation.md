@@ -1,6 +1,6 @@
 # Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-14, Builder-011 (T-09: `site` address, sitemap, `public/`). Before: 2026-12-14, Builder-010 (T-08: browser checks step in npm test). Before: 2026-12-10, Builder-006 (T-13: unknown-class check, P-0001). Before: 2026-12-10, Builder-003 (T-03: Tailwind reads src/ only; built-CSS guards).* Back to the [map](README.md).
+*Last updated: 2026-12-14, Builder-012 (T-10: zenacel.com attached in the dashboard; previews guarded). Before: 2026-12-14, Builder-011 (T-09: `site` address, sitemap, `public/`). Before: 2026-12-14, Builder-010 (T-08: browser checks step in npm test). Before: 2026-12-10, Builder-006 (T-13: unknown-class check, P-0001).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
@@ -23,6 +23,7 @@ flowchart LR
   C --> G
   S[Stylelint + project rules] -. refuse raw values .-> P
   D -->|wrangler deploy<br/>Workers Builds| CF[Cloudflare Worker 'zenacel'<br/>live + preview per PR]
+  Z[zenacel.com DNS on Cloudflare<br/>registered at GoDaddy] -->|custom domain,<br/>added in the dashboard| CF
 ```
 
 ## Connects to
@@ -48,6 +49,10 @@ flowchart LR
 3. Fonts never come from a font server at build time: only the pinned
    `@fontsource` files listed in `astro.config.mjs`.
 4. `wrangler.jsonc` `name` stays `zenacel` (the Cloudflare Worker's name).
+10. zenacel.com is attached to the Worker **in the Cloudflare dashboard**
+    (`docs/product/DOMAIN_SETUP.md`), not with `routes` in `wrangler.jsonc`:
+    with routes, Wrangler turns `workers.dev` and PR previews off unless
+    `workers_dev` and `preview_urls` say `true` (`tests/guarantees/hosting.test.mjs`, INS-0014).
 5. Every visible or spoken text on a built page is exactly one string of
    `src/content/site.ts`; render each string as its own text node (the "→"
    is `site.arrow` in its own `aria-hidden` span). INS-0004.
@@ -78,6 +83,9 @@ flowchart LR
 | A class name kept for a script or a test hook, with no CSS | Reported too: use a `data-` attribute instead (as `data-hero`, `data-dot-grid`) | INS-0008 |
 | A class built at run time (`el.classList.add(name)` with a variable) | Not checked: the check reads written class strings only | INS-0008 |
 | A character outside Latin (e.g. the "→" arrow) | Shown in the fallback font; check in T-03 when the line link arrives | `astro.config.mjs` |
+| zenacel.com before the owner's clicks | Shows GoDaddy's parking page; the site is at its `.workers.dev` address | `DOMAIN_SETUP.md` |
+| `www.zenacel.com` | A proxied placeholder record and Cloudflare's "Redirect from WWW to root" rule send it to `https://zenacel.com` (301) | `DOMAIN_SETUP.md` step 5 |
+| `http://` addresses | "Always Use HTTPS" sends them to `https://` | `DOMAIN_SETUP.md` step 6 |
 
 ## Decisions made while building
 | Date | Decision | Why | Source |
@@ -97,6 +105,8 @@ flowchart LR
 | 2026-12-10 | Unknown-class check allows a component's own classes per file, read from its `<style>` blocks, with no hand-kept list | A shared allow-list would go stale and let `mark-line` be used anywhere | P-0001, INS-0008 |
 | 2026-12-10 | ESLint runs this one rule only (no recommended rule sets) | P-0001 asked for one check; more rules mean noise in every PR | P-0001 |
 | 2026-12-09 | Numeric spacing (`p-4`, `gap-2`) kept | DESIGN.md does not name every small gap; multiples of 4 px stay a theme scale | `theme.css` |
+| 2026-12-14 | Domain attached in the Cloudflare dashboard, not in `wrangler.jsonc` | Wrangler 4.172 turns `workers.dev` (and previews) off by default once routes exist; the dashboard way leaves deploys untouched (Wrangler only publishes routes it is given) | INS-0014 |
+| 2026-12-14 | `www` redirects to the bare domain, not the other way round | Canonical addresses are `https://zenacel.com/...` (T-09) | `search-sharing.md` |
 
 ## Watch out (cost, speed, size)
 - Fonts: 5 files, about 90 KB in total, 2 preloaded. Adding a weight adds
