@@ -49,10 +49,6 @@ flowchart LR
 3. Fonts never come from a font server at build time: only the pinned
    `@fontsource` files listed in `astro.config.mjs`.
 4. `wrangler.jsonc` `name` stays `zenacel` (the Cloudflare Worker's name).
-10. zenacel.com is attached to the Worker **in the Cloudflare dashboard**
-    (`docs/product/DOMAIN_SETUP.md`), not with `routes` in `wrangler.jsonc`:
-    with routes, Wrangler turns `workers.dev` and PR previews off unless
-    `workers_dev` and `preview_urls` say `true` (`tests/guarantees/hosting.test.mjs`, INS-0014).
 5. Every visible or spoken text on a built page is exactly one string of
    `src/content/site.ts`; render each string as its own text node (the "→"
    is `site.arrow` in its own `aria-hidden` span). INS-0004.
@@ -70,6 +66,10 @@ flowchart LR
    class used only in the file whose `<style>` block styles it. ESLint with
    `eslint-plugin-better-tailwindcss` checks it (`eslint.config.mjs`,
    `tests/guarantees/unknown-classes.test.mjs`, INS-0008).
+10. zenacel.com is attached to the Worker **in the Cloudflare dashboard**
+    (`docs/product/DOMAIN_SETUP.md`), not with `routes` in `wrangler.jsonc`:
+    with routes, Wrangler turns `workers.dev` and PR previews off unless
+    `workers_dev` and `preview_urls` say `true` (`tests/guarantees/hosting.test.mjs`, INS-0014).
 
 ## Edge cases and how they are handled
 | Case | What happens | Where |
