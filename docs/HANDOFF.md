@@ -6,7 +6,16 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-12, Builder-008, T-07 ready for review)
+## Current state (2026-12-14, Builder-009, T-14 in progress)
+- Branch `claude/t14-cloudflare-404` (P-0002, approved 2026-12-14).
+- Plan: add `"assets": { "not_found_handling": "404-page" }` to the
+  protected `wrangler.jsonc`; guarantee test (setting present, built
+  `dist/client/404.html`, the adapter keeps the setting); check with wrangler
+  that `/nope` answers 404 with our page and `/privacy` answers 200; update
+  map `privacy-404.md` and TESTS_TO_DO row #5. PR needs the owner's
+  "approve PR #N".
+
+## Earlier state (2026-12-12, Builder-008, T-07 ready for review)
 - Built on `claude/t07-privacy-404`: `/privacy` (`src/pages/privacy.astro`:
   `PageTitle` h1, then one `SectionRow` per topic), `404.astro`,
   `PageTitle.astro`; words in `site.privacy` / `site.notFound` and DESIGN.md
