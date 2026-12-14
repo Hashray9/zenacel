@@ -1,6 +1,6 @@
 # Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-10, Builder-006 (T-13: unknown-class check, P-0001). Before: 2026-12-10, Builder-003 (T-03: Tailwind reads src/ only; built-CSS guards). Before: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme).* Back to the [map](README.md).
+*Last updated: 2026-12-14, Builder-010 (T-08: browser checks step in npm test). Before: 2026-12-10, Builder-006 (T-13: unknown-class check, P-0001). Before: 2026-12-10, Builder-003 (T-03: Tailwind reads src/ only; built-CSS guards). Before: 2026-12-09, Builder-002 (T-02: content file, guards, stricter theme).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
@@ -33,7 +33,8 @@ flowchart LR
 - Hosting set-up for the owner: `docs/product/CLOUDFLARE_SETUP.md`.
 - `npm test` also runs Stylelint and the unknown-class check (ESLint, before
   the build) and the guarantee tests in `tests/guarantees/` (after it: some
-  read `dist/client`).
+  read `dist/client`), then the browser checks (Playwright, T-08,
+  [quality checks](quality-checks.md)).
 
 ## Rules that must not break
 1. Design values only in `theme.css` (CLAUDE.md rule 1). Tailwind's default

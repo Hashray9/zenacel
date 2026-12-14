@@ -6,16 +6,23 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-010, T-08 in progress)
-- Branch `claude/t08-quality-checks`. T-14 merged as PR #21.
-- Plan: Playwright (Chromium) browser checks in `npm test` against
-  `wrangler dev` on the built site: screenshots at 360 / 768 / 1280 px, no
-  sideways scroll, axe (WCAG 2.2 AA) with zero violations, one h1 per page,
-  visible focus, 404 status. Lighthouse CI in the CI `check` job on ready PRs
-  (performance and accessibility >= 95, JS < 50 KB), reports kept as CI
-  files, never uploaded to public storage. Protected files change
-  (`package.json`, CI, `.gitignore`, `project.config.mjs`): needs the
-  owner's "approve PR #N".
+## Current state (2026-12-14, Builder-010, T-08 ready for review)
+- Built on `claude/t08-quality-checks`: `playwright.config.mjs` (Chromium,
+  site served by `wrangler dev` on port 8799), browser guarantees in
+  `tests/guarantees/browser/pages.spec.mjs` (home, privacy, not-found at
+  360 / 768 / 1280 px: status, no sideways scroll, one h1, no errors, axe
+  WCAG 2.2 AA, square keyboard focus, screenshots), `lighthouserc.json`
+  (performance and accessibility >= 95, script files < 50 KB; reports to
+  files only). `npm test` step "Browser checks"; CI installs Chromium, runs
+  Lighthouse on ready PRs, keeps `quality-reports` for 14 days.
+- Today: zero axe violations; Lighthouse 100 / 100 on both pages.
+- Protected files changed (`package.json`, lockfile, CI, `.gitignore`,
+  `scripts/project.config.mjs`): needs the owner's "approve PR #N".
+- Map: `quality-checks.md` (new), README, foundation, not-built-yet.
+  Insight INS-0012.
+- Next: T-09 (search and sharing). Add new pages to `pages.spec.mjs` and
+  `lighthouserc.json`. A favicon will stop Chromium's favicon probe (already
+  ignored). T-11 still waits for Q-0001.
 
 ## Earlier state (2026-12-14, Builder-009, T-14 merged as PR #21)
 - Built on `claude/t14-cloudflare-404` (P-0002, approved): one line in the
