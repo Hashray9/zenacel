@@ -1,13 +1,14 @@
 # Privacy and 404 pages
 
-*Last updated: 2026-12-15, Builder-014 (T-11: "Who sees it" names Turnstile and Resend). Before: 2026-12-15, Builder-013 (T-12: "Visitor counts" row). Before: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page).* Back to the [map](README.md).
+*Last updated: 2026-12-15, Builder-014 (T-11: "Who sees it" names Turnstile and Resend; owner approved the privacy text, Q-0002). Before: 2026-12-15, Builder-013 (T-12: "Visitor counts" row). Before: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page).* Back to the [map](README.md).
 
 ## What it is
 Two extra pages in the home page's style. **/privacy** is a plain-English
 notice (India's DPDP Act, D-0002): a big "Privacy" heading, then one ruled row
 per topic: what we collect, why, who sees it, how long we keep it, visitor
 counts, your rights, contact. The **404 page** says the page was not found and links home.
-The privacy words are a **draft the owner reads** (Q-0002).
+The privacy words were **approved by the owner** on 2026-12-15 (Q-0002),
+including keeping messages for 12 months.
 
 ## How it works
 ```mermaid
@@ -54,7 +55,7 @@ flowchart LR
 | Someone opens `/404` itself | Answers 200 with the not-found page; it says `noindex` and is not in the sitemap (T-09) | INS-0011, [search-sharing](search-sharing.md) |
 | Header links on these pages | Point to `/#services` etc., so they land on the home page | `lib/links.ts` |
 | Retention period changes | Edit the "How long" sentence in `site.ts` and `DESIGN.md` §7 together | Q-0002 |
-| Spam check / email service | "Who sees it" names Cloudflare Turnstile and Resend (draft, Q-0002) | T-11, INS-0016 |
+| Spam check / email service | "Who sees it" names Cloudflare Turnstile and Resend (approved, Q-0002) | T-11, INS-0016 |
 
 ## Decisions made while building
 | Date | Decision | Why | Source |
@@ -68,6 +69,7 @@ flowchart LR
 | 2026-12-12 | DPDP Rule 3 text could not be opened (host blocked); page follows the Act's notice themes | Network allow-list | INS-0010 |
 | 2026-12-14 | Guarantee reads `wrangler.jsonc` with TypeScript's JSONC reader (a direct dev dependency), not the `jsonc-parser` package (only there through other packages) | A package we do not list could vanish on an update | T-14, INS-0011 |
 | 2026-12-14 | Left `html_handling` at its default (trailing-slash redirect) | Not in the task; T-09 picks the canonical address form | INS-0011 |
+| 2026-12-15 | Owner approved the whole privacy page, 12 months included; the 404 words stay a draft (not asked) | Owner's answer in this session | Q-0002 |
 
 ## Watch out (cost, speed, size)
 No JavaScript on these pages beyond the header's.

@@ -19,11 +19,12 @@ and this file keeps the history and joint tasks.
   needs the owner's "approve PR #N".
 - Tests: `tests/unit/contact-send.test.mjs` (8),
   `tests/guarantees/browser/contact.spec.mjs` (5), deploy-config guarantee +1.
-- Drafts for the owner: form messages (Q-0003), "Who sees it" (Q-0002).
+- Owner answered in this session: Q-0003 (all three form messages approved)
+  and Q-0002 (whole privacy page approved, 12 months). Recorded in this PR.
   Guides TURNSTILE_SETUP.md, RESEND_SETUP.md; SERVICES; TESTS_TO_DO #9.
 - Map: faq-contact, foundation, privacy-404, not-built-yet, README. INS-0016.
 - Next: the build queue is empty. Owner to do: DOMAIN_SETUP, WEB_ANALYTICS,
-  TURNSTILE, RESEND (inbox when ready), answer Q-0001..Q-0003, test round.
+  TURNSTILE, RESEND (inbox when ready), answer Q-0001, test round.
 
 ## Earlier state (2026-12-15, Builder-013, T-12 merged as PR #29)
 - Built on `claude/t12-visitor-stats`: `src/lib/analytics.ts`

@@ -3,7 +3,8 @@ id: Q-0002
 title: Is this privacy text right, and how long should we keep messages?
 author: Builder-008
 date: 2026-12-12
-status: open
+status: answered
+answered: 2026-12-15
 session: https://claude.ai/code/session_01VCkMdboP2SLMYf1mUvRf5e
 ---
 
@@ -26,3 +27,6 @@ A new row, **Visitor counts**, says the site counts visits with Cloudflare Web A
 
 ## Added since (Builder-014, 2026-12-15, T-11)
 **Who sees it** now names the services: "Your message reaches us by email. Cloudflare Turnstile checks that a person, not a program, sent the form; to do this it looks at technical details of your browser and your IP address. Resend delivers the email to us. We do not sell your details or share them with anyone else." (`DESIGN.md` §7, draft.)
+
+## Answer
+Owner, 2026-12-15 (this session): sent back "Q-0002: the privacy page's \"Who sees it\" row now names Turnstile and Resend." and, asked what to record, chose **"Approve the whole page (Recommended)"**: all privacy text is true for how the owner works, including "Who sees it", "Visitor counts" and keeping messages for **12 months**.

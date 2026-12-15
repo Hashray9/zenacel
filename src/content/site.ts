@@ -155,14 +155,14 @@ export const site = {
       invalid: 'Please add your name and a valid email.',
       /** Until the keys and the inbox are saved in Cloudflare (T-11, Q-0001); the owner chose this wording (2026-12-11). */
       notConnected: 'The form is not connected yet. Please email us at hello@zenacel.com.',
-      /** T-11 drafts for the owner (Q-0003): while sending, after sending, when sending fails. */
+      /** T-11, approved by the owner (Q-0003, 2026-12-15): while sending, after sending, when sending fails. */
       sending: 'Sending your message...',
       sent: 'Thank you. Your message has been sent, and we will reply by email.',
       failed: 'Your message could not be sent. Please try again or email us at hello@zenacel.com.',
     },
   },
 
-  /** The /privacy page (DESIGN.md §7). Draft for the owner to read (Q-0002). */
+  /** The /privacy page (DESIGN.md §7). Approved by the owner (Q-0002, 2026-12-15). */
   privacy: {
     metaTitle: 'Privacy | Zenacel Technologies',
     description: 'How Zenacel Technologies uses the details you send through the contact form.',

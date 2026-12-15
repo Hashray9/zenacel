@@ -3,7 +3,8 @@ id: Q-0003
 title: Are these three contact-form messages right?
 author: Builder-014
 date: 2026-12-15
-status: open
+status: answered
+answered: 2026-12-15
 session: https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq
 ---
 
@@ -28,3 +29,6 @@ fails.
 The page ships with these drafts, marked in `DESIGN.md` §7. Visitors see them
 only after the keys and inbox are saved in Cloudflare; until then the form
 says "The form is not connected yet. Please email us at hello@zenacel.com."
+
+## Answer
+Owner, 2026-12-15 (this session): sent back "q0003: Your message could not be sent. Please try again or email us at hello@zenacel.com." and, asked what to record, chose **"Approve all three (Recommended)"**: keep all three messages as drafted.

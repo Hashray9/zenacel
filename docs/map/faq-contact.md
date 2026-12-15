@@ -1,6 +1,6 @@
 # FAQ and contact form
 
-*Last updated: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists). Before: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists). Before: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
 
 ## What it is
 The last two ruled rows. **FAQ** is four questions that open and close (native
@@ -65,7 +65,7 @@ flowchart TD
 | Empty name or bad email, JavaScript on | "Please add your name and a valid email." and focus moves to the first bad field | `contact-form.ts` |
 | Valid form, no site key in the build | "The form is not connected yet. Please email us at hello@zenacel.com." Nothing is sent or cleared | `contact-form.ts` |
 | Valid form, site key but server keys or inbox missing | The server answers `not-configured`; the page shows the same "not connected yet" | `contact-send.ts` |
-| Sent | "Thank you. Your message has been sent, and we will reply by email." and the form clears | `contact-form.ts` (draft, Q-0003) |
+| Sent | "Thank you. Your message has been sent, and we will reply by email." and the form clears | `contact-form.ts` (approved, Q-0003) |
 | Spam check fails, Resend refuses, network down | "Your message could not be sent. Please try again or email us at hello@zenacel.com."; what was typed stays | `contact-form.ts`, `contact-send.ts` |
 | Send tapped twice | Ignored while sending (`aria-busy`) | `contact-form.ts` |
 | A program posts from another site | 403 `wrong-origin` | `api/contact.ts` |
@@ -89,6 +89,7 @@ flowchart TD
 | 2026-12-15 | Keep the `mailto:` action as the no-JavaScript fallback | Turnstile needs JavaScript; without it the visitor's mail app still works | T-06 rule 3 |
 | 2026-12-15 | Turnstile loads on first focus of the form, `interaction-only` | Readers load nothing from outside; Lighthouse and the "no outside script" guarantee stay as they were | INS-0016 |
 | 2026-12-15 | New form messages and the "Who sees it" sentence are drafts | Copy needs the owner | Q-0003, Q-0002 |
+| 2026-12-15 | Owner approved the three form messages and the "Who sees it" sentence | Owner's answers in this session | Q-0003, Q-0002 |
 
 ## Watch out (cost, speed, size)
 The form and Turnstile loader are a few KB; the page stays far under the 50 KB budget. Turnstile's own script (from Cloudflare) loads only for people who start filling the form. Resend free: 100 emails a day, 3,000 a month.
