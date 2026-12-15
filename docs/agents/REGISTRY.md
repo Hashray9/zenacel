@@ -23,3 +23,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-010 | Builder | 2026-12-14 | T-08 Quality checks | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-011 | Builder | 2026-12-14 | T-09 Search and sharing | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-012 | Builder | 2026-12-14 | T-10 Connect zenacel.com | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
+| Builder-013 | Builder | 2026-12-15 | T-12 Visitor stats | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |

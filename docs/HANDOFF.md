@@ -6,7 +6,18 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-14, Builder-012, T-10 ready for review)
+## Current state (2026-12-15, Builder-013, T-12 in progress)
+- Branch `claude/t12-visitor-stats`. T-10 merged as PR #27. T-11 skipped:
+  needs Q-0001.
+- Plan: Cloudflare Web Analytics beacon in `BaseLayout`, only when the build
+  has `CF_WEB_ANALYTICS_TOKEN` and runs on `main` (Workers Builds sets
+  `WORKERS_CI_BRANCH`), read through `astro:env`; logic in
+  `src/lib/analytics.ts` with a unit test; guarantee that the default build
+  ships no beacon; draft privacy row "Visitor counts" in DESIGN.md §7 and
+  `site.ts` for the owner (Q-0002); owner guide
+  `docs/product/WEB_ANALYTICS_SETUP.md`.
+
+## Earlier state (2026-12-14, Builder-012, T-10 merged as PR #27)
 - Built on `claude/t10-connect-domain`: owner guide
   `docs/product/DOMAIN_SETUP.md` (GoDaddy records and DNSSEC, Cloudflare Free
   onboarding, delete parking records, nameservers, custom domain in the
