@@ -165,6 +165,7 @@ We build web applications, internal tools, AI agents and automations for compani
 - *Why we collect it:* We use these details only to reply to you and to talk with you about your project. We do not use them for anything else and we do not send marketing email. By pressing Send, you agree to us using your details in this way.
 - *Who sees it:* Your message reaches us by email. A spam check and an email service handle it on the way. We do not sell your details or share them with anyone else.
 - *How long we keep it:* We keep your name, email and message for 12 months after our last message to you. Then we delete them.
+- *Visitor counts (added by Builder-013 for T-12, draft for the owner):* We count visits to this website with Cloudflare Web Analytics, to see how many people come and which pages they read. It sets no cookies, stores nothing on your device and does not follow you to other websites. It shows us totals, not individual people.
 - *Your rights:* You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send an email saying what you want, and we will confirm by email once it is done. If you are not happy with our answer, you can complain to the Data Protection Board of India.
 - *Contact:* Zenacel Technologies is responsible for the details you send through the form. Write to us for any question about this page or your details.
 

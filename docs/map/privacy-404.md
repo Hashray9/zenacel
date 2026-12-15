@@ -1,12 +1,12 @@
 # Privacy and 404 pages
 
-*Last updated: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page). Before: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-15, Builder-013 (T-12: "Visitor counts" row). Before: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page). Before: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
 
 ## What it is
 Two extra pages in the home page's style. **/privacy** is a plain-English
 notice (India's DPDP Act, D-0002): a big "Privacy" heading, then one ruled row
-per topic: what we collect, why, who sees it, how long we keep it, your
-rights, contact. The **404 page** says the page was not found and links home.
+per topic: what we collect, why, who sees it, how long we keep it, visitor
+counts, your rights, contact. The **404 page** says the page was not found and links home.
 The privacy words are a **draft the owner reads** (Q-0002).
 
 ## How it works
@@ -62,6 +62,7 @@ flowchart LR
 | 2026-12-12 | Privacy and 404 words written as a draft in DESIGN.md §7 and marked for the owner | Copy changes need the owner; the plan says the owner reads the text | D-0004, BUILD_PLAN T-07 |
 | 2026-12-12 | Retention default: 12 months after the last message | The Act sets no number; owner asked in Q-0002 | Q-0002 |
 | 2026-12-12 | No cookies or analytics wording yet | Nothing sets them today; T-12 adds a sentence if needed | BUILD_PLAN T-12 |
+| 2026-12-15 | Row "Visitor counts" added before "Your rights" (draft, Q-0002): Cloudflare Web Analytics, no cookies, totals only | T-12 asks for the mention | [visitor-stats](visitor-stats.md), INS-0015 |
 | 2026-12-12 | Privacy page names no providers (says "a spam check and an email service") | They are chosen in T-11; naming them now could be false | D-0006 |
 | 2026-12-12 | Did not edit `wrangler.jsonc`; proposed P-0002 | Protected file | CLAUDE.md "Never" |
 | 2026-12-12 | DPDP Rule 3 text could not be opened (host blocked); page follows the Act's notice themes | Network allow-list | INS-0010 |

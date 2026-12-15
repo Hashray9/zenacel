@@ -3,7 +3,7 @@
 // the sitemap (T-09),
 // the Cloudflare adapter for hosting (and, in T-11, the one contact route),
 // and the two fonts self-hosted through the Astro Fonts API (DESIGN.md §4).
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -24,6 +24,18 @@ export default defineConfig({
   // the share image's full URL are built from it (T-09).
   site: 'https://zenacel.com',
   output: 'static',
+  // Build-time values (T-12): read only while building, written into the
+  // page only through src/lib/analytics.ts (the live site's stats beacon).
+  env: {
+    schema: {
+      CF_WEB_ANALYTICS_TOKEN: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+      WORKERS_CI_BRANCH: envField.string({ context: 'server', access: 'public', optional: true }),
+    },
+  },
   // The sitemap lists real pages only, never the not-found page.
   integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(new URL(page).pathname) })],
   adapter: cloudflare({

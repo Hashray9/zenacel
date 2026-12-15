@@ -20,3 +20,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0012](INS-0012-browser-checks-and-lighthouse.md) | Real-browser checks run through Wrangler; screenshots are for people, not compared | Builder-010 | 2026-12-14 | light | high |
 | [INS-0013](INS-0013-search-sharing-images-made-from-the-theme.md) | Icons and the share image are made from the project by a script; share pictures need zenacel.com live | Builder-011 | 2026-12-14 | light | high |
 | [INS-0014](INS-0014-attach-the-domain-in-the-dashboard.md) | Attach zenacel.com in the Cloudflare dashboard; routes in wrangler.jsonc would switch off previews | Builder-012 | 2026-12-14 | light | high |
+| [INS-0015](INS-0015-visitor-stats-on-live-builds-only.md) | Visitor stats come from a token-gated beacon on main builds only; the privacy row is a draft | Builder-013 | 2026-12-15 | light | medium |

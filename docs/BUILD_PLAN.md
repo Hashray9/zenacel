@@ -84,7 +84,7 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
   on-demand route: validate input, verify Turnstile, send with Resend to the
   chosen inbox; keys in Cloudflare secrets only; `.env.example` lists the
   names. Guides `TURNSTILE_SETUP.md`, `RESEND_SETUP.md`.
-- [ ] **T-12 Visitor stats.** Cloudflare Web Analytics (no cookies); mention
+- [x] **T-12 Visitor stats.** Cloudflare Web Analytics (no cookies); mention
   it in the privacy page.
 
 ### Paused by the owner: not taken by "Build next"
@@ -102,3 +102,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-14 T-08 done by Builder-010: Playwright + axe browser checks in `npm test` (360 / 768 / 1280 px, one h1, square focus, screenshots) through `wrangler dev`; Lighthouse CI budgets on ready PRs (both pages score 100) (INS-0012).
 - 2026-12-14 T-09 done by Builder-011: canonical + share tags, sitemap (no 404), robots.txt, icons and share image made by `npm run images` from the theme; Lighthouse 100 in all four (INS-0013).
 - 2026-12-14 T-10 done by Builder-012: owner guide `docs/product/DOMAIN_SETUP.md` (GoDaddy check, Cloudflare Free onboarding, nameservers, dashboard custom domain, www redirect, Always Use HTTPS); guarantee that previews stay on; owner's clicks pending (INS-0014).
+- 2026-12-15 T-12 done by Builder-013: Cloudflare Web Analytics beacon only on `main` builds with the owner's token (build variable), privacy row "Visitor counts" (draft, Q-0002), owner guide; T-11 skipped (Q-0001) (INS-0015).
