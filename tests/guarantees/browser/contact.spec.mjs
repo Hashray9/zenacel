@@ -1,0 +1,116 @@
+// Guarantee (T-11): the contact form in a real browser, and /api/contact as
+// Cloudflare runs it (wrangler dev, no keys: the test build has none).
+// - Today (no site key, no secrets): a correct form says "not connected
+//   yet", posts nothing and loads nothing from outside.
+// - The endpoint takes only POST from the site itself, and answers
+//   `not-configured` while the keys and inbox are not saved.
+// - With a site key (simulated: Turnstile and the endpoint are faked inside
+//   the test browser, never the real services), a correct form is sent with
+//   the token, the visitor sees the "sent" message and the form clears; a
+//   failure shows the "could not be sent" message.
+// Append-only: never weaken.
+import { test, expect } from '@playwright/test';
+import { site } from '../../../src/content/site.ts';
+
+const { form } = site.contact;
+test.use({ reducedMotion: 'reduce' });
+
+async function fill(page) {
+  const contact = page.locator('[data-contact-form]');
+  await contact.getByLabel(form.name).fill('Asha Example');
+  await contact.getByLabel(form.email).fill('asha@example.com');
+  await contact.getByLabel(form.need).fill('A booking tool for our clinic.');
+  return contact;
+}
+
+test('without keys the form says "not connected yet" and sends nothing', async ({ page }) => {
+  const outside = [];
+  const posts = [];
+  page.on('request', (r) => {
+    if (!r.url().startsWith('http://127.0.0.1')) outside.push(r.url());
+    if (r.method() === 'POST') posts.push(r.url());
+  });
+  await page.goto('/');
+  const contact = await fill(page);
+  await contact.getByRole('button', { name: form.send }).click();
+  await expect(contact.locator('[data-form-message]')).toHaveText(form.notConnected);
+  expect(posts).toEqual([]);
+  expect(outside).toEqual([]);
+});
+
+test('/api/contact: POST only, from this site only, not-configured without keys', async ({
+  request,
+  baseURL,
+}) => {
+  const body = { name: 'Asha', email: 'asha@example.com', need: 'x', token: 'fake-token' };
+  expect((await request.get('/api/contact')).status()).toBe(405);
+  const foreign = await request.post('/api/contact', {
+    data: body,
+    headers: { Origin: 'https://example.com' },
+  });
+  expect(foreign.status()).toBe(403);
+  const own = await request.post('/api/contact', { data: body, headers: { Origin: baseURL } });
+  expect(own.status()).toBe(503);
+  expect(await own.json()).toEqual({ code: 'not-configured' });
+  expect(own.headers()['cache-control']).toBe('no-store');
+});
+
+/** The home page as if built with a site key, Turnstile faked, endpoint faked. */
+async function configured(page, answer) {
+  const sent = [];
+  await page.route('**/', async (route) => {
+    if (route.request().resourceType() !== 'document') return route.fallback();
+    const response = await route.fetch();
+    const html = (await response.text()).replace(
+      'data-contact-form',
+      'data-contact-form data-sitekey="fake-site-key" data-endpoint="/api/contact"',
+    );
+    await route.fulfill({ response, body: html });
+  });
+  await page.route('https://challenges.cloudflare.com/**', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'window.turnstile = { render(el, o) { setTimeout(() => o.callback("fake-token"), 10); return "w1"; }, reset() {} };',
+    }),
+  );
+  await page.route('**/api/contact', async (route) => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({ status: answer.status, json: { code: answer.code } });
+  });
+  return sent;
+}
+
+test('with a site key a correct form is sent with the token and then cleared', async ({ page }) => {
+  const sent = await configured(page, { status: 200, code: 'sent' });
+  await page.goto('/');
+  const contact = await fill(page);
+  await contact.getByRole('button', { name: form.send }).click();
+  await expect(contact.locator('[data-form-message]')).toHaveText(form.sent);
+  expect(sent).toEqual([
+    {
+      name: 'Asha Example',
+      email: 'asha@example.com',
+      need: 'A booking tool for our clinic.',
+      token: 'fake-token',
+    },
+  ]);
+  await expect(contact.getByLabel(form.name)).toHaveValue('');
+});
+
+test('with a site key a failed send says so and keeps what was typed', async ({ page }) => {
+  await configured(page, { status: 502, code: 'send-failed' });
+  await page.goto('/');
+  const contact = await fill(page);
+  await contact.getByRole('button', { name: form.send }).click();
+  await expect(contact.locator('[data-form-message]')).toHaveText(form.failed);
+  await expect(contact.getByLabel(form.name)).toHaveValue('Asha Example');
+});
+
+test('an empty or wrong form is stopped in the page, never posted', async ({ page }) => {
+  const sent = await configured(page, { status: 200, code: 'sent' });
+  await page.goto('/');
+  const contact = page.locator('[data-contact-form]');
+  await contact.getByRole('button', { name: form.send }).click();
+  await expect(contact.locator('[data-form-message]')).toHaveText(form.invalid);
+  expect(sent).toEqual([]);
+});

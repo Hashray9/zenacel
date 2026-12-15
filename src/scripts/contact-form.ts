@@ -1,32 +1,90 @@
-// Contact form behaviour (DESIGN.md §6 "Contact", §10). Without this script
-// the form still works: the browser checks the required fields and the form
-// posts to the address in its `action`. With it, the checks and the message
-// appear next to Send, announced to screen readers (`aria-live="polite"` on
-// the message). The words come from the form's data attributes, which the
-// page fills from the content file.
+// Contact form behaviour (DESIGN.md §6 "Contact", §10; T-06, T-11). Without
+// this script the form still works: the browser checks the required fields
+// and the form opens the visitor's email app (its `action` is the mailto
+// address). With it, the checks and the message appear next to Send,
+// announced to screen readers (`aria-live="polite"` on the message), and the
+// form is sent to /api/contact once the site has a Turnstile site key
+// (`data-sitekey`, set at build time). Without a site key, or while the
+// server has no keys or inbox yet, a correct form shows "not connected yet".
+// The words come from the form's data attributes, filled from the content file.
 import { contactProblems } from '../lib/contact-check';
+import { createChallenge } from './turnstile';
+
+/** What /api/contact answers (src/lib/contact-send.ts). */
+type Code = 'sent' | 'invalid' | 'not-configured' | 'spam-check' | 'send-failed';
 
 export function watchContactForm(form: HTMLFormElement): void {
   const message = form.querySelector<HTMLElement>('[data-form-message]');
   const name = form.elements.namedItem('name');
   const email = form.elements.namedItem('email');
+  const need = form.elements.namedItem('need');
   if (!message || !(name instanceof HTMLInputElement) || !(email instanceof HTMLInputElement)) {
     return;
   }
+  const words = form.dataset;
+  const say = (text: string | undefined) => {
+    message.textContent = text ?? '';
+  };
+
+  const container = form.querySelector<HTMLElement>('[data-turnstile]');
+  const challenge =
+    words.sitekey && words.endpoint && container ? createChallenge(container, words.sitekey) : null;
+  if (challenge) form.addEventListener('focusin', () => challenge.prepare(), { once: true });
 
   // Our message replaces the browser's own bubbles.
   form.noValidate = true;
+  let busy = false;
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (busy) return;
     const problems = contactProblems({ name: name.value, email: email.value });
     name.toggleAttribute('aria-invalid', problems.includes('name'));
     email.toggleAttribute('aria-invalid', problems.includes('email'));
     if (problems.length > 0) {
-      message.textContent = form.dataset.invalid ?? '';
+      say(words.invalid);
       (problems[0] === 'name' ? name : email).focus();
       return;
     }
-    message.textContent = form.dataset.notConnected ?? '';
+    if (!challenge || !words.endpoint) {
+      say(words.notConnected);
+      return;
+    }
+
+    busy = true;
+    form.setAttribute('aria-busy', 'true');
+    say(words.sending);
+    void send(words.endpoint, challenge).then((code) => {
+      if (code === 'sent') {
+        say(words.sent);
+        form.reset();
+      } else if (code === 'not-configured') say(words.notConnected);
+      else if (code === 'invalid') say(words.invalid);
+      else say(words.failed);
+      challenge.reset();
+      busy = false;
+      form.removeAttribute('aria-busy');
+    });
   });
+
+  async function send(endpoint: string, check: NonNullable<typeof challenge>): Promise<Code> {
+    const token = await check.token();
+    if (!token) return 'spam-check';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: (name as HTMLInputElement).value,
+          email: (email as HTMLInputElement).value,
+          need: need instanceof HTMLTextAreaElement ? need.value : '',
+          token,
+        }),
+      });
+      const body = (await response.json()) as { code?: Code };
+      return body.code ?? 'send-failed';
+    } catch {
+      return 'send-failed';
+    }
+  }
 }

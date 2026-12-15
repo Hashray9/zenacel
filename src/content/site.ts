@@ -153,8 +153,12 @@ export const site = {
       privacyLink: { label: 'How we use your details', href: '/privacy' },
       /** Name empty or email not valid (reference page, DESIGN.md §7). */
       invalid: 'Please add your name and a valid email.',
-      /** Until T-11 sends mail; the owner chose this wording (2026-12-11). Change it with T-11 and Q-0001. */
+      /** Until the keys and the inbox are saved in Cloudflare (T-11, Q-0001); the owner chose this wording (2026-12-11). */
       notConnected: 'The form is not connected yet. Please email us at hello@zenacel.com.',
+      /** T-11 drafts for the owner (Q-0003): while sending, after sending, when sending fails. */
+      sending: 'Sending your message...',
+      sent: 'Thank you. Your message has been sent, and we will reply by email.',
+      failed: 'Your message could not be sent. Please try again or email us at hello@zenacel.com.',
     },
   },
 
@@ -183,7 +187,7 @@ export const site = {
         id: 'who',
         label: 'Who sees it',
         paragraphs: [
-          'Your message reaches us by email. A spam check and an email service handle it on the way. We do not sell your details or share them with anyone else.',
+          'Your message reaches us by email. Cloudflare Turnstile checks that a person, not a program, sent the form; to do this it looks at technical details of your browser and your IP address. Resend delivers the email to us. We do not sell your details or share them with anyone else.',
         ],
       },
       {
