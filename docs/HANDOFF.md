@@ -6,20 +6,24 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-15, Builder-014, T-11 in progress)
-- Branch `claude/t11-contact-sending`. T-12 merged as PR #29.
-- Owner (this session, 2026-12-15): "for now do not link inbox, i will set
-  it up later on, so first complete the entire build up of site". So T-11
-  is built with the inbox as a Cloudflare secret (`CONTACT_TO`) left unset;
-  Q-0001 stays open.
-- Plan: on-demand route `src/pages/api/contact.ts` (thin) + pure
-  `src/lib/contact-send.ts` (validate, Turnstile siteverify, Resend send;
-  fetch and config injected, unit-tested). Not configured → 503
-  `not-configured` → the page keeps "not connected yet". Client posts JSON
-  when JS runs (Turnstile loaded on first use of the form); without JS the
-  mailto fallback stays. New form messages and privacy "Who sees it" as
-  drafts (Q-0003, Q-0002). Guides TURNSTILE_SETUP.md, RESEND_SETUP.md;
-  `.env.example`.
+## Current state (2026-12-15, Builder-014, T-11 ready for review)
+- Built on `claude/t11-contact-sending` (owner: build now, inbox later):
+  `src/pages/api/contact.ts` (POST only, Origin check, JSON <= 16 KB),
+  `src/lib/contact-send.ts` (limits, Turnstile siteverify, Resend via fetch,
+  `not-configured` until all keys and `CONTACT_TO`), `src/scripts/turnstile.ts`
+  (loads on first focus), `contact-form.ts` (sending / sent / failed),
+  `Contact.astro` (`data-sitekey` only with `TURNSTILE_SITE_KEY`),
+  `astro.config.mjs` env schema, `.env.example`.
+- The build is now a server build: deploy config `dist/server/wrangler.json`.
+  Two guarantee lines changed to follow `.wrangler/deploy/config.json`:
+  needs the owner's "approve PR #N".
+- Tests: `tests/unit/contact-send.test.mjs` (8),
+  `tests/guarantees/browser/contact.spec.mjs` (5), deploy-config guarantee +1.
+- Drafts for the owner: form messages (Q-0003), "Who sees it" (Q-0002).
+  Guides TURNSTILE_SETUP.md, RESEND_SETUP.md; SERVICES; TESTS_TO_DO #9.
+- Map: faq-contact, foundation, privacy-404, not-built-yet, README. INS-0016.
+- Next: the build queue is empty. Owner to do: DOMAIN_SETUP, WEB_ANALYTICS,
+  TURNSTILE, RESEND (inbox when ready), answer Q-0001..Q-0003, test round.
 
 ## Earlier state (2026-12-15, Builder-013, T-12 merged as PR #29)
 - Built on `claude/t12-visitor-stats`: `src/lib/analytics.ts`

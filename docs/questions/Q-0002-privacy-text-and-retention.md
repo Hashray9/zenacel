@@ -23,3 +23,6 @@ The page ships with 12 months and the draft words. They are marked as a draft in
 
 ## Added since (Builder-013, 2026-12-15, T-12)
 A new row, **Visitor counts**, says the site counts visits with Cloudflare Web Analytics: no cookies, nothing stored on the visitor's device, no following across websites, totals only. It is in `DESIGN.md` §7 with the other draft rows. Please read it with the rest; the beacon only runs once you save the token (`docs/product/WEB_ANALYTICS_SETUP.md`).
+
+## Added since (Builder-014, 2026-12-15, T-11)
+**Who sees it** now names the services: "Your message reaches us by email. Cloudflare Turnstile checks that a person, not a program, sent the form; to do this it looks at technical details of your browser and your IP address. Resend delivers the email to us. We do not sell your details or share them with anyone else." (`DESIGN.md` §7, draft.)

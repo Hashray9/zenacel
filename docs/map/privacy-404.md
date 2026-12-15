@@ -1,6 +1,6 @@
 # Privacy and 404 pages
 
-*Last updated: 2026-12-15, Builder-013 (T-12: "Visitor counts" row). Before: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page). Before: 2026-12-12, Builder-008 (T-07: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-15, Builder-014 (T-11: "Who sees it" names Turnstile and Resend). Before: 2026-12-15, Builder-013 (T-12: "Visitor counts" row). Before: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap). Before: 2026-12-14, Builder-009 (T-14: Cloudflare serves our 404 page).* Back to the [map](README.md).
 
 ## What it is
 Two extra pages in the home page's style. **/privacy** is a plain-English
@@ -54,7 +54,7 @@ flowchart LR
 | Someone opens `/404` itself | Answers 200 with the not-found page; it says `noindex` and is not in the sitemap (T-09) | INS-0011, [search-sharing](search-sharing.md) |
 | Header links on these pages | Point to `/#services` etc., so they land on the home page | `lib/links.ts` |
 | Retention period changes | Edit the "How long" sentence in `site.ts` and `DESIGN.md` §7 together | Q-0002 |
-| Spam check / email service named later | T-11 updates "Who sees it" with the real providers | INS-0010 |
+| Spam check / email service | "Who sees it" names Cloudflare Turnstile and Resend (draft, Q-0002) | T-11, INS-0016 |
 
 ## Decisions made while building
 | Date | Decision | Why | Source |

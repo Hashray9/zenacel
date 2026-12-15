@@ -11,7 +11,7 @@ the map points to them, so you read only what you need.
   in the same PR.
 
 ## The whole product on one screen
-*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05), FAQ and contact form (T-06), privacy and 404 pages (T-07), Cloudflare serving the 404 page (T-14), browser, accessibility and speed checks (T-08), search and sharing (T-09), the domain guide (T-10), visitor stats (T-12).*
+*Planned (D-0006). Built so far: the foundation and guards (T-01, T-02), header, footer and line link (T-03), hero (T-04), What, Services, Why, Process (T-05), FAQ and contact form (T-06), privacy and 404 pages (T-07), Cloudflare serving the 404 page (T-14), browser, accessibility and speed checks (T-08), search and sharing (T-09), the domain guide (T-10), visitor stats (T-12), contact form sending (T-11; keys and inbox saved by the owner later).*
 ```mermaid
 flowchart LR
   V[Visitor's browser] -->|static pages| CF[Cloudflare hosting<br/>zenacel.com]
@@ -30,7 +30,7 @@ flowchart LR
 | [Header, footer, line link](header-footer.md) | sticky header with current-section highlight, footer, the only button style | `src/components/Header.astro`, `Footer.astro`, `LineLink.astro` |
 | [Hero](hero.md) | intro, headline, logo drawing (SVG + CSS), dot grid canvas | `src/components/Hero.astro`, `src/lib/hero-mark.ts`, `src/scripts/dot-grid.ts` |
 | [Sections](sections.md) | What, Services, Why, Process as ruled rows | `src/components/SectionRow.astro`, `What.astro`, `Services.astro`, `Why.astro`, `Process.astro` |
-| [FAQ and contact form](faq-contact.md) | FAQ rows, contact email and form (not sending yet) | `src/components/Faq.astro`, `Contact.astro`, `src/scripts/contact-form.ts` |
+| [FAQ and contact form](faq-contact.md) | FAQ rows, contact email and form; `/api/contact` sends through Turnstile and Resend once keys and inbox are saved | `src/components/Faq.astro`, `Contact.astro`, `src/scripts/contact-form.ts`, `src/pages/api/contact.ts` |
 | [Privacy and 404](privacy-404.md) | the /privacy notice and the not-found page | `src/pages/privacy.astro`, `404.astro`, `src/components/PageTitle.astro` |
 | [Quality checks](quality-checks.md) | real-browser checks at 360 / 768 / 1280 px, axe, focus, screenshots, Lighthouse budgets | `playwright.config.mjs`, `tests/guarantees/browser/`, `lighthouserc.json` |
 | [Search and sharing](search-sharing.md) | canonical addresses, share tags, sitemap, robots.txt, icons, share image | `src/layouts/BaseLayout.astro`, `design/make-images.mjs`, `public/` |
