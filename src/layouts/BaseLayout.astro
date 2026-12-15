@@ -9,6 +9,8 @@ import Footer from '../components/Footer.astro';
 import '../styles/theme.css';
 import { site } from '../content/site';
 import { shareImageFile } from '../lib/share-image';
+import { BEACON_SRC, beaconConfig } from '../lib/analytics';
+import { CF_WEB_ANALYTICS_TOKEN, WORKERS_CI_BRANCH } from 'astro:env/server';
 
 interface Props {
   title?: string;
@@ -24,6 +26,8 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = new URL(shareImageFile.path, Astro.site).href;
+// Visitor stats: only on the live site's build (T-12, src/lib/analytics.ts).
+const beacon = beaconConfig({ token: CF_WEB_ANALYTICS_TOKEN, branch: WORKERS_CI_BRANCH });
 ---
 
 <!doctype html>
@@ -58,5 +62,6 @@ const shareImage = new URL(shareImageFile.path, Astro.site).href;
       <slot />
     </main>
     <Footer />
+    {beacon && <script is:inline defer src={BEACON_SRC} data-cf-beacon={beacon} />}
   </body>
 </html>

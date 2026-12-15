@@ -194,6 +194,13 @@ export const site = {
         ],
       },
       {
+        id: 'visits',
+        label: 'Visitor counts',
+        paragraphs: [
+          'We count visits to this website with Cloudflare Web Analytics, to see how many people come and which pages they read. It sets no cookies, stores nothing on your device and does not follow you to other websites. It shows us totals, not individual people.',
+        ],
+      },
+      {
         id: 'rights',
         label: 'Your rights',
         paragraphs: [
