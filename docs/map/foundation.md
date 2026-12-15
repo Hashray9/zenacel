@@ -1,6 +1,6 @@
 # Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-14, Builder-012 (T-10: zenacel.com attached in the dashboard; previews guarded). Before: 2026-12-14, Builder-011 (T-09: `site` address, sitemap, `public/`). Before: 2026-12-14, Builder-010 (T-08: browser checks step in npm test). Before: 2026-12-10, Builder-006 (T-13: unknown-class check, P-0001).* Back to the [map](README.md).
+*Last updated: 2026-12-15, Builder-013 (T-12: `env.schema` build values). Before: 2026-12-14, Builder-012 (T-10: zenacel.com attached in the dashboard; previews guarded). Before: 2026-12-14, Builder-011 (T-09: `site` address, sitemap, `public/`). Before: 2026-12-14, Builder-010 (T-08: browser checks step in npm test).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
@@ -35,6 +35,8 @@ flowchart LR
 - `astro.config.mjs` holds `site: https://zenacel.com` and the sitemap
   integration; `public/` holds generated icons and the share image
   ([search and sharing](search-sharing.md)).
+- `astro.config.mjs` `env.schema` declares two build-time values,
+  `CF_WEB_ANALYTICS_TOKEN` and `WORKERS_CI_BRANCH` ([visitor stats](visitor-stats.md)).
 - `npm test` also runs Stylelint and the unknown-class check (ESLint, before
   the build) and the guarantee tests in `tests/guarantees/` (after it: some
   read `dist/client`), then the browser checks (Playwright, T-08,

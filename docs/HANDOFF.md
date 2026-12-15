@@ -6,16 +6,19 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-15, Builder-013, T-12 in progress)
-- Branch `claude/t12-visitor-stats`. T-10 merged as PR #27. T-11 skipped:
-  needs Q-0001.
-- Plan: Cloudflare Web Analytics beacon in `BaseLayout`, only when the build
-  has `CF_WEB_ANALYTICS_TOKEN` and runs on `main` (Workers Builds sets
-  `WORKERS_CI_BRANCH`), read through `astro:env`; logic in
-  `src/lib/analytics.ts` with a unit test; guarantee that the default build
-  ships no beacon; draft privacy row "Visitor counts" in DESIGN.md §7 and
-  `site.ts` for the owner (Q-0002); owner guide
-  `docs/product/WEB_ANALYTICS_SETUP.md`.
+## Current state (2026-12-15, Builder-013, T-12 ready for review)
+- Built on `claude/t12-visitor-stats`: `src/lib/analytics.ts`
+  (`beaconConfig`: token + branch `main`, else nothing; bad token stops the
+  build), `astro.config.mjs` `env.schema` (`CF_WEB_ANALYTICS_TOKEN`,
+  `WORKERS_CI_BRANCH`), beacon in `BaseLayout.astro`. Privacy row
+  "Visitor counts" in `site.ts` and DESIGN.md §7 (draft, added to Q-0002).
+- Tests: `tests/unit/analytics.test.mjs`, guarantee
+  `tests/guarantees/analytics.test.mjs`. Checked both builds locally.
+- Owner guide `docs/product/WEB_ANALYTICS_SETUP.md`; SERVICES, TESTS_TO_DO #8.
+- Map: `visitor-stats.md` (new), README, privacy-404, foundation,
+  not-built-yet. Insight INS-0015. No protected files.
+- Queue after this: only T-11, which waits for Q-0001 (inbox). Nothing else
+  to build until the owner answers or adds tasks.
 
 ## Earlier state (2026-12-14, Builder-012, T-10 merged as PR #27)
 - Built on `claude/t10-connect-domain`: owner guide
