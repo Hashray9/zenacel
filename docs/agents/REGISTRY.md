@@ -24,3 +24,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-011 | Builder | 2026-12-14 | T-09 Search and sharing | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-012 | Builder | 2026-12-14 | T-10 Connect zenacel.com | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-013 | Builder | 2026-12-15 | T-12 Visitor stats | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
+| Builder-014 | Builder | 2026-12-15 | T-11 Make the contact form send (inbox left unset, owner's choice) | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |

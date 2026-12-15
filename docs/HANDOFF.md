@@ -6,7 +6,22 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-15, Builder-013, T-12 ready for review)
+## Current state (2026-12-15, Builder-014, T-11 in progress)
+- Branch `claude/t11-contact-sending`. T-12 merged as PR #29.
+- Owner (this session, 2026-12-15): "for now do not link inbox, i will set
+  it up later on, so first complete the entire build up of site". So T-11
+  is built with the inbox as a Cloudflare secret (`CONTACT_TO`) left unset;
+  Q-0001 stays open.
+- Plan: on-demand route `src/pages/api/contact.ts` (thin) + pure
+  `src/lib/contact-send.ts` (validate, Turnstile siteverify, Resend send;
+  fetch and config injected, unit-tested). Not configured → 503
+  `not-configured` → the page keeps "not connected yet". Client posts JSON
+  when JS runs (Turnstile loaded on first use of the form); without JS the
+  mailto fallback stays. New form messages and privacy "Who sees it" as
+  drafts (Q-0003, Q-0002). Guides TURNSTILE_SETUP.md, RESEND_SETUP.md;
+  `.env.example`.
+
+## Earlier state (2026-12-15, Builder-013, T-12 merged as PR #29)
 - Built on `claude/t12-visitor-stats`: `src/lib/analytics.ts`
   (`beaconConfig`: token + branch `main`, else nothing; bad token stops the
   build), `astro.config.mjs` `env.schema` (`CF_WEB_ANALYTICS_TOKEN`,
