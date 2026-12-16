@@ -35,3 +35,15 @@ first", flag "Small, in colour".
   prepared ahead and sit on each option (`data-lengths`).
 - Requiring a phone number may make some visitors give up; the owner chose
   it knowingly (the recommended option was "optional").
+
+## Update (2026-12-16, Builder-017)
+The owner: "in phone number entering filed i can enter alphabets also, also i
+am able to type infinite numbers ... allow user to type numbers according to
+selected country code". So the number box now keeps **digits only** and
+**stops at the country's longest length** (India 10, UAE 9, UK 10, US 10)
+while typing or pasting (`typedPhone` in `src/lib/contact-check.ts`). A
+pasted "+91" / "0091" is removed; the home prefix is dropped when typed first
+("0" where it is the prefix, "1" in the +1 countries; not Russia's "8",
+because real numbers start with 8 there; Italy keeps its 0). Changing the
+country cuts a longer number. No `maxlength` attribute: it would cut a
+pasted "+91 …" before it is cleaned. The country list gains `trunk`.

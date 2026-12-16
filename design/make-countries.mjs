@@ -35,10 +35,17 @@ export function countryList() {
     }
     if (lengths.size === 0) for (const n of plan.possibleLengths()) lengths.add(n);
     const dial = getCountryCallingCode(iso);
+    // The digit people put in front at home ("trunk prefix": 0 in India and
+    // the UK, 1 in the US), dropped as they type. Only when no real number
+    // starts with it: 0 wherever it is the prefix, 1 only in the +1 countries
+    // (their numbers never start with 1). Not Russia's 8 (812... is real).
+    const prefix = plan.nationalPrefix();
+    const trunk = prefix === '0' || (prefix === '1' && dial === '1') ? prefix : '';
     list.push({
       iso,
       dial,
       lengths: [...lengths].sort((a, b) => a - b),
+      trunk,
       label: `${names.of(iso)} (+${dial})`,
     });
   }
@@ -63,6 +70,8 @@ export interface PhoneCountry {
   iso: string;
   dial: string;
   lengths: readonly number[];
+  /** The digit dropped when typed first ("0" in India), or "". */
+  trunk: string;
   label: string;
 }
 

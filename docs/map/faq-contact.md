@@ -1,6 +1,6 @@
 # FAQ and contact form
 
-*Last updated: 2026-12-16, Builder-016 (required phone with country code and flag, D-0010). Before: 2026-12-16, Builder-015 (D-0009: email hidden; form connected by the owner). Before: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists).* Back to the [map](README.md).
+*Last updated: 2026-12-16, Builder-017 (phone box: digits only, up to the country's length). Before: 2026-12-16, Builder-016 (required phone with country code and flag, D-0010). Before: 2026-12-16, Builder-015 (D-0009: email hidden; form connected by the owner). Before: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003).* Back to the [map](README.md).
 
 ## What it is
 The last two ruled rows. **FAQ** is four questions that open and close (native
@@ -75,7 +75,9 @@ flowchart TD
 | Valid form, no site key in the build | "The form is not connected yet. Please try again in a few days." Nothing is sent or cleared | `contact-form.ts` |
 | Valid form, site key but server keys or inbox missing | The server answers `not-configured`; the page shows the same "not connected yet" | `contact-send.ts` |
 | Phone does not fit the country | "Please add a valid phone number for the country you chose." and focus moves to the number; nothing is sent | `contact-form.ts`, `contact-check.ts` |
-| Number typed as +91 90000-00000 or 090000 00000 | Accepted as 9000000000; the owner's email shows "+91 9000000000" | `phoneDigits`, `phoneLine` |
+| Letters, signs or too many digits typed or pasted | Removed at once; the box keeps digits only, up to the country's longest length (India 10) | `typedPhone`, `contact-form.ts` |
+| A pasted "+91 90000 00000" or "090000 00000" | Kept as 9000000000; the owner's email shows "+91 9000000000" | `typedPhone`, `phoneLine` |
+| The country changes after typing | The number is cut to the new country's length | `contact-form.ts` |
 | Another country chosen | The flag changes (`/flags/<iso>.svg`); its own lengths apply | `contact-form.ts` |
 | Sent | "Thank you. Your message has been sent, and we will reply by email." and the form clears | `contact-form.ts` (approved, Q-0003) |
 | Spam check fails, Resend refuses, network down | "Your message could not be sent. Please try again in a few minutes."; what was typed stays | `contact-form.ts`, `contact-send.ts` |
@@ -107,6 +109,8 @@ flowchart TD
 | 2026-12-16 | Phone field: required, all countries with India first, small colour flag | Owner's request and answers | D-0010 |
 | 2026-12-16 | Lengths = mobile + landline lengths from libphonenumber (max data), prepared ahead into each option; no phone library sent to visitors or run on the server | India would otherwise allow 8 to 13 digits; keeps the page under the JS budget | D-0010 |
 | 2026-12-16 | Native `<select>` with text labels, flag as a separate image | Accessible and light; flag emoji do not show on Windows | D-0010 |
+| 2026-12-16 | Phone box keeps digits only and stops at the country's longest length; home prefix dropped only where no real number starts with it (0, or 1 in +1 countries) | Owner: no letters, no endless digits | D-0010 update |
+| 2026-12-16 | No `maxlength` attribute; the script enforces the length | `maxlength` would cut a pasted "+91 …" before cleaning | D-0010 update |
 
 ## Watch out (cost, speed, size)
 The form and Turnstile loader are a few KB; the 243 country options add about 20 KB of HTML; one flag image (usually 1 to 5 KB) loads at a time; the page stays far under the 50 KB budget. Turnstile's own script (from Cloudflare) loads only for people who start filling the form. Resend free: 100 emails a day, 3,000 a month.

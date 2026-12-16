@@ -6,7 +6,15 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-16, Builder-016, phone field)
+## Current state (2026-12-16, Builder-017, phone typing)
+- PR #35 (phone field, D-0010) merged. Branch `claude/fix-phone-typing`:
+  `typedPhone` / `maxDigits` in `src/lib/contact-check.ts`; `trunk` added to
+  the generated country list (`npm run countries`); the box cleans on every
+  input and on country change (no `maxlength`).
+- Two lines in the append-only browser guarantee changed (they recorded the
+  number as typed, with spaces): needs the owner's "approve PR #N".
+
+## Earlier state (2026-12-16, Builder-016, phone field, merged as PR #35)
 - Branch `claude/fix-phone-field` (owner's request; D-0010): required Phone
   with country list (243, India first) and flag; `phoneDigits` in
   `src/lib/contact-check.ts` shared by page and server; `npm run countries`
