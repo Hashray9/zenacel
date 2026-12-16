@@ -64,7 +64,7 @@ test('grid positions start one step in and stay inside', () => {
   assert.deepEqual(gridPositions(20, 32), []);
 });
 
-test('new lines sit on a grid row or column, with DESIGN.md lengths and speeds', () => {
+test('new lines sit on a grid row, with DESIGN.md lengths and speeds', () => {
   const rand = seededRandom(7);
   let horizontal = 0;
   for (let i = 0; i < 400; i++) {
@@ -77,7 +77,8 @@ test('new lines sit on a grid row or column, with DESIGN.md lengths and speeds',
     assert.ok(s.speed >= 0.5 && s.speed <= 1.5, `speed ${s.speed}`);
     assert.equal(s.head, 0);
   }
-  assert.ok(horizontal > 150 && horizontal < 250, `both directions (${horizontal} horizontal)`);
+  // Owner, 2026-12-16: lines only travel left to right, never down a column.
+  assert.equal(horizontal, 400, `every line on a row (${horizontal} of 400)`);
 });
 
 test('a canvas smaller than one grid step still gives a line, not a crash', () => {

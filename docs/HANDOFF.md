@@ -6,7 +6,15 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-16, Builder-018, logo draws upward)
+## Current state (2026-12-16, Builder-019, background lines left to right)
+- PR #38 (logo draws upward) merged. Branch `claude/fix-hero-lines-left-to-right`:
+  `spawnSignal` in `src/lib/dot-grid.ts` always picks a grid row (lines move
+  left to right only); `--grid-lines` is 6 (was 4). The column code paths in
+  `advance` / `drawSignal` stay, unused by new lines.
+- Unit test `dot-grid.test.mjs`: "both directions" became "every line on a
+  row" (stricter). New guarantee `hero-lines-left-to-right.test.mjs`.
+
+## Earlier state (2026-12-16, Builder-018, logo draws upward, merged as PR #38)
 - PR #37 (phone typing) merged. Branch `claude/fix-logo-draw-upward`: the
   hero logo's lines draw bottom to top. Only the `mark-draw` keyframe changed
   (starts at `calc(var(--l) * var(--draw-direction))`, theme value `-1px`);

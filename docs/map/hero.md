@@ -1,11 +1,11 @@
 # Hero: logo drawing and dot grid
 
-*Last updated: 2026-12-16 (owner fix: lines draw bottom to top); first version 2026-12-10, Builder-004 (T-04).* Back to the [map](README.md).
+*Last updated: 2026-12-16 (owner fix: background lines left to right only, six of them). Before: 2026-12-16 (owner fix: lines draw bottom to top); first version 2026-12-10, Builder-004 (T-04).* Back to the [map](README.md).
 
 ## What it is
 The first screen: the intro line, the headline (the page's only `h1`),
 "Start a project", the Zenacel mark drawing itself from points on the right,
-and a faint dot grid with four gliding lines behind it all (`DESIGN.md` §5,
+and a faint dot grid with six lines gliding left to right behind it all (`DESIGN.md` §5,
 §6, §10). Under 960 px the drawing moves under the text.
 
 ## How it works
@@ -64,6 +64,7 @@ flowchart LR
 | 2026-12-10 | Line speed per 1/60 s of real time, capped at 3 frames | DESIGN.md says "per frame"; 120 Hz screens would double it | DESIGN.md §6 |
 | 2026-12-10 | Lines start with their bright end at the edge (reference: 80 px before it) | Simpler; no visible difference | reference page |
 | 2026-12-16 | Lines draw bottom to top (owner's request): the keyframe starts at `stroke-dashoffset: calc(var(--l) * var(--draw-direction))` with `--draw-direction: -1px` in the theme; edge coordinates stay top-first | The guarantee pins each edge's x1/y1 as the upper point; reversing in CSS changes only the direction. `calc(-1 * var(--l))` (no unit) snapped instead of animating in Chromium | owner, 2026-12-16 |
+| 2026-12-16 | Background lines only travel left to right on rows, six at once (was: rows or columns, four) | Owner's request. `spawnSignal` always picks a row; `advance` and the drawing still handle columns, so the old unit test for them stays | owner, 2026-12-16 |
 | 2026-12-10 | Twinkling stars also pause off screen | Saves battery; nobody sees them | rule 3 spirit |
 | 2026-12-10 | Canvas colours as 8-digit hex built from `--color-ink` | Rule 1 forbids `rgba(` in `src/`; the colour still comes from the theme | CLAUDE.md rule 1 |
 | 2026-12-10 | Intro max width 34em, 28 px above and 56 px below the h1 | DESIGN.md is silent; taken from the reference page | reference page |

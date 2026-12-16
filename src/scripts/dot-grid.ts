@@ -1,5 +1,5 @@
 // The hero background (DESIGN.md §6 "Hero background", §10): a dot grid on a
-// canvas with four short lines gliding along its rows and columns.
+// canvas with six short lines gliding left to right along its rows.
 // - Every size, opacity and colour comes from the theme (`--grid-*`, `--color-ink`).
 // - It only runs while the hero is on screen and the tab is visible; it then
 //   marks the hero with `data-paused`, which also pauses the logo's twinkling stars.

@@ -88,7 +88,7 @@ An SVG of the Zenacel mark drawn from points, in mark coordinates (viewBox `-70 
 - **Style:** lines 1.1px `--ink`; vertices are 4.5px-radius `--ink` dots.
 
 ### Hero background
-A canvas behind the hero only (not the rest of the page). It shows a dot grid every 32px (1.2px squares, `--ink` at 14% opacity). Four short line segments (60–180px long, fading from transparent to 32% `--ink`) glide along random grid rows or columns at 0.5–1.5px per frame and respawn when they leave the screen.
+A canvas behind the hero only (not the rest of the page). It shows a dot grid every 32px (1.2px squares, `--ink` at 14% opacity). Six short line segments (60–180px long, fading from transparent to 32% `--ink`) glide left to right along random grid rows (never down a column) at 0.5–1.5px per frame and respawn when they leave the screen.
 
 ### Services list
 Four rows separated by `--ln2` rules. Each row is a grid of `56px | 1.1fr | 1.6fr`: number (Lekton, `--sub`), service name (large Inter), one-sentence description (`--sub`).
