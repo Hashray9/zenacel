@@ -107,3 +107,4 @@ All tasks follow D-0003 (stack), D-0004 (`DESIGN.md` is the truth), D-0006
 - 2026-12-16 Owner-requested fix by Builder-015: contact email hidden everywhere (D-0009); the owner connected the form to their inbox (Q-0001 answered) and a test message arrived.
 - 2026-12-16 Owner-requested by Builder-016: required phone field with country code (243 countries, India first) and colour flag; same 10-digit-for-India rule on page and server (D-0010).
 - 2026-12-16 Owner-requested by Builder-017: phone box takes digits only, up to the chosen country's length; pasted +91 and home prefix cleaned (D-0010 update).
+- 2026-12-16 Owner-requested by Builder-018: hero logo lines draw bottom to top (`--draw-direction` in the theme; guarantee `logo-draws-upward`).

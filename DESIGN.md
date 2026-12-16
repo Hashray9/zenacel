@@ -84,7 +84,7 @@ An SVG of the Zenacel mark drawn from points, in mark coordinates (viewBox `-70 
 - **Vertices:** apex (222, 2), base-left (2, 472), base-right (442, 472), inner apex (222, 40), inner-left (36, 440), inner-right (408, 440), cross-left (150, 196), cross-right (294, 196).
 - **Edges, in drawing order:** apex→base-left, apex→base-right, inner apex→inner-left, inner apex→inner-right, cross-left→base-right, cross-right→base-left.
 - **Background stars:** about 80 tiny dots (radius 0.4–1.5, opacity 0.12–0.52), randomly placed in the viewBox; half of them twinkle slowly (opacity 0.12 ↔ 0.6, 3.6s, alternating, random delays).
-- **Sequence on page load:** vertices pop in (scale 0.2 → 1 with fade, 0.5s each, 0.08s apart), then each edge draws via stroke-dashoffset (1.3s, ease `cubic-bezier(.6,0,.2,1)`), starting at 0.6s and 0.35s apart. Finished in about 3s, then stays.
+- **Sequence on page load:** vertices pop in (scale 0.2 → 1 with fade, 0.5s each, 0.08s apart), then each edge draws via stroke-dashoffset from its lower end up to its higher end, so every line grows bottom to top (1.3s, ease `cubic-bezier(.6,0,.2,1)`), starting at 0.6s and 0.35s apart. Finished in about 3s, then stays.
 - **Style:** lines 1.1px `--ink`; vertices are 4.5px-radius `--ink` dots.
 
 ### Hero background
