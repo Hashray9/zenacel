@@ -6,7 +6,22 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-15, Builder-014, T-11 ready for review)
+## Current state (2026-12-16, Builder-015, fix: hide contact email)
+- T-11 merged as PR #31. The owner connected the form (Turnstile, Resend,
+  `CONTACT_TO` = their own inbox) and a test message arrived. zenacel.com is
+  active on Cloudflare; the custom domain was not attached yet when last
+  checked (owner following DOMAIN_SETUP steps 4 to 6).
+- Branch `claude/fix-hide-contact-email`: `site.contact.showEmail: false`
+  hides the address on the home page, footer ("Start a project" instead),
+  privacy page (links to the form) and in the messages (D-0009). No-JS:
+  form action `/api/contact`, message "Sending this form needs JavaScript...",
+  plain posts redirect 303 to `/#contact`.
+- Three lines changed in append-only guarantees (they now follow
+  `showEmail`): needs the owner's "approve PR #N". New:
+  `tests/guarantees/hidden-email.test.mjs`, three browser checks.
+- Q-0001 answered. Map: faq-contact, header-footer, privacy-404, README.
+
+## Earlier state (2026-12-15, Builder-014, T-11 merged as PR #31)
 - Built on `claude/t11-contact-sending` (owner: build now, inbox later):
   `src/pages/api/contact.ts` (POST only, Origin check, JSON <= 16 KB),
   `src/lib/contact-send.ts` (limits, Turnstile siteverify, Resend via fetch,

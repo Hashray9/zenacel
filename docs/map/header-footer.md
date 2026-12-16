@@ -1,6 +1,6 @@
 # Header, footer and line link
 
-*Last updated: 2026-12-12, Builder-008 (T-07: `/privacy` and the 404 page use the same header and footer). Before: 2026-12-11, Builder-007 (T-06: `#faq` and `#contact` exist; Send uses the line link as a submit button). Before: 2026-12-10, Builder-005 (T-05: `#services` and `#process` exist, so they highlight). Before: 2026-12-10, Builder-004 (T-04: the hero carries `id="top"`). Before: 2026-12-10, Builder-003 (T-03: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-16, Builder-015 (footer Contact column links "Start a project" while the email is hidden, D-0009). Before: 2026-12-12, Builder-008 (T-07: `/privacy` and the 404 page use the same header and footer). Before: 2026-12-11, Builder-007 (T-06: `#faq` and `#contact` exist; Send uses the line link as a submit button). Before: 2026-12-10, Builder-005 (T-05: `#services` and `#process` exist, so they highlight).* Back to the [map](README.md).
 
 ## What it is
 The parts every page shares: the sticky header (logo, menu, current section
@@ -66,6 +66,7 @@ flowchart LR
 | 2026-12-10 | Footer heading uses the body line height (1.6) | Matches the reference page's measurements exactly | reference page |
 | 2026-12-10 | Header nav highlight uses `data-current` + `aria-current="true"` | Colour from theme classes; screen readers hear the current item | DESIGN.md §10 |
 | 2026-12-10 | The header's "logo" link goes to `#top` (home) or `/#top` (other pages) | Scrolls to the top without reloading, as in the reference | `lib/links.ts` |
+| 2026-12-16 | Footer Contact column shows "Start a project" (to `#contact`) instead of the email while it is hidden | No mailbox at zenacel.com yet | D-0009 |
 
 ## Watch out (cost, speed, size)
 - JavaScript: one 565-byte inline script (budget 50 KB, tested).

@@ -3,10 +3,13 @@
 // underline, then the form: Name and Email side by side, "What do you need?"
 // full width, underline-only fields, Lekton labels, the Send line link with
 // the message beside it and the privacy link. One column at 640px or narrower.
-// The form's action stays the mailto address, so it works without
-// JavaScript. With JavaScript, src/scripts/contact-form.ts sends it to
-// /api/contact (T-11) once the build has a Turnstile site key; until then
-// (and until the server has its keys and inbox) it says "not connected yet".
+// While the email is shown, the form's action is the mailto address, so it
+// works without JavaScript. While it is hidden (D-0009, `showEmail: false`),
+// the action is /api/contact and a <noscript> line says the form needs
+// JavaScript (the spam check runs in the browser). With JavaScript,
+// src/scripts/contact-form.ts sends it to /api/contact (T-11) once the build
+// has a Turnstile site key; until then (and until the server has its keys and
+// inbox) it says "not connected yet".
 import SectionRow from './SectionRow.astro';
 import LineLink from './LineLink.astro';
 import { site } from '../content/site';
@@ -21,16 +24,18 @@ const fieldClass =
 ---
 
 <SectionRow id="contact" label={site.contact.label} last>
-  <a
-    href={`mailto:${site.contact.email}`}
-    class="text-email border-ink pb-mail-underline mb-mail-bottom inline-block border-b-2"
-  >
-    {site.contact.email}
-  </a>
+  {site.contact.showEmail && (
+    <a
+      href={`mailto:${site.contact.email}`}
+      class="text-email border-ink pb-mail-underline mb-mail-bottom inline-block border-b-2"
+    >
+      {site.contact.email}
+    </a>
+  )}
   <form
-    action={`mailto:${site.contact.email}`}
+    action={site.contact.showEmail ? `mailto:${site.contact.email}` : '/api/contact'}
     method="post"
-    enctype="text/plain"
+    enctype={site.contact.showEmail ? 'text/plain' : undefined}
     data-contact-form
     data-invalid={form.invalid}
     data-not-connected={form.notConnected}
@@ -56,7 +61,9 @@ const fieldClass =
     <div class="col-span-full empty:hidden" data-turnstile></div>
     <div class="gap-x-form-col mt-field col-span-full flex flex-wrap items-end gap-y-4">
       <LineLink label={form.send} type="submit" />
-      <p class="text-sub text-mono" data-form-message aria-live="polite"></p>
+      <p class="text-sub text-mono" data-form-message aria-live="polite">
+        {site.contact.showEmail ? '' : form.noScript}
+      </p>
       <a
         href={form.privacyLink.href}
         class="text-sub text-mono hover:text-ink underline underline-offset-4"

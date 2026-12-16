@@ -14,3 +14,4 @@ What the owner and agents have agreed. Follow these; change one only through a n
 | [D-0006](D-0006-website-plan.md) | Version 1 plan - one-page site in 12 tasks, static pages plus one contact endpoint | agreed | 2026-12-09 |
 | [D-0007](D-0007-copy-changes.md) | Hero headline drops "delivered in weeks"; LinkedIn link hidden until a page exists | agreed | 2026-12-09 |
 | [D-0008](D-0008-domain.md) | The site lives at zenacel.com (registered at GoDaddy, DNS moved to Cloudflare in T-10) | agreed | 2026-12-09 |
+| [D-0009](D-0009-hide-contact-email.md) | Hide the contact email on the site until mail for zenacel.com is set up; the form is the way to reach us | agreed | 2026-12-16 |

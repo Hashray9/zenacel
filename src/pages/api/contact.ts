@@ -19,9 +19,20 @@ const answer = (status: number, code: string) =>
 
 export const POST: APIRoute = async ({ request, url }) => {
   if (request.headers.get('Origin') !== url.origin) return answer(403, 'wrong-origin');
-  if (!request.headers.get('Content-Type')?.startsWith('application/json')) {
-    return answer(415, 'not-json');
+  const type = request.headers.get('Content-Type') ?? '';
+  // A browser without JavaScript posts the plain form (D-0009): nothing can
+  // be sent without the spam check, so send it back to the form, which says
+  // JavaScript is needed.
+  if (
+    type.startsWith('application/x-www-form-urlencoded') ||
+    type.startsWith('multipart/form-data')
+  ) {
+    return new Response(null, {
+      status: 303,
+      headers: { Location: '/#contact', 'Cache-Control': 'no-store' },
+    });
   }
+  if (!type.startsWith('application/json')) return answer(415, 'not-json');
   const raw = await request.text();
   if (raw.length > MAX_BODY) return answer(413, 'too-long');
 

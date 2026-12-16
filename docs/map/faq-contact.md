@@ -1,14 +1,15 @@
 # FAQ and contact form
 
-*Last updated: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists). Before: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-16, Builder-015 (D-0009: email hidden; form connected by the owner). Before: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists). Before: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
 
 ## What it is
 The last two ruled rows. **FAQ** is four questions that open and close (native
 `<details>`). **Contact** is the email set very large, then a form with Name,
 Email and "What do you need?", the Send line link, a message next to it and the
-"How we use your details" link. Since T-11 it can send through `/api/contact`
-(Turnstile spam check, Resend email); it says "not connected yet" until the
-owner saves the keys and the inbox (Q-0001) in Cloudflare.
+"How we use your details" link. Since T-11 it sends through `/api/contact`
+(Turnstile spam check, Resend email) to the owner's inbox, connected on
+2026-12-16. **The email address is hidden** (D-0009, `showEmail: false`):
+the form is the only way to reach Zenacel until mail for zenacel.com exists.
 
 ## How it works
 ```mermaid
@@ -45,8 +46,11 @@ flowchart TD
    inside its `<summary>`; the "+" is hidden from screen readers and only
    `transform` animates it (`tests/guarantees/faq-contact.test.mjs`).
 2. Every field has a visible label; the message is `aria-live="polite"`.
-3. The form works without JavaScript: `name` and `email` are `required`, and the
-   action is the `mailto:` address until T-11.
+3. Without JavaScript: `name` and `email` are `required`; while the email is
+   shown the action is the `mailto:` address, while hidden it is
+   `/api/contact` and the form says JavaScript is needed (D-0009).
+9. While `showEmail` is false no page shows or links the address
+   (`tests/guarantees/hidden-email.test.mjs`).
 4. The messages are in `DESIGN.md` §7 word for word; changing them needs the
    owner (D-0004).
 5. Field names are `name`, `email`, `need`: `/api/contact` reads these.
@@ -63,14 +67,15 @@ flowchart TD
 | Case | What happens | Where |
 | --- | --- | --- |
 | Empty name or bad email, JavaScript on | "Please add your name and a valid email." and focus moves to the first bad field | `contact-form.ts` |
-| Valid form, no site key in the build | "The form is not connected yet. Please email us at hello@zenacel.com." Nothing is sent or cleared | `contact-form.ts` |
+| Valid form, no site key in the build | "The form is not connected yet. Please try again in a few days." Nothing is sent or cleared | `contact-form.ts` |
 | Valid form, site key but server keys or inbox missing | The server answers `not-configured`; the page shows the same "not connected yet" | `contact-send.ts` |
 | Sent | "Thank you. Your message has been sent, and we will reply by email." and the form clears | `contact-form.ts` (approved, Q-0003) |
-| Spam check fails, Resend refuses, network down | "Your message could not be sent. Please try again or email us at hello@zenacel.com."; what was typed stays | `contact-form.ts`, `contact-send.ts` |
+| Spam check fails, Resend refuses, network down | "Your message could not be sent. Please try again in a few minutes."; what was typed stays | `contact-form.ts`, `contact-send.ts` |
 | Send tapped twice | Ignored while sending (`aria-busy`) | `contact-form.ts` |
 | A program posts from another site | 403 `wrong-origin` | `api/contact.ts` |
 | PR previews with the keys saved | The form sends real email (same Worker secrets); useful for the owner's own test | `TURNSTILE_SETUP.md` |
-| JavaScript off | The browser checks name and email; a valid form opens the visitor's mail program | `Contact.astro` form attributes |
+| JavaScript off, email shown | The browser checks name and email; a valid form opens the visitor's mail program | `Contact.astro` form attributes |
+| JavaScript off, email hidden (now) | The message area says "Sending this form needs JavaScript turned on in your browser."; a plain post to `/api/contact` is sent back to `/#contact` (303), nothing sent | `Contact.astro`, `api/contact.ts` |
 | 640 px or narrower | Name and Email stack; Send, message and privacy link wrap | `max-sm:grid-cols-1`, `flex-wrap` |
 | The inbox is chosen (Q-0001) | Save `CONTACT_TO` in Cloudflare; if the shown address changes, update `site.contact.email` and the sentences that name it, and DESIGN.md §7 | `RESEND_SETUP.md` step 5 |
 | `/privacy` | The link beside Send lands on the [privacy page](privacy-404.md) (T-07) | `src/pages/privacy.astro` |
@@ -90,6 +95,7 @@ flowchart TD
 | 2026-12-15 | Turnstile loads on first focus of the form, `interaction-only` | Readers load nothing from outside; Lighthouse and the "no outside script" guarantee stay as they were | INS-0016 |
 | 2026-12-15 | New form messages and the "Who sees it" sentence are drafts | Copy needs the owner | Q-0003, Q-0002 |
 | 2026-12-15 | Owner approved the three form messages and the "Who sees it" sentence | Owner's answers in this session | Q-0003, Q-0002 |
+| 2026-12-16 | Email hidden everywhere; messages, privacy rows and footer point to the form instead (`showEmail` switch keeps the address in `site.ts` for later) | Owner: "hide contact email as of now, i set mx later on" | D-0009 |
 
 ## Watch out (cost, speed, size)
 The form and Turnstile loader are a few KB; the page stays far under the 50 KB budget. Turnstile's own script (from Cloudflare) loads only for people who start filling the form. Resend free: 100 emails a day, 3,000 a month.

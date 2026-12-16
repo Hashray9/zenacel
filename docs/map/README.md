@@ -30,7 +30,7 @@ flowchart LR
 | [Header, footer, line link](header-footer.md) | sticky header with current-section highlight, footer, the only button style | `src/components/Header.astro`, `Footer.astro`, `LineLink.astro` |
 | [Hero](hero.md) | intro, headline, logo drawing (SVG + CSS), dot grid canvas | `src/components/Hero.astro`, `src/lib/hero-mark.ts`, `src/scripts/dot-grid.ts` |
 | [Sections](sections.md) | What, Services, Why, Process as ruled rows | `src/components/SectionRow.astro`, `What.astro`, `Services.astro`, `Why.astro`, `Process.astro` |
-| [FAQ and contact form](faq-contact.md) | FAQ rows, contact email and form; `/api/contact` sends through Turnstile and Resend once keys and inbox are saved | `src/components/Faq.astro`, `Contact.astro`, `src/scripts/contact-form.ts`, `src/pages/api/contact.ts` |
+| [FAQ and contact form](faq-contact.md) | FAQ rows and the contact form; `/api/contact` sends through Turnstile and Resend to the owner's inbox; email hidden (D-0009) | `src/components/Faq.astro`, `Contact.astro`, `src/scripts/contact-form.ts`, `src/pages/api/contact.ts` |
 | [Privacy and 404](privacy-404.md) | the /privacy notice and the not-found page | `src/pages/privacy.astro`, `404.astro`, `src/components/PageTitle.astro` |
 | [Quality checks](quality-checks.md) | real-browser checks at 360 / 768 / 1280 px, axe, focus, screenshots, Lighthouse budgets | `playwright.config.mjs`, `tests/guarantees/browser/`, `lighthouserc.json` |
 | [Search and sharing](search-sharing.md) | canonical addresses, share tags, sitemap, robots.txt, icons, share image | `src/layouts/BaseLayout.astro`, `design/make-images.mjs`, `public/` |

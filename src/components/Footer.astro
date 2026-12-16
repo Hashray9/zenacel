@@ -1,6 +1,7 @@
 ---
 // Footer (DESIGN.md §6): two columns, each a heading over a 2px ink rule:
-// Contact (email; no LinkedIn until a company page exists, D-0007) and
+// Contact (the email, or "Start a project" while it is hidden, D-0009; no
+// LinkedIn until a company page exists, D-0007) and
 // Navigate. Then the full-width ZENACEL wordmark as a thin outline, then the
 // legal line with the Privacy link. One column at 640px or narrower.
 import Wordmark from '../assets/logo/wordmark.svg';
@@ -18,7 +19,7 @@ const headingClass = 'text-footer border-ink mb-footer-heading pb-footer-rule bo
       <div>
         <h2 class={headingClass}>{site.footer.contactHeading}</h2>
         <a href={sectionHref('#contact', path)} class={linkClass}>
-          {site.contact.email}
+          {site.contact.showEmail ? site.contact.email : site.hero.link.label}
         </a>
       </div>
       <nav aria-labelledby="footer-nav-heading">

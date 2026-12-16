@@ -114,3 +114,31 @@ test('an empty or wrong form is stopped in the page, never posted', async ({ pag
   await expect(contact.locator('[data-form-message]')).toHaveText(form.invalid);
   expect(sent).toEqual([]);
 });
+
+test.describe('without JavaScript (D-0009: email hidden, so the form is the only way)', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the form says it needs JavaScript', async ({ page }) => {
+    test.skip(site.contact.showEmail, 'with the email shown, the form falls back to mailto');
+    await page.goto('/');
+    await expect(page.locator('[data-form-message]')).toHaveText(form.noScript);
+  });
+});
+
+test('a plain (no JavaScript) post to /api/contact goes back to the form, sending nothing', async ({
+  request,
+  baseURL,
+}) => {
+  const plain = await request.post('/api/contact', {
+    form: { name: 'Asha', email: 'asha@example.com', need: 'x' },
+    headers: { Origin: baseURL },
+    maxRedirects: 0,
+  });
+  expect(plain.status()).toBe(303);
+  expect(plain.headers()['location']).toBe('/#contact');
+});
+
+test('with JavaScript the "needs JavaScript" line is cleared at once', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-form-message]')).toHaveText('');
+});
