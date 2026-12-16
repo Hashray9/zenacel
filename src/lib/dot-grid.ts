@@ -24,7 +24,7 @@ export interface GridTheme {
   lines: number;
 }
 
-/** A travelling line on one grid row (horizontal) or column. */
+/** A travelling line on one grid row (horizontal) or column. New lines are always on a row. */
 export interface Signal {
   horizontal: boolean;
   /** Its row's y (horizontal) or column's x, on a grid line. */
@@ -88,10 +88,13 @@ export function gridPositions(size: number, step: number): number[] {
   return out;
 }
 
-/** A new line on a random grid row or column, its bright end at the edge. */
+/**
+ * A new line on a random grid row, its bright end at the left edge. Lines
+ * only travel left to right (owner, 2026-12-16): none move down a column.
+ */
 export function spawnSignal(rand: Random, width: number, height: number, t: GridTheme): Signal {
-  const horizontal = rand() < 0.5;
-  const positions = gridPositions(horizontal ? height : width, t.step);
+  const horizontal = true;
+  const positions = gridPositions(height, t.step);
   const pick = Math.min(positions.length - 1, Math.floor(rand() * positions.length));
   const offset = positions.length > 0 ? positions[pick] : t.step;
   const speed = t.speedMin + rand() * (t.speedMax - t.speedMin);

@@ -29,3 +29,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-016 | Builder | 2026-12-16 | Owner-requested: required phone field with country code and flag | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-017 | Builder | 2026-12-16 | Owner-requested: phone box takes digits only, up to the country's length | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-018 | Builder | 2026-12-16 | Owner-requested: hero logo lines draw bottom to top | https://claude.ai/code/session_01VCkMdcFzg5Qn8TtauZ22MQ |
+| Builder-019 | Builder | 2026-12-16 | Owner-requested: hero background lines left to right only, six at once | https://claude.ai/code/session_01VCkMdcFzg5Qn8TtauZ22MQ |

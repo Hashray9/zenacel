@@ -239,7 +239,7 @@
   --grid-line-max: 180;
   --grid-speed-min: 0.5; /* 0.5 to 1.5px per 1/60 s */
   --grid-speed-max: 1.5;
-  --grid-lines: 4; /* lines on screen at once */
+  --grid-lines: 6; /* lines on screen at once (owner, 2026-12-16: was 4) */
 }
 
 @layer base {
