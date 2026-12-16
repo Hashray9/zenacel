@@ -109,7 +109,7 @@ Native `<details>` accordion rows with `--ln2` rules above and below. Question i
 The email address set very large with a 2px `--ink` underline, then a form: Name and Email side by side, "What do you need?" full width, all as underline-only fields (`--ln2`, turning `--ink` on focus), labels in Lekton, then the "Send" line link. Show an inline confirmation or error message next to the button.
 
 ### Footer
-Two columns, each with a heading over a 2px `--ink` rule: **Contact** (email; LinkedIn only once a company page exists, D-0007) and **Navigate** (Services, Process, FAQ). Below them, the full-width ZENACEL wordmark drawn as a thin outline (stroke only, 0.8px, no fill). Last, a legal line with "© 2026 Zenacel Technologies" and a "Privacy" link.
+Two columns, each with a heading over a 2px `--ink` rule: **Contact** (email; while the email is hidden (D-0009), a "Start a project" link to the form; LinkedIn only once a company page exists, D-0007) and **Navigate** (Services, Process, FAQ). Below them, the full-width ZENACEL wordmark drawn as a thin outline (stroke only, 0.8px, no fill). Last, a legal line with "© 2026 Zenacel Technologies" and a "Privacy" link.
 
 ### Focus and hover
 Visible focus: 1px `--ink` outline, 4px offset, square. Hover changes colour only (`--sub` → `--ink`) or grows the line link; no movement or shadows.
@@ -153,9 +153,9 @@ We build web applications, internal tools, AI agents and automations for compani
 - *Can you work with our existing systems?* Yes. Most of our work connects to tools you already use, such as your CRM, ERP, email and spreadsheets.
 - *What happens after launch?* We offer monthly support that covers monitoring, fixes and improvements. You can also take the code to another team at any time.
 
-**Contact:** large email address, then the form (Name, Email, What do you need?, Send), with a short "How we use your details" link to `/privacy` beside Send.
+**Contact:** large email address (hidden until mail for zenacel.com is set up, D-0009), then the form (Name, Email, What do you need?, Send), with a short "How we use your details" link to `/privacy` beside Send.
 
-**Form messages** (shown next to Send): "Please add your name and a valid email." when the name is empty or the email is not valid. Until the form can send (T-11), a correct form shows "The form is not connected yet. Please email us at hello@zenacel.com." (wording chosen by the owner, 2026-12-11). It stays until the spam-check and email keys and the inbox (Q-0001) are saved in Cloudflare (T-11). Once they are, the form shows (approved by the owner on 15 December 2026, Q-0003): while sending, "Sending your message..."; when sent, "Thank you. Your message has been sent, and we will reply by email."; when sending fails, "Your message could not be sent. Please try again or email us at hello@zenacel.com."
+**Form messages** (shown next to Send): "Please add your name and a valid email." when the name is empty or the email is not valid. Until the form can send (T-11), a correct form shows "The form is not connected yet. Please try again in a few days." (wording chosen by the owner, 2026-12-11; the email address taken out on 16 December 2026, D-0009). It stays until the spam-check and email keys and the inbox (Q-0001) are saved in Cloudflare (T-11). Once they are, the form shows (approved by the owner on 15 December 2026, Q-0003): while sending, "Sending your message..."; when sent, "Thank you. Your message has been sent, and we will reply by email."; when sending fails, "Your message could not be sent. Please try again in a few minutes." (email address taken out, D-0009). Browsers without JavaScript see under the form: "Sending this form needs JavaScript turned on in your browser."
 
 **Privacy page (`/privacy`):** plain-English notice under India's DPDP Act (D-0002): what the form collects, why, how long it is kept, how to ask for deletion, who to contact. Same layout as the main page (header, one ruled row per topic, footer).
 
@@ -166,8 +166,8 @@ We build web applications, internal tools, AI agents and automations for compani
 - *Who sees it:* Your message reaches us by email. Cloudflare Turnstile checks that a person, not a program, sent the form; to do this it looks at technical details of your browser and your IP address. Resend delivers the email to us. We do not sell your details or share them with anyone else.
 - *How long we keep it:* We keep your name, email and message for 12 months after our last message to you. Then we delete them.
 - *Visitor counts:* We count visits to this website with Cloudflare Web Analytics, to see how many people come and which pages they read. It sets no cookies, stores nothing on your device and does not follow you to other websites. It shows us totals, not individual people.
-- *Your rights:* You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send an email saying what you want, and we will confirm by email once it is done. If you are not happy with our answer, you can complain to the Data Protection Board of India.
-- *Contact:* Zenacel Technologies is responsible for the details you send through the form. Write to us for any question about this page or your details.
+- *Your rights:* You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send us a message through the contact form saying what you want, and we will confirm by email once it is done. If you are not happy with our answer, you can complain to the Data Protection Board of India.
+- *Contact:* Zenacel Technologies is responsible for the details you send through the form. Write to us through the contact form for any question about this page or your details. (Below it, a "Contact" link to the form. Both sentences changed from "send an email" on 16 December 2026, D-0009.)
 
 **404 page copy (draft for the owner to read):** Page title "Page not found | Zenacel Technologies". Heading (h1): "Page not found". Text: "The page you are looking for does not exist or has moved." Line link: "Back to the home page".
 
@@ -184,7 +184,7 @@ No stock photos, illustrations or video. The logo drawing is the only picture on
 
 ## 9. Placeholders to replace before launch
 
-- Email: `hello@zenacel.com` (placeholder; the domain zenacel.com is owned, but no email is set up yet: Q-0001)
+- Email: `hello@zenacel.com` (placeholder, **hidden on the site** until mail for zenacel.com is set up, D-0009; the form sends to the owner's inbox, Q-0001)
 - LinkedIn URL (hidden until a company page exists, D-0007)
 - Project names, industries and images (the Work section stays hidden until then)
 - The contact form's destination inbox (Q-0001); sending is built in T-11 with Turnstile and Resend. The reference page only shows a message.

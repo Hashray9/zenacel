@@ -82,12 +82,23 @@ test('privacy: covers what DESIGN.md §7 requires (collected, why, how long, del
   assert.match(body, /Data Protection Board/);
 });
 
-test('privacy: the contact row links the email address', () => {
+test('privacy: the contact row links the email address, or the contact form while it is hidden (D-0009)', () => {
   const doc = parse(privacyHtml);
   const links = all(
     doc,
     (n) => n.nodeName === 'a' && attr(n, 'href') === `mailto:${site.contact.email}`,
   );
+  if (!site.contact.showEmail) {
+    assert.equal(links.length, 0, 'no mailto link while the email is hidden');
+    assert.ok(!privacyHtml.includes(site.contact.email), 'the address is not on the page');
+    const row = all(doc, (n) => n.nodeName === 'section' && attr(n, 'id') === 'contact')[0];
+    const toForm = all(row, (n) => n.nodeName === 'a' && attr(n, 'href') === '/#contact');
+    assert.ok(
+      toForm.some((a) => text(a) === site.contact.label),
+      'a link to the contact form',
+    );
+    return;
+  }
   assert.ok(links.some((a) => text(a) === site.contact.email));
 });
 

@@ -145,6 +145,8 @@ export const site = {
     label: 'Contact',
     /** Placeholder until Q-0001 is answered (DESIGN.md §9). */
     email: 'hello@zenacel.com',
+    /** Hidden until mail for zenacel.com is set up (owner, 2026-12-16, D-0009): the form is the way to reach us. */
+    showEmail: false,
     form: {
       name: 'Name',
       email: 'Email',
@@ -153,12 +155,14 @@ export const site = {
       privacyLink: { label: 'How we use your details', href: '/privacy' },
       /** Name empty or email not valid (reference page, DESIGN.md §7). */
       invalid: 'Please add your name and a valid email.',
-      /** Until the keys and the inbox are saved in Cloudflare (T-11, Q-0001); the owner chose this wording (2026-12-11). */
-      notConnected: 'The form is not connected yet. Please email us at hello@zenacel.com.',
+      /** Until the keys and the inbox are saved in Cloudflare (T-11); email address removed with D-0009. */
+      notConnected: 'The form is not connected yet. Please try again in a few days.',
       /** T-11, approved by the owner (Q-0003, 2026-12-15): while sending, after sending, when sending fails. */
       sending: 'Sending your message...',
       sent: 'Thank you. Your message has been sent, and we will reply by email.',
-      failed: 'Your message could not be sent. Please try again or email us at hello@zenacel.com.',
+      failed: 'Your message could not be sent. Please try again in a few minutes.',
+      /** Shown only to browsers without JavaScript: the spam check needs it (D-0009). */
+      noScript: 'Sending this form needs JavaScript turned on in your browser.',
     },
   },
 
@@ -208,7 +212,7 @@ export const site = {
         id: 'rights',
         label: 'Your rights',
         paragraphs: [
-          'You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send an email saying what you want, and we will confirm by email once it is done.',
+          'You can ask us which details we hold about you, ask us to correct them, ask us to delete them, or withdraw your agreement at any time. Send us a message through the contact form saying what you want, and we will confirm by email once it is done.',
           'If you are not happy with our answer, you can complain to the Data Protection Board of India.',
         ],
       },
@@ -216,7 +220,7 @@ export const site = {
         id: 'contact',
         label: 'Contact',
         paragraphs: [
-          'Zenacel Technologies is responsible for the details you send through the form. Write to us for any question about this page or your details.',
+          'Zenacel Technologies is responsible for the details you send through the form. Write to us through the contact form for any question about this page or your details.',
         ],
       },
     ],

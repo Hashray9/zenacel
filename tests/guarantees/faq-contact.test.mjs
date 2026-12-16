@@ -75,11 +75,16 @@ test('FAQ: needs no JavaScript and starts closed', () => {
   for (const row of tag(byId('faq'), 'details')) assert.ok(!has(row, 'open'));
 });
 
-test('Contact: the email is a mailto link (§6)', () => {
+test('Contact: the email is a mailto link (§6), or nowhere while hidden (D-0009)', () => {
   const links = all(
     byId('contact'),
     (n) => n.nodeName === 'a' && attr(n, 'href') === `mailto:${site.contact.email}`,
   );
+  if (!site.contact.showEmail) {
+    assert.equal(links.length, 0, 'no mailto link while the email is hidden');
+    assert.ok(!text(byId('contact')).includes(site.contact.email), 'the address is not shown');
+    return;
+  }
   assert.ok(links.length >= 1);
   assert.equal(text(links[0]), site.contact.email);
 });
@@ -106,7 +111,18 @@ test('Contact form: three labelled fields in order, names are the ones T-11 will
 
 test('Contact form works without JavaScript: required fields and a mailto action until T-11', () => {
   const form = tag(byId('contact'), 'form')[0];
-  assert.equal(attr(form, 'action'), `mailto:${site.contact.email}`);
+  // While the email is hidden (D-0009) the form posts to the endpoint, which
+  // sends a browser without JavaScript back to the form; the message area
+  // starts with the "needs JavaScript" line.
+  const noEmailAction = '/api/contact';
+  assert.equal(
+    attr(form, 'action'),
+    site.contact.showEmail ? `mailto:${site.contact.email}` : noEmailAction,
+  );
+  if (!site.contact.showEmail) {
+    const message = all(form, (n) => attr(n, 'data-form-message') !== undefined)[0];
+    assert.equal(text(message), site.contact.form.noScript);
+  }
   const [name, email, need] = tag(form, 'label').map(
     (l) => all(l, (n) => n.nodeName === 'input' || n.nodeName === 'textarea')[0],
   );

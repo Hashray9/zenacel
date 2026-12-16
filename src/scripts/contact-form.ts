@@ -31,6 +31,10 @@ export function watchContactForm(form: HTMLFormElement): void {
     words.sitekey && words.endpoint && container ? createChallenge(container, words.sitekey) : null;
   if (challenge) form.addEventListener('focusin', () => challenge.prepare(), { once: true });
 
+  // The page starts with the "needs JavaScript" line in the message (D-0009);
+  // JavaScript is running, so clear it.
+  say('');
+
   // Our message replaces the browser's own bubbles.
   form.noValidate = true;
   let busy = false;

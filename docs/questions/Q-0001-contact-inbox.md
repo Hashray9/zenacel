@@ -3,7 +3,8 @@ id: Q-0001
 title: Which inbox should receive contact-form messages and mail sent to hello@zenacel.com?
 author: Architect-001
 date: 2026-12-09
-status: open
+status: answered
+answered: 2026-12-16
 session: local VS Code session (no transcript link)
 ---
 
@@ -27,3 +28,6 @@ limited-free) only when replying from `@zenacel.com` matters.
 The form is built and checks its fields, but says it is not connected yet
 (T-06). T-11 (sending) and the launch wait for this answer. The site shows the
 placeholder `hello@zenacel.com`.
+
+## Answer
+Owner, 2026-12-16 (Builder-015's session): "hide contact email as of now, i set mx later on, no need as of now", then "ok lets connect then guide me". The owner connected the contact form to an inbox they already have (saved only in Cloudflare as `CONTACT_TO`, not in the repo) and confirmed "message received". Mail **to** hello@zenacel.com waits until the owner sets up mail for the domain (MX records); until then the address is hidden on the site (D-0009).

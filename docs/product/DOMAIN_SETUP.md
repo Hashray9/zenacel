@@ -51,7 +51,11 @@ look like `anna.ns.cloudflare.com`); they are public, not passwords.
    - the **A** record(s) whose name is `zenacel.com` (or `@`),
    - the **CNAME** whose name is `www`,
    - any record whose name starts with `_domainconnect`.
-   Keep anything you noted yourself in step 1.2. Click **Continue to
+   Keep anything you noted yourself in step 1.2, every record another
+   service added (for example Resend's `send` / `resend._domainkey`), and
+   anything for another project (for example a **Tunnel**). A **CNAME**
+   `www` → `zenacel.com` that is **Proxied** (orange cloud) can stay: it does
+   the job of step 5.2, so skip that step. Click **Continue to
    activation** (or **Continue**).
 5. Cloudflare shows **two nameservers**, for example `anna.ns.cloudflare.com`
    and `bob.ns.cloudflare.com` (yours have other names). Keep this tab open.
@@ -86,7 +90,9 @@ preview links on PRs (INS-0014).
 ## 5. Send www.zenacel.com to zenacel.com (2 minutes)
 People sometimes type `www.`; this sends them to the same site.
 1. In Cloudflare, open **zenacel.com** (from **Domains**) → **DNS** →
-   **Records** → **Add record**.
+   **Records**. If a **Proxied** `www` record already exists (a CNAME to
+   `zenacel.com`, as GoDaddy leaves it), keep it and go to step 3.
+   Otherwise click **Add record**.
 2. **Type:** `AAAA`. **Name:** `www`. **IPv6 address:** `100::`.
    **Proxy status:** on (orange cloud, "Proxied"). Click **Save**.
    (`100::` is Cloudflare's documented "nowhere" address: the redirect below

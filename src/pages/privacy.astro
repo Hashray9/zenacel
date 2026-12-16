@@ -2,11 +2,12 @@
 // /privacy (DESIGN.md §7): what the contact form collects, why, who sees it,
 // how long it is kept, how to ask for deletion, who to contact (India's DPDP
 // Act, D-0002). Same layout as the home page: one ruled row per topic. The
-// words are a draft the owner reads (Q-0002); they live in site.privacy.
+// words were approved by the owner (Q-0002); they live in site.privacy.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTitle from '../components/PageTitle.astro';
 import SectionRow from '../components/SectionRow.astro';
 import { site } from '../content/site';
+import { sectionHref } from '../lib/links';
 
 const { privacy } = site;
 const lastIndex = privacy.rows.length - 1;
@@ -23,10 +24,14 @@ const lastIndex = privacy.rows.length - 1;
           ))}
           {row.id === 'contact' && (
             <a
-              href={`mailto:${site.contact.email}`}
+              href={
+                site.contact.showEmail
+                  ? `mailto:${site.contact.email}`
+                  : sectionHref('#contact', Astro.url.pathname)
+              }
               class="text-body border-ink self-start border-b-2"
             >
-              {site.contact.email}
+              {site.contact.showEmail ? site.contact.email : site.contact.label}
             </a>
           )}
         </div>
