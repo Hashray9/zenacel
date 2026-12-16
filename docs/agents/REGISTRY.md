@@ -28,3 +28,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-015 | Builder | 2026-12-16 | Owner-requested fix: hide the contact email (D-0009); guided the owner through connecting the form | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-016 | Builder | 2026-12-16 | Owner-requested: required phone field with country code and flag | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-017 | Builder | 2026-12-16 | Owner-requested: phone box takes digits only, up to the country's length | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
+| Builder-018 | Builder | 2026-12-16 | Owner-requested: hero logo lines draw bottom to top | https://claude.ai/code/session_01VCkMdcFzg5Qn8TtauZ22MQ |

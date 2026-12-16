@@ -6,7 +6,15 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-16, Builder-017, phone typing)
+## Current state (2026-12-16, Builder-018, logo draws upward)
+- PR #37 (phone typing) merged. Branch `claude/fix-logo-draw-upward`: the
+  hero logo's lines draw bottom to top. Only the `mark-draw` keyframe changed
+  (starts at `calc(var(--l) * var(--draw-direction))`, theme value `-1px`);
+  edge coordinates unchanged. New guarantee `logo-draws-upward.test.mjs`.
+- A unitless `calc(-1 * var(--l))` snaps instead of animating in Chromium:
+  keep the offset a length.
+
+## Earlier state (2026-12-16, Builder-017, phone typing, merged as PR #37)
 - PR #35 (phone field, D-0010) merged. Branch `claude/fix-phone-typing`:
   `typedPhone` / `maxDigits` in `src/lib/contact-check.ts`; `trunk` added to
   the generated country list (`npm run countries`); the box cleans on every
