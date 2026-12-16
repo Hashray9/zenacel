@@ -13,14 +13,20 @@
 import SectionRow from './SectionRow.astro';
 import LineLink from './LineLink.astro';
 import { site } from '../content/site';
+import { countries } from '../content/countries';
 import { TURNSTILE_SITE_KEY } from 'astro:env/server';
 
 const { form } = site.contact;
 const labelClass = 'text-mono text-sub gap-field-label grid font-mono';
 // The public site key from the build (docs/product/TURNSTILE_SETUP.md).
 const sitekey = TURNSTILE_SITE_KEY?.trim() || undefined;
-const fieldClass =
-  'text-list text-ink py-field border-ln2 focus:border-ink w-full border-b bg-transparent';
+// The phone's country list starts at India (owner, 2026-12-16); the flag
+// beside it follows the choice (src/scripts/contact-form.ts).
+const [firstCountry] = countries;
+const flagSrc = (iso: string) => `/flags/${iso.toLowerCase()}.svg`;
+// Underline-only field look; one-column fields add w-full, the phone row sizes its own.
+const fieldLook = 'text-list text-ink py-field border-ln2 focus:border-ink border-b bg-transparent';
+const fieldClass = `${fieldLook} w-full`;
 ---
 
 <SectionRow id="contact" label={site.contact.label} last>
@@ -38,6 +44,7 @@ const fieldClass =
     enctype={site.contact.showEmail ? 'text/plain' : undefined}
     data-contact-form
     data-invalid={form.invalid}
+    data-invalid-phone={form.invalidPhone}
     data-not-connected={form.notConnected}
     data-sending={form.sending}
     data-sent={form.sent}
@@ -54,6 +61,45 @@ const fieldClass =
       {form.email}
       <input name="email" type="email" autocomplete="email" required class={fieldClass} />
     </label>
+    <div class:list={[labelClass, 'col-span-full']}>
+      <label for="contact-phone">{form.phone}</label>
+      <div class="flex flex-wrap items-center gap-x-3">
+        <img
+          src={flagSrc(firstCountry?.iso ?? 'in')}
+          alt=""
+          width="24"
+          height="18"
+          class="h-auto w-6 shrink-0"
+          data-phone-flag
+        />
+        <select
+          name="country"
+          aria-label={form.countryCode}
+          class:list={[fieldLook, 'w-48 max-sm:flex-1']}
+          data-phone-country
+        >
+          {countries.map((c, i) => (
+            <option
+              value={c.iso}
+              data-dial={c.dial}
+              data-lengths={c.lengths.join(' ')}
+              selected={i === 0}
+            >
+              {form.countries[i]}
+            </option>
+          ))}
+        </select>
+        <input
+          id="contact-phone"
+          name="phone"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel-national"
+          required
+          class:list={[fieldLook, 'min-w-40 flex-1']}
+        />
+      </div>
+    </div>
     <label class:list={[labelClass, 'col-span-full']}>
       {form.need}
       <textarea name="need" rows="3" class:list={[fieldClass, 'resize-y']}></textarea>

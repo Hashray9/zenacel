@@ -19,6 +19,7 @@ async function fill(page) {
   const contact = page.locator('[data-contact-form]');
   await contact.getByLabel(form.name).fill('Asha Example');
   await contact.getByLabel(form.email).fill('asha@example.com');
+  await contact.getByLabel(form.phone).fill('90000 00000');
   await contact.getByLabel(form.need).fill('A booking tool for our clinic.');
   return contact;
 }
@@ -90,6 +91,8 @@ test('with a site key a correct form is sent with the token and then cleared', a
     {
       name: 'Asha Example',
       email: 'asha@example.com',
+      phone: '90000 00000',
+      country: 'IN',
       need: 'A booking tool for our clinic.',
       token: 'fake-token',
     },
@@ -141,4 +144,41 @@ test('a plain (no JavaScript) post to /api/contact goes back to the form, sendin
 test('with JavaScript the "needs JavaScript" line is cleared at once', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-form-message]')).toHaveText('');
+});
+
+test.describe('phone with country code and flag (owner, 2026-12-16)', () => {
+  test('choosing a country shows its flag', async ({ page }) => {
+    await page.goto('/');
+    const contact = page.locator('[data-contact-form]');
+    const flag = contact.locator('[data-phone-flag]');
+    await expect(flag).toHaveAttribute('src', '/flags/in.svg');
+    const label = form.countries.find((l) => l.startsWith('United Kingdom'));
+    await contact.getByLabel(form.countryCode).selectOption({ label });
+    await expect(flag).toHaveAttribute('src', '/flags/gb.svg');
+    expect(await flag.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  });
+
+  test('a phone that does not fit the country is stopped in the page', async ({ page }) => {
+    const sent = await configured(page, { status: 200, code: 'sent' });
+    await page.goto('/');
+    const contact = await fill(page);
+    await contact.getByLabel(form.phone).fill('90000');
+    await contact.getByRole('button', { name: form.send }).click();
+    await expect(contact.locator('[data-form-message]')).toHaveText(form.invalidPhone);
+    await expect(contact.getByLabel(form.phone)).toBeFocused();
+    expect(sent).toEqual([]);
+  });
+
+  test('another country sends its own code (UK number with its leading 0)', async ({ page }) => {
+    const sent = await configured(page, { status: 200, code: 'sent' });
+    await page.goto('/');
+    const contact = await fill(page);
+    const label = form.countries.find((l) => l.startsWith('United Kingdom'));
+    await contact.getByLabel(form.countryCode).selectOption({ label });
+    await contact.getByLabel(form.phone).fill('01000 000000');
+    await contact.getByRole('button', { name: form.send }).click();
+    await expect(contact.locator('[data-form-message]')).toHaveText(form.sent);
+    expect(sent[0].country).toBe('GB');
+    expect(sent[0].phone).toBe('01000 000000');
+  });
 });

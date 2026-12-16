@@ -10,6 +10,7 @@ import {
   handleContact,
   isConfigured,
   parseInput,
+  phoneLine,
 } from '../../src/lib/contact-send.ts';
 
 const config = {
@@ -18,8 +19,15 @@ const config = {
   to: 'inbox@example.com',
   from: 'Website <form@example.com>',
 };
-const labels = { name: 'Name', email: 'Email', need: 'What do you need?' };
-const input = { name: 'Asha', email: 'asha@example.com', need: 'A booking tool.', token: 'tok' };
+const labels = { name: 'Name', email: 'Email', phone: 'Phone', need: 'What do you need?' };
+const input = {
+  name: 'Asha',
+  email: 'asha@example.com',
+  phone: '90000 00000',
+  country: 'IN',
+  need: 'A booking tool.',
+  token: 'tok',
+};
 
 /** A fake fetch: answers by URL and records every call. */
 function fakeFetch({ turnstile = { success: true }, resendOk = true, throwOn } = {}) {
@@ -100,6 +108,7 @@ test('a good form is sent once to the inbox, reply going to the visitor', async 
   assert.equal(email.from, config.from);
   assert.equal(email.reply_to, input.email);
   assert.match(email.text, /Name: Asha/);
+  assert.match(email.text, /Phone: \+91 9000000000/);
   assert.match(email.text, /A booking tool\./);
 });
 
@@ -122,7 +131,31 @@ test('parseInput keeps only the form shape', () => {
   assert.deepEqual(parseInput({ name: 'A', email: 'a@example.com', extra: 1 }), {
     name: 'A',
     email: 'a@example.com',
+    phone: '',
+    country: '',
     need: '',
     token: '',
   });
+});
+
+test('the phone is required and must fit the chosen country (owner, 2026-12-16)', async () => {
+  for (const bad of [
+    { ...input, phone: '' },
+    { ...input, phone: '90000' },
+    { ...input, phone: '90000 000000' },
+    { ...input, country: 'ZZ' },
+    { ...input, country: '' },
+    { ...input, phone: 'x'.repeat(LIMITS.phone + 1) },
+  ]) {
+    const { outcome, calls } = await run({ input: bad });
+    assert.deepEqual(outcome, { status: 400, code: 'invalid' }, JSON.stringify(bad));
+    assert.equal(calls.length, 0);
+  }
+  const uk = await run({ input: { ...input, phone: '01000 000000', country: 'GB' } });
+  assert.deepEqual(uk.outcome, { status: 200, code: 'sent' });
+});
+
+test('the email shows the phone with its country code', () => {
+  assert.equal(phoneLine({ ...input, phone: '+91 90000-00000' }), '+91 9000000000');
+  assert.equal(phoneLine({ ...input, phone: '(555) 010-0000', country: 'US' }), '+1 5550100000');
 });

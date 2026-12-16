@@ -37,6 +37,10 @@ const text = (node) => {
 };
 const byId = (id) => all(doc, (n) => attr(n, 'id') === id)[0];
 const tag = (root, name) => all(root, (n) => n.nodeName === name);
+/** The field a <label> names: the one inside it, or the one its `for` points to. */
+const fieldOf = (label) =>
+  all(label, (n) => n.nodeName === 'input' || n.nodeName === 'textarea')[0] ??
+  all(doc, (n) => attr(label, 'for') !== undefined && attr(n, 'id') === attr(label, 'for'))[0];
 
 test('the home page is built', () => {
   assert.ok(html, `${page} missing: run npm run build first`);
@@ -89,21 +93,26 @@ test('Contact: the email is a mailto link (§6), or nowhere while hidden (D-0009
   assert.equal(text(links[0]), site.contact.email);
 });
 
-test('Contact form: three labelled fields in order, names are the ones T-11 will read (§10)', () => {
+test('Contact form: four labelled fields in order (phone added 2026-12-16), names are the ones /api/contact reads (§10)', () => {
   const form = tag(byId('contact'), 'form')[0];
   assert.ok(form, 'a form');
   const labels = tag(form, 'label');
   assert.deepEqual(
     labels.map((l) => text(l)),
-    [site.contact.form.name, site.contact.form.email, site.contact.form.need],
+    [
+      site.contact.form.name,
+      site.contact.form.email,
+      site.contact.form.phone,
+      site.contact.form.need,
+    ],
   );
-  const fields = labels.map(
-    (l) => all(l, (n) => n.nodeName === 'input' || n.nodeName === 'textarea')[0],
-  );
+  const fields = labels.map(fieldOf);
   assert.deepEqual(
     fields.map((f) => attr(f, 'name')),
-    ['name', 'email', 'need'],
+    ['name', 'email', 'phone', 'need'],
   );
+  assert.equal(attr(fields[2], 'type'), 'tel');
+  assert.equal(attr(fields[2], 'autocomplete'), 'tel-national');
   assert.equal(attr(fields[1], 'type'), 'email');
   assert.equal(attr(fields[0], 'autocomplete'), 'name');
   assert.equal(attr(fields[1], 'autocomplete'), 'email');
@@ -123,11 +132,10 @@ test('Contact form works without JavaScript: required fields and a mailto action
     const message = all(form, (n) => attr(n, 'data-form-message') !== undefined)[0];
     assert.equal(text(message), site.contact.form.noScript);
   }
-  const [name, email, need] = tag(form, 'label').map(
-    (l) => all(l, (n) => n.nodeName === 'input' || n.nodeName === 'textarea')[0],
-  );
+  const [name, email, phone, need] = tag(form, 'label').map(fieldOf);
   assert.ok(has(name, 'required'));
   assert.ok(has(email, 'required'));
+  assert.ok(has(phone, 'required'), 'the phone is required (owner, 2026-12-16)');
   assert.ok(!has(need, 'required'));
 });
 
@@ -154,4 +162,30 @@ test('the form messages come from the content file and from DESIGN.md word for w
 test('no horizontal scroll cause: the form and email use width limits from the theme', () => {
   const form = tag(byId('contact'), 'form')[0];
   assert.match(attr(form, 'class'), /\bmax-w-form\b/);
+});
+
+test('Phone: a named country list, India (+91) first and chosen, every option with its rule and a flag file', () => {
+  const form = tag(byId('contact'), 'form')[0];
+  const select = all(form, (n) => n.nodeName === 'select' && attr(n, 'name') === 'country')[0];
+  assert.ok(select, 'a country select');
+  assert.equal(attr(select, 'aria-label'), site.contact.form.countryCode);
+  const options = tag(select, 'option');
+  assert.deepEqual(
+    options.map((o) => text(o)),
+    site.contact.form.countries,
+  );
+  assert.equal(attr(options[0], 'value'), 'IN');
+  assert.ok(has(options[0], 'selected'), 'India is chosen at the start');
+  assert.equal(attr(options[0], 'data-lengths'), '10', 'India: 10 digits');
+  for (const o of options) {
+    assert.match(attr(o, 'data-dial'), /^\d+$/);
+    assert.match(attr(o, 'data-lengths'), /^\d+( \d+)*$/);
+    assert.ok(
+      existsSync(`dist/client/flags/${attr(o, 'value').toLowerCase()}.svg`),
+      attr(o, 'value'),
+    );
+  }
+  const flag = all(form, (n) => attr(n, 'data-phone-flag') !== undefined)[0];
+  assert.equal(attr(flag, 'src'), '/flags/in.svg');
+  assert.equal(attr(flag, 'alt'), '', 'the flag is decoration: the list names the country');
 });

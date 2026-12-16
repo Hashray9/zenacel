@@ -7,7 +7,7 @@
 // (`data-sitekey`, set at build time). Without a site key, or while the
 // server has no keys or inbox yet, a correct form shows "not connected yet".
 // The words come from the form's data attributes, filled from the content file.
-import { contactProblems } from '../lib/contact-check';
+import { contactProblems, type PhoneRule } from '../lib/contact-check';
 import { createChallenge } from './turnstile';
 
 /** What /api/contact answers (src/lib/contact-send.ts). */
@@ -18,6 +18,9 @@ export function watchContactForm(form: HTMLFormElement): void {
   const name = form.elements.namedItem('name');
   const email = form.elements.namedItem('email');
   const need = form.elements.namedItem('need');
+  const phone = form.elements.namedItem('phone');
+  const country = form.querySelector<HTMLSelectElement>('[data-phone-country]');
+  const flag = form.querySelector<HTMLImageElement>('[data-phone-flag]');
   if (!message || !(name instanceof HTMLInputElement) || !(email instanceof HTMLInputElement)) {
     return;
   }
@@ -39,15 +42,34 @@ export function watchContactForm(form: HTMLFormElement): void {
   form.noValidate = true;
   let busy = false;
 
+  // The flag follows the chosen country (owner, 2026-12-16).
+  country?.addEventListener('change', () => {
+    if (flag) flag.src = `/flags/${country.value.toLowerCase()}.svg`;
+  });
+
+  /** The chosen country's rule, from its option (`data-dial`, `data-lengths`). */
+  const phoneRule = (): PhoneRule | null => {
+    const option = country?.selectedOptions[0];
+    if (!option?.dataset.dial || !option.dataset.lengths) return null;
+    return { dial: option.dataset.dial, lengths: option.dataset.lengths.split(' ').map(Number) };
+  };
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (busy) return;
-    const problems = contactProblems({ name: name.value, email: email.value });
+    const phoneField = phone instanceof HTMLInputElement ? phone : null;
+    const problems = contactProblems({
+      name: name.value,
+      email: email.value,
+      ...(phoneField ? { phone: phoneField.value, rule: phoneRule() } : {}),
+    });
     name.toggleAttribute('aria-invalid', problems.includes('name'));
     email.toggleAttribute('aria-invalid', problems.includes('email'));
+    phoneField?.toggleAttribute('aria-invalid', problems.includes('phone'));
     if (problems.length > 0) {
-      say(words.invalid);
-      (problems[0] === 'name' ? name : email).focus();
+      const first = problems[0];
+      say(first === 'phone' ? words.invalidPhone : words.invalid);
+      (first === 'name' ? name : first === 'email' ? email : (phoneField ?? email)).focus();
       return;
     }
     if (!challenge || !words.endpoint) {
@@ -81,6 +103,8 @@ export function watchContactForm(form: HTMLFormElement): void {
         body: JSON.stringify({
           name: (name as HTMLInputElement).value,
           email: (email as HTMLInputElement).value,
+          phone: phone instanceof HTMLInputElement ? phone.value : '',
+          country: country?.value ?? '',
           need: need instanceof HTMLTextAreaElement ? need.value : '',
           token,
         }),

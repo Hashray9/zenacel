@@ -1,6 +1,6 @@
 # Privacy and 404 pages
 
-*Last updated: 2026-12-16, Builder-015 ("Your rights" and "Contact" point to the contact form; email hidden, D-0009). Before: 2026-12-15, Builder-014 (T-11: "Who sees it" names Turnstile and Resend; owner approved the privacy text, Q-0002). Before: 2026-12-15, Builder-013 (T-12: "Visitor counts" row). Before: 2026-12-14, Builder-011 (T-09: not-found page says noindex, left out of the sitemap).* Back to the [map](README.md).
+*Last updated: 2026-12-16, Builder-016 ("What we collect" names the phone number, D-0010). Before: 2026-12-16, Builder-015 ("Your rights" and "Contact" point to the contact form; email hidden, D-0009). Before: 2026-12-15, Builder-014 (T-11: "Who sees it" names Turnstile and Resend; owner approved the privacy text, Q-0002). Before: 2026-12-15, Builder-013 (T-12: "Visitor counts" row).* Back to the [map](README.md).
 
 ## What it is
 Two extra pages in the home page's style. **/privacy** is a plain-English
@@ -71,6 +71,7 @@ flowchart LR
 | 2026-12-14 | Left `html_handling` at its default (trailing-slash redirect) | Not in the task; T-09 picks the canonical address form | INS-0011 |
 | 2026-12-15 | Owner approved the whole privacy page, 12 months included; the 404 words stay a draft (not asked) | Owner's answer in this session | Q-0002 |
 | 2026-12-16 | "Your rights" and "Contact" say to use the contact form; the Contact row links to `/#contact` instead of the email | Email hidden on the owner's request | D-0009 |
+| 2026-12-16 | "What we collect" adds "your phone number" | The form now asks for it | D-0010 |
 
 ## Watch out (cost, speed, size)
 No JavaScript on these pages beyond the header's.

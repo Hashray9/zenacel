@@ -5,13 +5,21 @@
 // (Cloudflare secrets, docs/product/TURNSTILE_SETUP.md, RESEND_SETUP.md).
 // While any of them is missing, nothing is called and the answer is
 // `not-configured`: the page then keeps saying "not connected yet".
-import { contactProblems } from './contact-check.ts';
+import { contactProblems, phoneDigits } from './contact-check.ts';
+import { countries } from '../content/countries.ts';
 
 export const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 export const RESEND_SEND_URL = 'https://api.resend.com/emails';
 
 /** Longest accepted values; longer ones are refused, never cut. */
-export const LIMITS = { name: 200, email: 254, need: 5000, token: 2048 } as const;
+export const LIMITS = {
+  name: 200,
+  email: 254,
+  phone: 32,
+  country: 2,
+  need: 5000,
+  token: 2048,
+} as const;
 
 /** Outside calls give up after this long, so a slow service cannot hang the form. */
 export const TIMEOUT_MS = 10_000;
@@ -19,6 +27,9 @@ export const TIMEOUT_MS = 10_000;
 export interface ContactInput {
   name: string;
   email: string;
+  /** The phone number as typed, and the chosen country's ISO code (e.g. IN). */
+  phone: string;
+  country: string;
   need: string;
   token: string;
 }
@@ -36,6 +47,7 @@ export interface ContactConfig {
 export interface EmailLabels {
   name: string;
   email: string;
+  phone: string;
   need: string;
 }
 
@@ -57,7 +69,14 @@ export function parseInput(body: unknown): ContactInput | null {
   const b = body as Record<string, unknown>;
   const field = (key: keyof ContactInput) => (typeof b[key] === 'string' ? b[key] : '');
   if (typeof b.name !== 'string' || typeof b.email !== 'string') return null;
-  return { name: field('name'), email: field('email'), need: field('need'), token: field('token') };
+  return {
+    name: field('name'),
+    email: field('email'),
+    phone: field('phone'),
+    country: field('country'),
+    need: field('need'),
+    token: field('token'),
+  };
 }
 
 /** True only when every secret and both addresses are set. */
@@ -69,7 +88,8 @@ export function isConfigured(config: ContactConfig): boolean {
 
 /** The fields are filled, valid and not too long. */
 export function isValid(input: ContactInput): boolean {
-  if (contactProblems(input).length > 0) return false;
+  const rule = countries.find((c) => c.iso === input.country) ?? null;
+  if (contactProblems({ ...input, rule }).length > 0) return false;
   return (Object.keys(LIMITS) as (keyof typeof LIMITS)[]).every(
     (key) => input[key].length <= LIMITS[key],
   );
@@ -77,6 +97,13 @@ export function isValid(input: ContactInput): boolean {
 
 /** One line, no control characters: safe for an email subject. */
 const oneLine = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim();
+
+/** "+91 9000000000": the dialling code and the national digits. */
+export function phoneLine(input: ContactInput): string {
+  const rule = countries.find((c) => c.iso === input.country);
+  const digits = rule ? phoneDigits(input.phone, rule) : null;
+  return rule && digits ? `+${rule.dial} ${digits}` : oneLine(input.phone);
+}
 
 /** The email the owner receives. Reply goes straight to the visitor. */
 export function buildEmail(input: ContactInput, config: ContactConfig, labels: EmailLabels) {
@@ -89,6 +116,7 @@ export function buildEmail(input: ContactInput, config: ContactConfig, labels: E
     text: [
       `${labels.name}: ${name}`,
       `${labels.email}: ${input.email.trim()}`,
+      `${labels.phone}: ${phoneLine(input)}`,
       '',
       `${labels.need}:`,
       input.need.trim(),

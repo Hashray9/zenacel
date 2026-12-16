@@ -6,7 +6,18 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-16, Builder-015, fix: hide contact email)
+## Current state (2026-12-16, Builder-016, phone field)
+- Branch `claude/fix-phone-field` (owner's request; D-0010): required Phone
+  with country list (243, India first) and flag; `phoneDigits` in
+  `src/lib/contact-check.ts` shared by page and server; `npm run countries`
+  (`design/make-countries.mjs`, dev deps libphonenumber-js and flag-icons)
+  generates `src/content/countries.ts`, `public/flags/`, DESIGN.md §12.
+- Privacy "What we collect" names the phone number (owner to confirm).
+- Append-only lines changed in `faq-contact.test.mjs` (fields test) and
+  protected `package.json`: needs the owner's "approve PR #N".
+- PR #33 (email hidden, D-0009) merged; zenacel.com attached by the owner.
+
+## Earlier state (2026-12-16, Builder-015, fix: hide contact email, merged as PR #33)
 - T-11 merged as PR #31. The owner connected the form (Turnstile, Resend,
   `CONTACT_TO` = their own inbox) and a test message arrived. zenacel.com is
   active on Cloudflare; the custom domain was not attached yet when last
