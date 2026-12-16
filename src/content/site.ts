@@ -7,6 +7,7 @@
 // - every string here appears word for word in DESIGN.md or the reference page;
 // - every text on a built page is one of these strings (nothing typed in a component).
 // Changing a word needs the owner (D-0004, D-0007): change DESIGN.md first.
+import { countries } from './countries.ts';
 
 export const site = {
   name: 'Zenacel Technologies',
@@ -150,11 +151,19 @@ export const site = {
     form: {
       name: 'Name',
       email: 'Email',
+      /** Required, with a country code and its flag (owner, 2026-12-16). */
+      phone: 'Phone',
+      /** The country-code list's name for screen readers. */
+      countryCode: 'Country code',
+      /** Option labels, e.g. "India (+91)" (generated: design/make-countries.mjs, DESIGN.md §12). */
+      countries: countries.map((c) => c.label),
       need: 'What do you need?',
       send: 'Send',
       privacyLink: { label: 'How we use your details', href: '/privacy' },
       /** Name empty or email not valid (reference page, DESIGN.md §7). */
       invalid: 'Please add your name and a valid email.',
+      /** The phone does not fit the chosen country (e.g. not 10 digits for India). */
+      invalidPhone: 'Please add a valid phone number for the country you chose.',
       /** Until the keys and the inbox are saved in Cloudflare (T-11); email address removed with D-0009. */
       notConnected: 'The form is not connected yet. Please try again in a few days.',
       /** T-11, approved by the owner (Q-0003, 2026-12-15): while sending, after sending, when sending fails. */
@@ -176,7 +185,7 @@ export const site = {
         id: 'collect',
         label: 'What we collect',
         paragraphs: [
-          'When you use the contact form, we collect your name, your email address and the message you write about what you need. We collect nothing else through the form.',
+          'When you use the contact form, we collect your name, your email address, your phone number and the message you write about what you need. We collect nothing else through the form.',
         ],
       },
       {

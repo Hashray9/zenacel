@@ -1,6 +1,6 @@
 # FAQ and contact form
 
-*Last updated: 2026-12-16, Builder-015 (D-0009: email hidden; form connected by the owner). Before: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists). Before: 2026-12-11, Builder-007 (T-06: first version).* Back to the [map](README.md).
+*Last updated: 2026-12-16, Builder-016 (required phone with country code and flag, D-0010). Before: 2026-12-16, Builder-015 (D-0009: email hidden; form connected by the owner). Before: 2026-12-15, Builder-014 (T-11: sending through Turnstile and /api/contact; inbox not set yet; messages approved, Q-0003). Before: 2026-12-12, Builder-008 (T-07: `/privacy` now exists).* Back to the [map](README.md).
 
 ## What it is
 The last two ruled rows. **FAQ** is four questions that open and close (native
@@ -53,7 +53,12 @@ flowchart TD
    (`tests/guarantees/hidden-email.test.mjs`).
 4. The messages are in `DESIGN.md` §7 word for word; changing them needs the
    owner (D-0004).
-5. Field names are `name`, `email`, `need`: `/api/contact` reads these.
+5. Field names are `name`, `email`, `phone`, `country`, `need`: `/api/contact`
+   reads these.
+10. The phone is required and must fit the chosen country (`phoneDigits` in
+    `src/lib/contact-check.ts`, the same on the page and the server; India
+    10 digits). The country list, lengths, flags and DESIGN.md §12 come from
+    `npm run countries`; never edit `src/content/countries.ts` by hand (D-0010).
 6. `/api/contact` takes only `POST`, only from the site's own pages (Origin),
    only JSON up to 16 KB; fields have length limits; nothing is called and
    nothing is sent while any key or the inbox is missing
@@ -69,6 +74,9 @@ flowchart TD
 | Empty name or bad email, JavaScript on | "Please add your name and a valid email." and focus moves to the first bad field | `contact-form.ts` |
 | Valid form, no site key in the build | "The form is not connected yet. Please try again in a few days." Nothing is sent or cleared | `contact-form.ts` |
 | Valid form, site key but server keys or inbox missing | The server answers `not-configured`; the page shows the same "not connected yet" | `contact-send.ts` |
+| Phone does not fit the country | "Please add a valid phone number for the country you chose." and focus moves to the number; nothing is sent | `contact-form.ts`, `contact-check.ts` |
+| Number typed as +91 90000-00000 or 090000 00000 | Accepted as 9000000000; the owner's email shows "+91 9000000000" | `phoneDigits`, `phoneLine` |
+| Another country chosen | The flag changes (`/flags/<iso>.svg`); its own lengths apply | `contact-form.ts` |
 | Sent | "Thank you. Your message has been sent, and we will reply by email." and the form clears | `contact-form.ts` (approved, Q-0003) |
 | Spam check fails, Resend refuses, network down | "Your message could not be sent. Please try again in a few minutes."; what was typed stays | `contact-form.ts`, `contact-send.ts` |
 | Send tapped twice | Ignored while sending (`aria-busy`) | `contact-form.ts` |
@@ -96,9 +104,12 @@ flowchart TD
 | 2026-12-15 | New form messages and the "Who sees it" sentence are drafts | Copy needs the owner | Q-0003, Q-0002 |
 | 2026-12-15 | Owner approved the three form messages and the "Who sees it" sentence | Owner's answers in this session | Q-0003, Q-0002 |
 | 2026-12-16 | Email hidden everywhere; messages, privacy rows and footer point to the form instead (`showEmail` switch keeps the address in `site.ts` for later) | Owner: "hide contact email as of now, i set mx later on" | D-0009 |
+| 2026-12-16 | Phone field: required, all countries with India first, small colour flag | Owner's request and answers | D-0010 |
+| 2026-12-16 | Lengths = mobile + landline lengths from libphonenumber (max data), prepared ahead into each option; no phone library sent to visitors or run on the server | India would otherwise allow 8 to 13 digits; keeps the page under the JS budget | D-0010 |
+| 2026-12-16 | Native `<select>` with text labels, flag as a separate image | Accessible and light; flag emoji do not show on Windows | D-0010 |
 
 ## Watch out (cost, speed, size)
-The form and Turnstile loader are a few KB; the page stays far under the 50 KB budget. Turnstile's own script (from Cloudflare) loads only for people who start filling the form. Resend free: 100 emails a day, 3,000 a month.
+The form and Turnstile loader are a few KB; the 243 country options add about 20 KB of HTML; one flag image (usually 1 to 5 KB) loads at a time; the page stays far under the 50 KB budget. Turnstile's own script (from Cloudflare) loads only for people who start filling the form. Resend free: 100 emails a day, 3,000 a month.
 
 ## Code and detail
 - `src/components/Faq.astro`, `Contact.astro`, `src/scripts/contact-form.ts`, `src/scripts/turnstile.ts`, `src/lib/contact-check.ts`, `src/lib/contact-send.ts`, `src/pages/api/contact.ts`

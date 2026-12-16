@@ -52,7 +52,7 @@ export const POST: APIRoute = async ({ request, url }) => {
       to: getSecret('CONTACT_TO'),
       from: getSecret('CONTACT_FROM'),
     },
-    labels: { name: form.name, email: form.email, need: form.need },
+    labels: { name: form.name, email: form.email, phone: form.phone, need: form.need },
     fetch: (input, init) => fetch(input, init),
     remoteIp: request.headers.get('CF-Connecting-IP'),
   });
