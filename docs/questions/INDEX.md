@@ -4,9 +4,10 @@
 
 Open questions only the owner can answer. Asked one at a time. Answer with "answer Q-NNNN: ...".
 
-**Open:** Q-0001, Q-0002
+**Open:** Q-0001
 
 | id | title | status | author | date |
 | --- | --- | --- | --- | --- |
 | [Q-0001](Q-0001-contact-inbox.md) | Which inbox should receive contact-form messages and mail sent to hello@zenacel.com? | open | Architect-001 | 2026-12-09 |
-| [Q-0002](Q-0002-privacy-text-and-retention.md) | Is this privacy text right, and how long should we keep messages? | open | Builder-008 | 2026-12-12 |
+| [Q-0002](Q-0002-privacy-text-and-retention.md) | Is this privacy text right, and how long should we keep messages? | answered | Builder-008 | 2026-12-12 |
+| [Q-0003](Q-0003-contact-form-messages.md) | Are these three contact-form messages right? | answered | Builder-014 | 2026-12-15 |

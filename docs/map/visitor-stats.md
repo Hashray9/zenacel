@@ -6,7 +6,7 @@
 Counts visits to the **live** site with Cloudflare Web Analytics: page views,
 pages read, where visitors came from, country. No cookies, nothing stored on
 the visitor's device. The owner reads the numbers in Cloudflare. The privacy
-page says so (row "Visitor counts", a draft for the owner, Q-0002).
+page says so (row "Visitor counts", approved by the owner, Q-0002).
 
 ## How it works
 ```mermaid
@@ -52,6 +52,7 @@ flowchart LR
 | 2026-12-15 | Token as a Cloudflare build variable, read with `astro:env` | No token in the repo or chat; one owner setting; Astro's supported way to read build values | INS-0015 |
 | 2026-12-15 | Count only builds of `main` | Previews and the owner's own checks would inflate the numbers | `WORKERS_CI_BRANCH` |
 | 2026-12-15 | Privacy row written as a draft and added to Q-0002 | Copy changes need the owner; the plan asks for the mention | D-0004, BUILD_PLAN T-12 |
+| 2026-12-15 | Owner approved the "Visitor counts" row with the rest of the privacy page | Owner's answer | Q-0002 |
 
 ## Watch out (cost, speed, size)
 - Free. The beacon is a small deferred script loaded after the page; it is

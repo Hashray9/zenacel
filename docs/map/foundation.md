@@ -1,6 +1,6 @@
 # Foundation: build, theme, fonts, hosting, guards
 
-*Last updated: 2026-12-15, Builder-013 (T-12: `env.schema` build values). Before: 2026-12-14, Builder-012 (T-10: zenacel.com attached in the dashboard; previews guarded). Before: 2026-12-14, Builder-011 (T-09: `site` address, sitemap, `public/`). Before: 2026-12-14, Builder-010 (T-08: browser checks step in npm test).* Back to the [map](README.md).
+*Last updated: 2026-12-15, Builder-014 (T-11: one route runs per request; deploy config in dist/server). Before: 2026-12-15, Builder-013 (T-12: `env.schema` build values). Before: 2026-12-14, Builder-012 (T-10: zenacel.com attached in the dashboard; previews guarded). Before: 2026-12-14, Builder-011 (T-09: `site` address, sitemap, `public/`).* Back to the [map](README.md).
 
 ## What it is
 The base every section stands on: Astro builds static HTML from `src/`,
@@ -36,7 +36,12 @@ flowchart LR
   integration; `public/` holds generated icons and the share image
   ([search and sharing](search-sharing.md)).
 - `astro.config.mjs` `env.schema` declares two build-time values,
-  `CF_WEB_ANALYTICS_TOKEN` and `WORKERS_CI_BRANCH` ([visitor stats](visitor-stats.md)).
+  `CF_WEB_ANALYTICS_TOKEN` and `WORKERS_CI_BRANCH` ([visitor stats](visitor-stats.md)),
+  and the contact form's keys (T-11, [FAQ and contact](faq-contact.md)).
+- Since T-11 the build is a **server build**: every page is still built ahead
+  (static files in `dist/client`), and one route, `/api/contact`, runs on
+  Cloudflare per request (`dist/server/entry.mjs`). The deploy config is
+  `dist/server/wrangler.json`; `.wrangler/deploy/config.json` points to it.
 - `npm test` also runs Stylelint and the unknown-class check (ESLint, before
   the build) and the guarantee tests in `tests/guarantees/` (after it: some
   read `dist/client`), then the browser checks (Playwright, T-08,
@@ -109,6 +114,7 @@ flowchart LR
 | 2026-12-09 | Numeric spacing (`p-4`, `gap-2`) kept | DESIGN.md does not name every small gap; multiples of 4 px stay a theme scale | `theme.css` |
 | 2026-12-14 | Domain attached in the Cloudflare dashboard, not in `wrangler.jsonc` | Wrangler 4.172 turns `workers.dev` (and previews) off by default once routes exist; the dashboard way leaves deploys untouched (Wrangler only publishes routes it is given) | INS-0014 |
 | 2026-12-14 | `www` redirects to the bare domain, not the other way round | Canonical addresses are `https://zenacel.com/...` (T-09) | `search-sharing.md` |
+| 2026-12-15 | Guarantees find the deploy config through `.wrangler/deploy/config.json`, not a fixed path | The server build moved it to `dist/server/`; the pointer file is what `wrangler deploy` reads (two guarantee lines changed: owner approval) | INS-0016 |
 
 ## Watch out (cost, speed, size)
 - Fonts: 5 files, about 90 KB in total, 2 preloaded. Adding a weight adds

@@ -3,14 +3,19 @@
 // underline, then the form: Name and Email side by side, "What do you need?"
 // full width, underline-only fields, Lekton labels, the Send line link with
 // the message beside it and the privacy link. One column at 640px or narrower.
-// Until T-11 the form's action is the mailto address (so it works without
-// JavaScript) and src/scripts/contact-form.ts shows "not connected yet".
+// The form's action stays the mailto address, so it works without
+// JavaScript. With JavaScript, src/scripts/contact-form.ts sends it to
+// /api/contact (T-11) once the build has a Turnstile site key; until then
+// (and until the server has its keys and inbox) it says "not connected yet".
 import SectionRow from './SectionRow.astro';
 import LineLink from './LineLink.astro';
 import { site } from '../content/site';
+import { TURNSTILE_SITE_KEY } from 'astro:env/server';
 
 const { form } = site.contact;
 const labelClass = 'text-mono text-sub gap-field-label grid font-mono';
+// The public site key from the build (docs/product/TURNSTILE_SETUP.md).
+const sitekey = TURNSTILE_SITE_KEY?.trim() || undefined;
 const fieldClass =
   'text-list text-ink py-field border-ln2 focus:border-ink w-full border-b bg-transparent';
 ---
@@ -29,6 +34,11 @@ const fieldClass =
     data-contact-form
     data-invalid={form.invalid}
     data-not-connected={form.notConnected}
+    data-sending={form.sending}
+    data-sent={form.sent}
+    data-failed={form.failed}
+    data-sitekey={sitekey}
+    data-endpoint={sitekey ? '/api/contact' : undefined}
     class="max-w-form gap-x-form-col gap-y-form-row grid grid-cols-2 max-sm:grid-cols-1"
   >
     <label class={labelClass}>
@@ -43,6 +53,7 @@ const fieldClass =
       {form.need}
       <textarea name="need" rows="3" class:list={[fieldClass, 'resize-y']}></textarea>
     </label>
+    <div class="col-span-full empty:hidden" data-turnstile></div>
     <div class="gap-x-form-col mt-field col-span-full flex flex-wrap items-end gap-y-4">
       <LineLink label={form.send} type="submit" />
       <p class="text-sub text-mono" data-form-message aria-live="polite"></p>

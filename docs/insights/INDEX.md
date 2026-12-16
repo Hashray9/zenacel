@@ -21,3 +21,4 @@ Findings from agents' research and building. One file per insight. Read before w
 | [INS-0013](INS-0013-search-sharing-images-made-from-the-theme.md) | Icons and the share image are made from the project by a script; share pictures need zenacel.com live | Builder-011 | 2026-12-14 | light | high |
 | [INS-0014](INS-0014-attach-the-domain-in-the-dashboard.md) | Attach zenacel.com in the Cloudflare dashboard; routes in wrangler.jsonc would switch off previews | Builder-012 | 2026-12-14 | light | high |
 | [INS-0015](INS-0015-visitor-stats-on-live-builds-only.md) | Visitor stats come from a token-gated beacon on main builds only; the privacy row is a draft | Builder-013 | 2026-12-15 | light | medium |
+| [INS-0016](INS-0016-contact-sending-built-before-the-inbox.md) | Contact sending is built and off until the owner saves five values; the build is now a server build | Builder-014 | 2026-12-15 | light | high |

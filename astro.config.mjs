@@ -24,8 +24,8 @@ export default defineConfig({
   // the share image's full URL are built from it (T-09).
   site: 'https://zenacel.com',
   output: 'static',
-  // Build-time values (T-12): read only while building, written into the
-  // page only through src/lib/analytics.ts (the live site's stats beacon).
+  // Build-time values (T-12: the live site's stats beacon through
+  // src/lib/analytics.ts) and the contact form's keys (T-11).
   env: {
     schema: {
       CF_WEB_ANALYTICS_TOKEN: envField.string({
@@ -34,6 +34,17 @@ export default defineConfig({
         optional: true,
       }),
       WORKERS_CI_BRANCH: envField.string({ context: 'server', access: 'public', optional: true }),
+      // T-11: the contact form. The site key is public (it is in the page);
+      // the rest are Cloudflare secrets read per request by /api/contact.
+      TURNSTILE_SITE_KEY: envField.string({ context: 'server', access: 'public', optional: true }),
+      TURNSTILE_SECRET_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CONTACT_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
   // The sitemap lists real pages only, never the not-found page.

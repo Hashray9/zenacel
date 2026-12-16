@@ -10,6 +10,16 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { dirname, join } from 'node:path';
+
+// The config `wrangler deploy` really uses: the adapter writes it and points
+// to it from .wrangler/deploy/config.json (dist/client/ for a static site,
+// dist/server/ once a page runs per request, T-11).
+function deployConfigFile() {
+  const pointer = '.wrangler/deploy/config.json';
+  assert.ok(existsSync(pointer), `${pointer} missing: run npm run build first`);
+  return join('.wrangler/deploy', JSON.parse(readFileSync(pointer, 'utf8')).configPath);
+}
 
 function readJsonc(file) {
   const { config, error } = ts.parseConfigFileTextToJson(file, readFileSync(file, 'utf8'));
@@ -32,7 +42,7 @@ test('wrangler.jsonc keeps workers.dev and PR previews on', () => {
 });
 
 test('the deploy config the adapter generates keeps them on too', () => {
-  const file = 'dist/client/wrangler.json';
+  const file = deployConfigFile();
   assert.ok(existsSync(file), `${file} missing: run npm run build first`);
   const config = JSON.parse(readFileSync(file, 'utf8'));
   assert.notEqual(config.workers_dev, false);

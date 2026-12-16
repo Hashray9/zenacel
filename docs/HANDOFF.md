@@ -6,7 +6,27 @@ and this file keeps the history and joint tasks.
 
 **Read [`docs/map/README.md`](map/README.md) first.**
 
-## Current state (2026-12-15, Builder-013, T-12 ready for review)
+## Current state (2026-12-15, Builder-014, T-11 ready for review)
+- Built on `claude/t11-contact-sending` (owner: build now, inbox later):
+  `src/pages/api/contact.ts` (POST only, Origin check, JSON <= 16 KB),
+  `src/lib/contact-send.ts` (limits, Turnstile siteverify, Resend via fetch,
+  `not-configured` until all keys and `CONTACT_TO`), `src/scripts/turnstile.ts`
+  (loads on first focus), `contact-form.ts` (sending / sent / failed),
+  `Contact.astro` (`data-sitekey` only with `TURNSTILE_SITE_KEY`),
+  `astro.config.mjs` env schema, `.env.example`.
+- The build is now a server build: deploy config `dist/server/wrangler.json`.
+  Two guarantee lines changed to follow `.wrangler/deploy/config.json`:
+  needs the owner's "approve PR #N".
+- Tests: `tests/unit/contact-send.test.mjs` (8),
+  `tests/guarantees/browser/contact.spec.mjs` (5), deploy-config guarantee +1.
+- Owner answered in this session: Q-0003 (all three form messages approved)
+  and Q-0002 (whole privacy page approved, 12 months). Recorded in this PR.
+  Guides TURNSTILE_SETUP.md, RESEND_SETUP.md; SERVICES; TESTS_TO_DO #9.
+- Map: faq-contact, foundation, privacy-404, not-built-yet, README. INS-0016.
+- Next: the build queue is empty. Owner to do: DOMAIN_SETUP, WEB_ANALYTICS,
+  TURNSTILE, RESEND (inbox when ready), answer Q-0001, test round.
+
+## Earlier state (2026-12-15, Builder-013, T-12 merged as PR #29)
 - Built on `claude/t12-visitor-stats`: `src/lib/analytics.ts`
   (`beaconConfig`: token + branch `main`, else nothing; bad token stops the
   build), `astro.config.mjs` `env.schema` (`CF_WEB_ANALYTICS_TOKEN`,
