@@ -224,6 +224,7 @@
   --delay-edges: 600ms; /* the first line starts */
   --stagger-edge: 350ms; /* between lines */
   --duration-draw: 1.3s; /* each line draws */
+  --draw-direction: -1px; /* lines draw bottom to top: the dash starts one line length past the lower end (a length, so it animates smoothly) */
   --duration-twinkle: 3.6s; /* a star fades one way */
   --duration-twinkle-spread: 3s; /* stars start twinkling at random times within this */
   --opacity-star-dim: 0.12;

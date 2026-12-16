@@ -104,7 +104,11 @@ const starList = stars();
       animation-delay: calc(var(--i) * var(--stagger-vertex));
     }
 
-    /* ...then each line draws from its first point. */
+    /* ...then each line draws upward: from its lower (second) point to its
+       upper (first) one. Every edge in hero-mark.ts starts higher than it
+       ends, so a negative starting offset reveals it bottom to top. The
+       theme's --draw-direction is a length (-1px) on purpose: a unitless
+       calc() does not animate smoothly (the line snaps on halfway). */
     .mark-line {
       animation: mark-draw var(--duration-draw) var(--ease-draw) both;
       animation-delay: calc(var(--delay-edges) + var(--i) * var(--stagger-edge));
@@ -131,7 +135,7 @@ const starList = stars();
 
   @keyframes mark-draw {
     from {
-      stroke-dashoffset: var(--l);
+      stroke-dashoffset: calc(var(--l) * var(--draw-direction));
     }
   }
 
