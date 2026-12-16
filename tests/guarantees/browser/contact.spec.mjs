@@ -91,7 +91,7 @@ test('with a site key a correct form is sent with the token and then cleared', a
     {
       name: 'Asha Example',
       email: 'asha@example.com',
-      phone: '90000 00000',
+      phone: '9000000000',
       country: 'IN',
       need: 'A booking tool for our clinic.',
       token: 'fake-token',
@@ -179,6 +179,50 @@ test.describe('phone with country code and flag (owner, 2026-12-16)', () => {
     await contact.getByRole('button', { name: form.send }).click();
     await expect(contact.locator('[data-form-message]')).toHaveText(form.sent);
     expect(sent[0].country).toBe('GB');
-    expect(sent[0].phone).toBe('01000 000000');
+    expect(sent[0].phone).toBe('1000000000');
+  });
+});
+
+test.describe('the number box takes only what the country allows (owner, 2026-12-16)', () => {
+  const box = (page) => page.locator('[data-contact-form]').getByLabel(form.phone);
+  const pick = (page, start) =>
+    page
+      .locator('[data-contact-form]')
+      .getByLabel(form.countryCode)
+      .selectOption({ label: form.countries.find((l) => l.startsWith(start)) });
+
+  test('letters and signs never stay in the box', async ({ page }) => {
+    await page.goto('/');
+    await box(page).pressSequentially('9a0b0-0c0 0x0y0z00');
+    await expect(box(page)).toHaveValue('9000000000');
+    await box(page).fill('');
+    await box(page).pressSequentially('abc!@#');
+    await expect(box(page)).toHaveValue('');
+  });
+
+  test('India stops at 10 digits', async ({ page }) => {
+    await page.goto('/');
+    await box(page).pressSequentially('900000000012345');
+    await expect(box(page)).toHaveValue('9000000000');
+  });
+
+  test('a pasted +91 number and a home 0 are cleaned', async ({ page }) => {
+    await page.goto('/');
+    await box(page).fill('+91 90000 00000');
+    await expect(box(page)).toHaveValue('9000000000');
+    await box(page).fill('090000 00000');
+    await expect(box(page)).toHaveValue('9000000000');
+  });
+
+  test('another country uses its own length; switching cuts a longer number', async ({ page }) => {
+    await page.goto('/');
+    await box(page).fill('9000000000');
+    await pick(page, 'United Arab Emirates');
+    await expect(box(page)).toHaveValue('900000000');
+    await box(page).pressSequentially('123');
+    await expect(box(page)).toHaveValue('900000000', { timeout: 2000 });
+    await pick(page, 'United States');
+    await box(page).fill('1 555 010 0000 99');
+    await expect(box(page)).toHaveValue('5550100000');
   });
 });

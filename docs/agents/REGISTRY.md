@@ -27,3 +27,4 @@ end; never change an old row (git keeps both sides' new rows by itself).
 | Builder-014 | Builder | 2026-12-15 | T-11 Make the contact form send (inbox left unset, owner's choice) | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-015 | Builder | 2026-12-16 | Owner-requested fix: hide the contact email (D-0009); guided the owner through connecting the form | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
 | Builder-016 | Builder | 2026-12-16 | Owner-requested: required phone field with country code and flag | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |
+| Builder-017 | Builder | 2026-12-16 | Owner-requested: phone box takes digits only, up to the country's length | https://claude.ai/code/session_01VCkMdfVbKMPMfZ1NBWyYjq |

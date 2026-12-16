@@ -7,7 +7,7 @@
 // (`data-sitekey`, set at build time). Without a site key, or while the
 // server has no keys or inbox yet, a correct form shows "not connected yet".
 // The words come from the form's data attributes, filled from the content file.
-import { contactProblems, type PhoneRule } from '../lib/contact-check';
+import { contactProblems, typedPhone, type PhoneRule } from '../lib/contact-check';
 import { createChallenge } from './turnstile';
 
 /** What /api/contact answers (src/lib/contact-send.ts). */
@@ -43,16 +43,34 @@ export function watchContactForm(form: HTMLFormElement): void {
   let busy = false;
 
   // The flag follows the chosen country (owner, 2026-12-16).
-  country?.addEventListener('change', () => {
-    if (flag) flag.src = `/flags/${country.value.toLowerCase()}.svg`;
-  });
 
   /** The chosen country's rule, from its option (`data-dial`, `data-lengths`). */
   const phoneRule = (): PhoneRule | null => {
     const option = country?.selectedOptions[0];
     if (!option?.dataset.dial || !option.dataset.lengths) return null;
-    return { dial: option.dataset.dial, lengths: option.dataset.lengths.split(' ').map(Number) };
+    return {
+      dial: option.dataset.dial,
+      lengths: option.dataset.lengths.split(' ').map(Number),
+      trunk: option.dataset.trunk ?? '',
+    };
   };
+
+  // The number box keeps digits only, no more than the country takes (owner,
+  // 2026-12-16): letters and signs vanish as typed or pasted, a pasted "+91"
+  // goes. No `maxlength`: it would cut a pasted "+91 90000 00000" too early.
+  const keepDigits = () => {
+    const rule = phoneRule();
+    if (!(phone instanceof HTMLInputElement) || !rule) return;
+    const kept = typedPhone(phone.value, rule);
+    if (kept !== phone.value) phone.value = kept;
+  };
+  if (phone instanceof HTMLInputElement) phone.addEventListener('input', keepDigits);
+
+  // The flag follows the chosen country, and the number is cut to its length.
+  country?.addEventListener('change', () => {
+    if (flag) flag.src = `/flags/${country.value.toLowerCase()}.svg`;
+    keepDigits();
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

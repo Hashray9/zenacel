@@ -12,6 +12,27 @@ const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 export interface PhoneRule {
   dial: string;
   lengths: readonly number[];
+  /** The home prefix dropped when typed first ("0" in India), if any. */
+  trunk?: string;
+}
+
+/** The longest number the country takes (India: 10). */
+export const maxDigits = (rule: PhoneRule): number => Math.max(...rule.lengths);
+
+/**
+ * What the phone box keeps while the visitor types or pastes (owner,
+ * 2026-12-16: digits only, no more than the country allows). A pasted
+ * "+91 …" or "0091 …" loses the country code; letters, spaces and signs go;
+ * the home prefix ("0" in India and the UK, "1" in the US) goes when typed
+ * first; the rest is cut at the country's longest length.
+ */
+export function typedPhone(raw: string, rule: PhoneRule): string {
+  let n = raw.trim();
+  if (n.startsWith(`+${rule.dial}`)) n = n.slice(rule.dial.length + 1);
+  else if (n.startsWith(`00${rule.dial}`)) n = n.slice(rule.dial.length + 2);
+  n = n.replace(/\D/g, '');
+  if (rule.trunk && n.startsWith(rule.trunk)) n = n.slice(rule.trunk.length);
+  return n.slice(0, maxDigits(rule));
 }
 
 /**

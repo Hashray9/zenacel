@@ -1,7 +1,12 @@
 // The contact form's checks (DESIGN.md §7 form messages): pure logic, no page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { contactProblems, phoneDigits } from '../../src/lib/contact-check.ts';
+import {
+  contactProblems,
+  maxDigits,
+  phoneDigits,
+  typedPhone,
+} from '../../src/lib/contact-check.ts';
 import { countries } from '../../src/content/countries.ts';
 
 const BAD = [
@@ -84,4 +89,32 @@ test('the phone is a problem when missing, wrong or for an unknown country', () 
     'email',
     'phone',
   ]);
+});
+
+test('typing keeps digits only, India stops at 10 (owner, 2026-12-16)', () => {
+  assert.equal(typedPhone('90000abc00000', IN), '9000000000');
+  assert.equal(typedPhone('abc', IN), '');
+  assert.equal(typedPhone('9000000000999', IN), '9000000000', 'no more than 10');
+  assert.equal(typedPhone('90000 00000', IN), '9000000000', 'spaces go');
+  assert.equal(typedPhone('+91 90000 00000', IN), '9000000000', 'a pasted +91 goes');
+  assert.equal(typedPhone('0091 90000 00000', IN), '9000000000');
+  assert.equal(typedPhone('090000 00000', IN), '9000000000', 'the home 0 goes');
+});
+
+test('typing follows the chosen country', () => {
+  assert.equal(maxDigits(rule('AE')), 9);
+  assert.equal(typedPhone('0500000000000', rule('AE')), '500000000', 'UAE: 0 dropped, 9 digits');
+  assert.equal(typedPhone('01000 000000', rule('GB')), '1000000000', 'UK: 0 dropped');
+  assert.equal(typedPhone('1 555 010 0000', rule('US')), '5550100000', 'US: the home 1 dropped');
+  assert.equal(rule('RU').trunk, '', 'Russia keeps a leading 8 (812… is real)');
+  assert.equal(rule('IT').trunk, '', 'Italy keeps its leading 0');
+  assert.equal(typedPhone('0600000000', rule('IT')).startsWith('0'), true);
+});
+
+test('every country typed in full passes the check', () => {
+  for (const c of countries) {
+    const full = '5'.repeat(maxDigits(c));
+    assert.equal(typedPhone(full, c), full, c.iso);
+    assert.equal(phoneDigits(typedPhone(full, c), c), full, c.iso);
+  }
 });

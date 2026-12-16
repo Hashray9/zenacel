@@ -83,6 +83,7 @@ const fieldClass = `${fieldLook} w-full`;
               value={c.iso}
               data-dial={c.dial}
               data-lengths={c.lengths.join(' ')}
+              data-trunk={c.trunk}
               selected={i === 0}
             >
               {form.countries[i]}
@@ -93,7 +94,7 @@ const fieldClass = `${fieldLook} w-full`;
           id="contact-phone"
           name="phone"
           type="tel"
-          inputmode="tel"
+          inputmode="numeric"
           autocomplete="tel-national"
           required
           class:list={[fieldLook, 'min-w-40 flex-1']}
